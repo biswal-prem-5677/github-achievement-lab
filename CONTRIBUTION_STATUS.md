@@ -14,8 +14,9 @@ This file is the canonical status record for the owner's open-source contributio
 - Last verified local test result after that push: `python -m pytest -q tests/test_contribute_trace.py` — 185 passed; Ruff and `git diff --check` passed.
 - New upstream main observed on 2026-12-24: `8315ad4f7977d3e18ab9b6f60a2b6efee7664cf8`.
 - Maintainer comment: https://github.com/srpadmanabhuni/agentest/pull/1161#issuecomment-8000571102 — PRs #1222 and #1260 merged after the prior rebase, causing another conflict; maintainer asks to rebase and preserve existing tests, then says they will merge when CI is green.
-- Current action: rebase onto latest upstream main, retain NT-044 pass/fail pair and all upstream tests, rerun targeted tests, push, and ask maintainer to approve CI if required.
-- Important: a rebase/fetch attempt was initiated locally, but completion was not confirmed. Do not claim the branch was updated until verified.
+- Current verified GitHub state (2026-12-24): PR base SHA is `8315ad4f7977d3e18ab9b6f60a2b6efee7664cf8`; head remains `de6e3cf90f16f5d32ecb1d0ac90df157fcd8a3de`; GitHub reports `mergeable=true`. This confirms the PR is currently mergeable against the latest observed main; no additional rebase is indicated by the PR snapshot.
+- CI workflows `ci` and `verdict-diff` both completed with conclusion `action_required`. Their job listings returned empty through the connector, so the precise approval gate could not be inspected. The contributor already asked the maintainer to approve queued workflows in comment https://github.com/srpadmanabhuni/agentest/pull/1161#issuecomment-8003729643. Do not post another duplicate request; wait for maintainer approval and monitor.
+- Local Desktop Commander check is not returning full output, so do not claim any additional local rebase or test execution. The pushed head and 185-test result above are established by the contributor's existing GitHub comment, not a new run in this turn.
 - No merge confirmed.
 
 ### vLLM — PR #77284 coordination / issue #77272
