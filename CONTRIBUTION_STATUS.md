@@ -1,0 +1,60 @@
+# Open-source Contribution Status
+
+Last verified: 2026-12-24 (Asia/Kolkata)
+
+This file is the canonical status record for the owner's open-source contributions. Update existing entries in place; do not create duplicate records for the same issue or PR. Record only verified actions and test results.
+
+## Active contributions
+
+### Agentest — PR #1161: NT-044 task deadline trace pair
+- PR: https://github.com/srpadmanabhuni/agentest/pull/1161
+- Repository: https://github.com/srpadmanabhuni/agentest
+- Status: Maintainer requested another rebase before merge.
+- Current PR head known from our last push: `de6e3cf90f16f5d32ecb1d0ac90df157fcd8a3de`.
+- Last verified local test result after that push: `python -m pytest -q tests/test_contribute_trace.py` — 185 passed; Ruff and `git diff --check` passed.
+- New upstream main observed on 2026-12-24: `8315ad4f7977d3e18ab9b6f60a2b6efee7664cf8`.
+- Maintainer comment: https://github.com/srpadmanabhuni/agentest/pull/1161#issuecomment-8000571102 — PRs #1222 and #1260 merged after the prior rebase, causing another conflict; maintainer asks to rebase and preserve existing tests, then says they will merge when CI is green.
+- Current action: rebase onto latest upstream main, retain NT-044 pass/fail pair and all upstream tests, rerun targeted tests, push, and ask maintainer to approve CI if required.
+- Important: a rebase/fetch attempt was initiated locally, but completion was not confirmed. Do not claim the branch was updated until verified.
+- No merge confirmed.
+
+### vLLM — PR #77284 coordination / issue #77272
+- PR: https://github.com/vllm-project/vllm/pull/77284
+- Issue: https://github.com/vllm-project/vllm/issues/77272
+- Related dependency PR: https://github.com/vllm-project/vllm/pull/73918
+- Author acknowledged the split closing-tag finding and said they prefer not to duplicate the fix already covered by #73918; if #73918 lands first, they will rebase and add the split end-tag regression case.
+- Latest check on 2026-12-24: #73918 remains open (not merged).
+- Our action: monitor #73918 and the author’s PR; do not open a competing PR or duplicate patch. Once #73918 lands, verify the author's follow-through and regression coverage.
+
+### LiteLLM — issue #60871: role-aware personal-key UI policy
+- Issue: https://github.com/BerriAI/litellm/issues/60871
+- Local isolated worktree: `C:\Users\priya\oss-work\litellm-60871`
+- Branch: `fix/role-aware-personal-key-ui`
+- Base commit: `6b0e55b0fe41f6733064feb0162fec41d869d0ea`
+- Implementation prepared locally but not committed or pushed.
+- Focused regression module covers seven role/configuration scenarios.
+- Static checks previously passed: Ruff, Ruff format, Python compileall, git diff check; isolated helper execution passed 7/7.
+- Full pytest did not run successfully: local environment lacks required dependencies including the compiled LiteLLM Rust extension. Do not describe the tests as passing.
+- Next: find a supported low-disk validation path, recheck duplicates/comments, run relevant tests, then decide whether the patch is safe to submit.
+
+## Parked / blocked investigations
+
+### PyTorch #210897
+- Issue: https://github.com/pytorch/pytorch/issues/210897
+- CPU reproducer could not be validated because the available Windows environment lacks a compatible MSVC toolchain; MinGW did not satisfy PyTorch's compile requirements.
+- No patch or comment submitted. Resume only with a supported compiler environment.
+
+### PyTorch #208022
+- Parked pending maintainer clarification / reproducible current-main evidence. No unverified patch submitted.
+
+## Operating rules
+- Never submit duplicate fixes or competing PRs.
+- Prioritize active, maintained repositories and timely maintainer-visible opportunities.
+- Reproduce the problem and inspect current upstream code before patching.
+- Preserve project conventions and existing tests.
+- Run the narrowest meaningful tests first, then broader relevant checks.
+- Never claim tests passed unless the commands actually completed successfully.
+- Document every meaningful contribution and communicate in the relevant issue/PR discussion.
+- Recheck maintainer replies, review feedback, CI, merges, and conflicts before starting new work.
+- Keep local disk usage minimal: reuse existing checkouts, avoid extra clones/worktrees, and prefer GitHub-hosted operations for tracking.
+- Badge/achievement progress must reflect genuine outcomes, not activity volume.
