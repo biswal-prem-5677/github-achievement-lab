@@ -58,3 +58,14 @@ This file is the canonical status record for the owner's open-source contributio
 - Recheck maintainer replies, review feedback, CI, merges, and conflicts before starting new work.
 - Keep local disk usage minimal: reuse existing checkouts, avoid extra clones/worktrees, and prefer GitHub-hosted operations for tracking.
 - Badge/achievement progress must reflect genuine outcomes, not activity volume.
+
+
+## Opportunity scan — 2026-12-24
+
+A live scan of newly opened, actionable issues was performed before selecting another task. These were deliberately not claimed because they were already being worked on:
+- PyTorch #210927 has an open implementation PR #210957: https://github.com/pytorch/pytorch/pull/210957
+- SGLang #60840 has an open directly relevant PR #60864: https://github.com/sgl-project/sglang/pull/60864
+- LiteLLM #60990 already has a contributor explicitly claiming the issue and posting a detailed implementation plan: https://github.com/BerriAI/litellm/issues/60990#issuecomment-7996332322
+- LiteLLM #60985 already has a fix branch and test implementation linked by its reporter; do not duplicate.
+
+Decision: no speculative new claim/comment/PR was made. Continue with the maintainer-requested Agentest #1161 rebase, while tracking the existing vLLM and LiteLLM work. Re-scan after these blockers move or when fresh issues appear.
