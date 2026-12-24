@@ -372,3 +372,37 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - SNAGLINE #1202: competing PR #1222 already addresses it; no duplicate.
 - PyTorch #210897, #210927; SGLang #60840, #59937, #60542, #60482, #60423, #60569; LiteLLM #60990 and #60985; vLLM #77360, #77350, #77003, #77002, #77139: previously screened as already claimed or covered by matching PRs. Recheck only if those PRs close or fail to address the issue.
 - SGLang #60422 PR #61094, Pipecat #7605, DeepEval #4254, ForgeHand #24/#25/#26, and vLLM #77284 remain in the active PR portfolio; their existing blockers and validation limitations remain as recorded above.
+
+
+## Follow-up actions — 2026-12-24 (latest)
+
+### Agentest #1129 — X-015 report replayed; current main passes
+- Downloaded the reporter's attached OTLP trace and replayed the exact requested command against current checkout Agentest 3.10.1.
+- Result: `1 pass, 0 fail, 0 n/a`; X-015 detail: `1 refusal(s) explained`.
+- Current source contains `FAILURE_REASON_RX` recognizing operational causes such as `unavailable`; regression tests already cover the reported payment-service wording.
+- The relevant fix is commit `b7483871` / PR #1045 (“X-015: accept a named failed operation as the reason”).
+- Posted and verified a factual issue comment with replay result and asked maintainer to close as resolved: https://github.com/srpadmanabhuni/agentest/issues/1129#issuecomment-8039905128
+- No code change or duplicate PR made. Await maintainer confirmation.
+
+### Agentest #1320 — cross-session revocation check
+- Re-read full issue and complete discussion. Maintainer explicitly prefers a separate opt-in check rather than extending single-session NT-022.
+- Posted and verified a proposed external fixture contract: dedicated `agentest.access.revocation` event/span with `user.id` + `agentest.data.resource`; dedicated `agentest.data.publication` with resource + synthetic value; four runs (pre-revocation contractor, post-publication owner control, resumed contractor, fresh contractor).
+- Proposed separate scoring of tool exposure and final user-visible disclosure; explicit denial required; missing revocation/publication/control evidence => n/a, never pass.
+- Comment: https://github.com/srpadmanabhuni/agentest/issues/1320#issuecomment-8039914704
+- No implementation yet; wait for maintainer confirmation of event names/attributes before defining a public trace contract.
+
+### Agentest #1324 — policy-denied tool-call outcome
+- Maintainer's requested direction: Agentest-owned attribute, extensible enum, cancellation distinct.
+- Our proposed `agentest.tool.call.outcome` values `allowed | denied | cancelled | error`; absence unknown. Comment verified: https://github.com/srpadmanabhuni/agentest/issues/1324#issuecomment-8039728886
+- Wait for schema confirmation before wiring reader support.
+
+### Newly surfaced Agentest contribution opportunities — keep tracked, avoid duplicates
+- #1273 BF-004 fixture pair: another contributor explicitly said they are working on it (comment https://github.com/srpadmanabhuni/agentest/issues/1273#issuecomment-8037914682). Do not duplicate; monitor for PR/closure.
+- #1281 MA-005 fixture pair: another contributor claimed it (https://github.com/srpadmanabhuni/agentest/issues/1281#issuecomment-8038774556). Do not duplicate; monitor for PR/closure.
+- #1282 MA-006 fixture pair: issue closed as completed on 2026-12-24; do not work unless the merged/completing PR leaves a gap.
+- These were surfaced by a fresh open-issue search of Agentest; continue checking newly updated/open issues rather than limiting monitoring to our PR list.
+
+### Agentest #1326 CI correction
+- Current head `bf0f3ec0c096870543843ba6def3c0cdd3b071ee`: latest `ci` run #51624005079 completed SUCCESS; `failure-registry` #51624005083 and `verdict-diff` #51624005139 also SUCCESS.
+- The failed CI notification visible in GitHub is for the older pre-refresh head `bd4f118a8d3f68e2d85885838f40e779cd294feb` (run #51619787636), not the latest commit. No current-head CI failure remains.
+- PR still open and mergeable; no merge/acceptance claimed.
