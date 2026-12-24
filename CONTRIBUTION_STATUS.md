@@ -667,3 +667,35 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 4. Monitor SGLang #61094 for maintainer review and focused upstream validation.
 5. Continue vLLM #77284 dependency watch for #73918.
 6. Re-scan fresh, unclaimed issues across AI/ML, agent evaluation, voice/speech, multilingual NLP, and developer tooling; inspect full issue discussions and matching PRs before claiming.
+
+## 2026-12-24 late-night opportunity scan and PR follow-up
+
+### Current Agentest submissions
+- PR #1328 (BF-003): still OPEN and mergeable; all main CI jobs and verdict-diff are green per the previously verified runs. Latest automated Copilot review recommends approval. No maintainer approval or merge confirmed.
+- PR #1330 (EX-004): still OPEN and mergeable at head `f2f2a3d0657b79ecd32ee5de8f347706aedaba09`. PR body records focused/per-check tests 17 passed, Ruff lint and format checks passed, and `git diff --check` passed. Copilot review twice recommends approval; latest attempt also reports insufficient review quota. No maintainer review or merge confirmed. Do not post another automated-review request.
+
+### Existing contribution queue
+- DeepEval #4254 remains OPEN and mergeable; last full PR discussion has no new human maintainer response. Existing 21 focused tests and lint/format checks remain the verified local result; two CI failures were previously shown on the PR base commit and are unrelated to changed files.
+- ForgeHand #24/#25/#26 remain OPEN and mergeable. PR descriptions still explicitly state upstream isolated CI has not been run locally; previous workflow evidence was inconclusive/waiting, not proof of code failure. Do not claim CI success or alter branches without verified checkout/logs.
+- Pipecat #7605 remains blocked by action_required workflows and base drift/merge conflict as recorded above. Independent reviewer LGTM is recorded.
+- SGLang #61094 remains open; title is now correctly formatted, but fork CI/maintainer validation remains pending.
+- vLLM #77284 remains open and scoped to its agreed fix; dependency #73918 must land before the combined split-end-tag follow-up.
+
+### Fresh issue duplicate/ownership screen
+- Agentest #976 (T4-010) is already claimed and has an open PR; no duplicate work.
+- Agentest #1281 (MA-005) is claimed by another contributor; no duplicate work.
+- Agentest #1297 (MA-013) has an open implementation PR; no duplicate work.
+- Agentest #1277 (MA-001) is claimed and has open PR #1288.
+- Agentest #1279 (MA-003) has open PR #1304.
+- Agentest #1276 (PV-008) has open PR #1311.
+- DeepEval #4142 (Rich MarkupError in diagnose) has an issue reporter who explicitly says a fix is ready and will open a PR; avoid competing.
+- DeepEval #4331 (DROP decimal answers) already has open PR #4333; avoid duplicate.
+- Pipecat #7657 (Gemini Live synchronous tools) already has open PR #7663; avoid duplicate.
+- Pipecat #6563 (WorkerObserver dispatch filtering) already has open PR #6564; avoid duplicate.
+- The fresh issues checked in this scan are either claimed, have matching open PRs, or have a reporter's stated imminent implementation. No new issue was claimed or patched in this pass.
+
+### Next operating sequence
+1. Monitor Agentest #1328 and #1330 for human maintainer review/merge.
+2. Wait for maintainer confirmation on #1324's proposed `agentest.tool.call.outcome` contract before implementation.
+3. Keep the Pipecat/SGLang CI gates and vLLM dependency watch active.
+4. Continue searching newly active issues outside this screened batch; inspect complete threads and matching PRs before any claim.
