@@ -112,3 +112,20 @@ Decision: no speculative new claim/comment/PR was made. Continue with the mainta
 - Local checks on Windows: `py_compile` passed; `ruff check` passed; `ruff format` applied; `git diff --check` passed; standalone extracted-scanner tests passed for normal identifier rewrite, triple-quoted strings, comments, and hashes inside strings.
 - Focused pytest attempted with `PYTHONPATH=python`, but collection is blocked by Windows lacking the Unix-only `resource` module. No pytest cases executed. Do not report the unit suite as passing.
 - Latest GitHub Actions for the PR head remain skipped with `action_required`; maintainer approval/rerun and real LFM2.5 reporter validation are still pending. Not merged.
+
+## Scheduled reconciliation — 2026-12-24 12:49 IST
+
+### Verified status changes
+- Agentest PR #1161: GitHub Actions now reports both required workflows successful on head `de6e3cf90f16f5d32ecb1d0ac90df157fcd8a3de`: `ci` run #2661 and `verdict-diff` run #1501. PR remains open; no merge confirmation in the fetched timeline. This supersedes earlier `action_required` status for that head. The last recorded 185-test local run and Ruff/diff checks remain the latest verified local validation; no new local test run was performed in this reconciliation.
+- SGLang PR #61094: open, but the latest visible required-check bot comment reports a PR-title format failure on commit `2640359`. Required format is `[Fix] scope: title` (or the documented hardware variant). The PR is not merge-ready until its title is corrected and checks rerun. Automated Claude review is disabled for fork PRs; Copilot review attempts were quota-blocked. No human maintainer review found in the fetched timeline. The issue's offered LFM2.5 live validation remains outstanding; pytest collection has not succeeded locally.
+- Pipecat PR #7605: CodeRabbit identified a test-quality gap (the French currency example did not exercise a recognized currency expression). The contributor replied that the test now includes `$42.50`; recorded focused validation is 168 passed, Ruff and diff checks passed. No new human maintainer review found in the fetched timeline.
+- DeepEval PR #4254: Greptile gave confidence 5/5 and said the change appears safe to merge. Contributor documented two CI failures as also present on the base commit and unrelated to changed files; focused local tests recorded 21 passed. No new maintainer response or merge confirmed.
+- User's open PR search also returned ForgeHand PRs #24, #25 and #26 (standard-library Python example/docs and test-only changes); no new review comments surfaced in the fetched PR search results.
+- Notification inbox remains unverified: the connected GitHub tool set exposes no notification-list action. PR timelines and workflow runs were checked directly.
+
+### New opportunity scan
+- vLLM issue #77360 (Rust frontend stop-string metric mismatch) is NOT available: matching open PR #77373 explicitly fixes it.
+- vLLM issue #77350 is NOT available: issue body itself links proposed PR #77352.
+- vLLM issue #77377 (request n above max queued requests incorrectly returns 503 on idle server) is open, unassigned, has a detailed Python/Rust reproducer, and exact open-PR search returned no matching PR. However, the issue author explicitly says they are happy to send a PR, so this is not yet a clean unclaimed opportunity; do not claim it without a fresh coordination check.
+- Fresh MuJoCo issue #4224 has a detailed Python reproducer, but requires verifying sensor semantics and likely macOS-specific environment; lower priority than an issue with an immediately testable CPU-only repository fixture.
+- No new issue was claimed, patched, or submitted. Current best next action among tracked work is to correct the SGLang PR #61094 title to the repository's required format and then inspect the resulting checks; Agentest #1161 has cleared its CI gate and should be monitored for merge.
