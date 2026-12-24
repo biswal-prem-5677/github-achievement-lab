@@ -406,3 +406,31 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - Current head `bf0f3ec0c096870543843ba6def3c0cdd3b071ee`: latest `ci` run #51624005079 completed SUCCESS; `failure-registry` #51624005083 and `verdict-diff` #51624005139 also SUCCESS.
 - The failed CI notification visible in GitHub is for the older pre-refresh head `bd4f118a8d3f68e2d85885838f40e779cd294feb` (run #51619787636), not the latest commit. No current-head CI failure remains.
 - PR still open and mergeable; no merge/acceptance claimed.
+
+
+## Portfolio sweep — 2026-12-24 evening
+
+### Agentest #1129 status correction
+- The reporter issue remains OPEN and no maintainer has confirmed closure. Our replay shows current main (3.10.1) passes the attached trace (1 pass, 0 fail, 0 n/a); relevant earlier fix is #1045 / commit `b7483871`. Keep it in the unresolved/awaiting-maintainer bucket until the owner closes or confirms the reporter's 3.10.0 result is superseded. Do not mark issue closed.
+
+### Agentest #1320 and #1324
+- Re-fetched complete current comment threads. No maintainer response yet to our proposed schema comments.
+- #1320 already has another contributor's design/prototype proposal and maintainer endorsed the separate opt-in check. Our event schema question is pending; do not start implementation or duplicate the other contributor's prototype until the schema/ownership is clear.
+- #1324 maintainer's original response supports an Agentest-owned outcome enum, but our proposed exact attribute `agentest.tool.call.outcome` and values have not yet been confirmed. Keep pending.
+
+### Agentest newly surfaced issue queue
+- #1295 MA-011: already claimed by blazze-dev and PR #1309 is open; no duplicate.
+- #1297 MA-013: already has PR #1314 open; no duplicate.
+- #1292 BF-002: closed as completed on 2026-12-24; no duplicate.
+- #1277 MA-001: claimed and PR #1288 is open; no duplicate.
+- #1272 BF-003: still open, no comments and no matching open PR found in the check. Candidate for a future fixture contribution, but local worktree/disk check did not return usable output in this pass, so no local files were touched and no claim/comment was posted.
+- #1273 BF-004 and #1281 MA-005 remain claimed by other contributors; monitor their PRs.
+- Continue checking the latest open help-wanted issue feed and matching PRs before starting any new item; the feed contains many other open issues and must not be treated as fully triaged from a single page.
+
+### Cross-repo PR thread refresh — 2026-12-24
+- SGLang #61094: no maintainer response; PR title is now compliant, but fork CI still requires maintainer approval. Existing approval request is sufficient; no duplicate comment.
+- Pipecat #7605: CodeRabbit currency-expression finding is already fixed in the branch and the 168-test validation is recorded. Existing CI approval request remains; no new review comment.
+- DeepEval #4254: Greptile 5/5 says safe to merge; focused tests passed; two CI failures were verified on base commit too. No human review yet; avoid repeating the prior review request.
+- vLLM #77284: maintainer confirmed the split-end-tag bug belongs to dependency #73918 and will add the test after #73918 lands; keep current PR narrowly scoped. Our agreement is recorded in the thread.
+- ForgeHand #24/#25/#26: no new human feedback; #24 still blocked by environment protection; #25/#26 have no substantive review. No duplicate comments.
+- Active PRs remain open; no merges or acceptances are confirmed for this sweep.
