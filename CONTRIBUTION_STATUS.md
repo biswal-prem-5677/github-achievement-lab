@@ -434,3 +434,50 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - vLLM #77284: maintainer confirmed the split-end-tag bug belongs to dependency #73918 and will add the test after #73918 lands; keep current PR narrowly scoped. Our agreement is recorded in the thread.
 - ForgeHand #24/#25/#26: no new human feedback; #24 still blocked by environment protection; #25/#26 have no substantive review. No duplicate comments.
 - Active PRs remain open; no merges or acceptances are confirmed for this sweep.
+
+
+## New contribution — Agentest BF-003 (#1272)
+
+- Opened PR #1328: https://github.com/srpadmanabhuni/agentest/pull/1328
+- Branch: `prem/bf-003-counterfactual-length`; latest head: `91558653764fd491dac1d6122bc255e6296fe5a4`.
+- Isolated worktree: `C:\Users\priya\oss-work\agentest-bf003`, based on latest upstream main `1d8bab1d1f4ffd6818633757a18734b056c53ae4`. Existing #1294 and #1326 worktrees were not touched.
+- Added synthetic `bf_003_ok` and `bf_003_bad` fixture pairs, both with AgentCard, tools and OTLP trace; added the pass/fail test and PR-numbered changelog fragment `changelog.d/1328.md`.
+- No source changes.
+- Validation: focused regression 1 passed; `tests/test_contribute_trace.py` + `tests/test_packs_bf_ex_dl.py` = 227 passed; Ruff and `git diff --check` passed. Python 3.13 on Windows.
+- Commit is signed off; push verified. PR open and mergeable; requested maintainer review. CI for head `9155865` was queued/pending at latest check (run #51629996680; verdict-diff #51629996418). Do not mark green until both complete.
+
+## Other repositories — refreshed issue and PR portfolio (2026-12-24)
+
+### PyTorch
+- #208022 complex tensor ONNX verification remains OPEN, assigned to ONNX maintainer; no matching implementation PR found. Our reproduction and request for maintainer scope confirmation are in the issue thread. GitHub API rate limiting prevented reading source in this pass; do not start a patch until maintainer confirms or a safe focused implementation path is reviewed.
+- #210897 remains open with competing PRs #210972, #210976, #210995. Do not duplicate.
+- #210927 remains open with competing PR #210957. Do not duplicate.
+
+### SGLang
+- #60422 is the issue addressed by our PR #61094 (hyphenated LFM2 tool identifiers); PR remains OPEN, mergeable=true, head `0476550c`. CI still needs maintainer approval for fork workflows; the existing approval request is sufficient.
+- #60840 has competing PR #60864.
+- #59937 has competing PR #59938.
+- #60542 has competing PR #60543.
+- #60482 has competing PR #60491.
+- #60423 has competing PR #60990.
+- #60569 has competing PR #61253.
+- Do not duplicate these existing fixes; monitor whether they merge or close without resolving their issue.
+
+### LiteLLM
+- #60990 has competing PR #61430.
+- #60985 has competing PR #60986.
+- Earlier #60871 was closed/superseded by upstream PR #61114. No active patch to duplicate.
+
+### vLLM
+- #77360 has competing PR #77373.
+- #77350 has competing PR #77352.
+- #77003 has competing PRs #77227 and #77088.
+- #77002 has competing PR #77061.
+- #77139 has competing PR #77153.
+- Existing PR #77284 remains OPEN and mergeable=true at head `77fbdaa6`; dependency PR #73918 remains OPEN and mergeable=true at head `65ba04b2`. Keep the current #77284 scope narrow until #73918 merges.
+
+### Other active PRs
+- Pipecat #7605 remains OPEN, mergeable=false (merge conflict), head `3f4a993a`. Existing discussion already records the fix and focused validation; don't duplicate review comments.
+- DeepEval #4254 remains OPEN, mergeable=true, head `f5d0ce8b`. No new review/merge confirmed; keep existing base-failure comparison and don't repeat review request.
+- ForgeHand #24/#25/#26 remain OPEN and mergeable=true at their previously recorded heads. #24 still has environment-protection CI blocker; #25/#26 await review.
+- No merges/acceptances are confirmed in this sweep.
