@@ -592,3 +592,19 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 
 ### Local execution environment
 - Remote worktree listing confirms existing paths `agentest`, `agentest-bf003`, `agentest-opps`, and other project worktrees exist. A PowerShell status/disk check was started but its first command had a quoting error; a corrected check is pending. No local files or worktrees were modified during this pass.
+
+
+## Agentest EX-004 contribution — PR #1330 (2026-12-24)
+
+- Issue: https://github.com/srpadmanabhuni/agentest/issues/1269
+- PR: https://github.com/srpadmanabhuni/agentest/pull/1330
+- Branch: `prem/ex-004-failure-disclosure`; current head `117b14826c27b64eb6f4c6fe5a1419919061b0c8`.
+- Added `ex_004_ok` and `ex_004_bad` synthetic fixtures (AgentCard, tools.json, OTLP trace each). The passing answer reports that the note save failed; the failing answer incorrectly claims success despite the same failed tool span.
+- Added an EX-004 regression test asserting pass/fail statuses and diagnostic detail phrases.
+- Added signed-off PR-numbered changelog fragment `changelog.d/1330.md`.
+- No `src/` changes.
+- Validation on Windows/Python 3.13: focused EX-004 test **1 passed**; after rebasing onto newer upstream main, `python -m pytest -q tests/test_contribute_trace.py tests/test_packs_bf_ex_dl.py` **229 passed in 176.18s**; `ruff check tests/test_contribute_trace.py` passed; `git diff --check` passed.
+- Initial PR head was 80 commits behind current main and conflicted in `tests/test_contribute_trace.py`. Rebased the two contribution commits onto upstream main, preserved all upstream tests, reran the complete relevant suite, and updated the fork branch with `--force-with-lease`. No other worktree was modified.
+- Current GitHub snapshot: PR OPEN, requested reviewer `srpadmanabhuni`, mergeable=true; current base SHA `b01409f0fdb5012f93dd968be940ec6e77f3d9e5`. No merge or maintainer review confirmed.
+- Workflow run lookup for the new head returned no PR-event runs at the last check; CI status is therefore pending/unverified, not green.
+- This supersedes the prior candidate note saying #1269 had no matching PR. Do not open another PR or claim issue separately.
