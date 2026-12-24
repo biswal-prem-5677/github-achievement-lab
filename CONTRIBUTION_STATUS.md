@@ -102,3 +102,12 @@ Decision: no speculative new claim/comment/PR was made. Continue with the mainta
 - No tests have been run for SGLang #60422 yet. Next step is inspect parser/test implementation and reproduce locally before any claim or patch.
 
 - SGLang #60422: reviewed current LFM2 parser and tests; issue remains open with no matching PR found. Posted a concrete implementation/test proposal in issue comment https://github.com/sgl-project/sglang/issues/60422#issuecomment-8017376485. No patch/PR claimed; comment explains reversible quote-aware normalization for both callee and keyword identifiers, restore before tool lookup/serialization, and required non-streaming/streaming regression coverage.
+
+## SGLang #60422 implementation — 2026-12-24
+
+- Created fork `biswal-prem-5677/sglang` and branch `fix/lfm2-hyphenated-tool-identifiers`.
+- Implemented reversible normalization for hyphens in LFM2 Pythonic call targets and keyword argument names, scoped outside string literals; restores original names before registry lookup/serialization.
+- Added regression tests for hyphenated tool+argument names, hyphens in values, reserved keyword composition, and streaming.
+- Draft PR: https://github.com/sgl-project/sglang/pull/61094 (3 commits; 2 files changed).
+- Posted issue follow-up asking reporter to validate against LFM2.5 in streaming and non-streaming modes: https://github.com/sgl-project/sglang/issues/60422#issuecomment-8018816323.
+- Validation: Python compilation passed for both changed files; standalone AST/normalization checks passed including reserved-keyword composition. Focused pytest collection blocked because local Python environment lacks `xgrammar`; full SGLang test suite not run. PR intentionally remains draft until CPU pytest and reporter's live-server checks pass.
