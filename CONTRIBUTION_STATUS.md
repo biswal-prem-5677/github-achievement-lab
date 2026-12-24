@@ -544,3 +544,22 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 
 ### Operational constraint
 - Remote Desktop Commander returned a process that stalled after emitting only an initial `DISK` marker; disk/worktree state could not be verified. No local repository state was changed during this pass.
+
+
+## 2026-12-24 late follow-up
+
+### Agentest #1328 — current CI snapshot
+- Rechecked run #51629996680. Python 3.11, Windows, failure-lab, action-self-test, and OTel SDK conformance all completed SUCCESS.
+- Python 3.12 job #159586685746 remains IN_PROGRESS. No failure reported. PR #1328 remains OPEN and mergeable, reviewer requested; no merge/acceptance claim.
+- Do not update PR body or add comments while the final matrix job is running.
+
+### Pipecat #7605 — review and conflict
+- Re-fetched full latest PR discussion. Independent reviewer `lxcxjxhx` checked out exact head `3f4a993a8`, ran `tests/test_voice_formatting.py` (168 passed, 163 subtests), verified language normalization and transform behavior, and said LGTM: https://github.com/pipecat-ai/pipecat/pull/7605#pullrequestreview-6498967303
+- Existing contributor comment already documents the CodeRabbit fix and 168 tests; don't repeat.
+- PR base SHA remains `ae2f25c39c92b0af1a11d0392d1068853786c6b9`; GitHub reports mergeable=false. Rebase cannot be performed safely until a verified isolated local checkout and working tree are available. No force push or API-only patch applied.
+
+### Other PRs — no new maintainer changes
+- SGLang #61094: nine workflows still action_required; fork CI not executed.
+- DeepEval #4254: core and metrics jobs fail, while lint, title, Confident and integration succeed; failures known on base commit too. No new human review.
+- vLLM #77284: fork checks action_required; dependency #73918 still gates separate buffering fix.
+- ForgeHand #24/#25/#26: no workflow runs returned for current commit SHAs via PR event lookup; previous statuses remain inconclusive/waiting, not proven code failures. #24 has known environment-protection gate.
