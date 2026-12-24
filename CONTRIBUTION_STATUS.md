@@ -699,3 +699,19 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 2. Wait for maintainer confirmation on #1324's proposed `agentest.tool.call.outcome` contract before implementation.
 3. Keep the Pipecat/SGLang CI gates and vLLM dependency watch active.
 4. Continue searching newly active issues outside this screened batch; inspect complete threads and matching PRs before any claim.
+
+## 2026-12-24 continuation — SGLang PR #61321 opened
+
+### SGLang #58229 implementation submitted
+- Created fork branch `biswal-prem-5677/sglang:fix/agentic-trace-leading-empty-turn` from upstream main commit `e5af336a468a79a041fceb286edbeea79764640d` (avoids stale fork-main history).
+- Opened PR https://github.com/sgl-project/sglang/pull/61321, title `[Bug] benchmark: use first non-empty turn for agentic trace prompt length`, closing issue #58229.
+- Fix changes `python/sglang/benchmark/datasets/agentic_trace.py`: prompt length now comes from the first turn with non-empty messages, not blindly `conversation[0]`; missing/null token metadata on that turn falls back to zero.
+- Regression added to `test/registered/bench_fn/test_benchmark_datasets_api.py`: covers empty leading turns whose token metadata is zero, null, or omitted, each followed by a valid turn with 50 prompt tokens.
+- PR diff verified: exactly 2 files, 53 additions, 2 deletions. Head `61981337bc4174fe6ccf093fecd2c27064dd76dd`; base `e5af336a468a79a041fceb286edbeea79764640d`.
+- Focused tests have NOT been run locally. Upstream CI has been triggered by PR creation; initial checks were queued/in progress, with `call-pr-test-extra` skipped. Do not report CI passing until final check-runs confirm it.
+- PR metadata initially reported mergeable true after refresh. A Claude bot note says automated review is disabled for fork PRs unless a maintainer comments `@claude review`; do not request this without need.
+- Issue #58229 was open, unassigned, with no matching open PR found at submission time.
+
+### Agentest review requests
+- Agentest #1328 and #1330 remain open and mergeable, with `srpadmanabhuni` already listed as requested reviewer on both. Both have Copilot approval recommendations; these are not maintainer approvals.
+- No extra reminder comment posted: both PRs were submitted/recently updated within the same day, and the maintainer review request is already active. Avoid noisy duplicate review pings; wait for human feedback.
