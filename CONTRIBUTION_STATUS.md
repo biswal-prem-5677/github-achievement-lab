@@ -129,3 +129,40 @@ Decision: no speculative new claim/comment/PR was made. Continue with the mainta
 - vLLM issue #77377 (request n above max queued requests incorrectly returns 503 on idle server) is open, unassigned, has a detailed Python/Rust reproducer, and exact open-PR search returned no matching PR. However, the issue author explicitly says they are happy to send a PR, so this is not yet a clean unclaimed opportunity; do not claim it without a fresh coordination check.
 - Fresh MuJoCo issue #4224 has a detailed Python reproducer, but requires verifying sensor semantics and likely macOS-specific environment; lower priority than an issue with an immediately testable CPU-only repository fixture.
 - No new issue was claimed, patched, or submitted. Current best next action among tracked work is to correct the SGLang PR #61094 title to the repository's required format and then inspect the resulting checks; Agentest #1161 has cleared its CI gate and should be monitored for merge.
+
+## Live reconciliation — 2026-12-24 17:05 IST
+
+This section supersedes earlier status statements above wherever they conflict with the live GitHub state below. Historical notes are retained for auditability.
+
+### Agentest — PR #1161 (NT-044)
+- Live PR: https://github.com/srpadmanabhuni/agentest/pull/1161
+- State: OPEN; GitHub reports `mergeable=true`; not merged.
+- Exact pushed PR head: `5a17eb9e242115f72c7392aab8a61b99cef018da`.
+- Current base/main SHA: `3288f55aaeb26a559b18af869960c88cb536ed22`.
+- Confirmed the pushed head's parent is the current base SHA; `git merge-base HEAD upstream/main` equals `upstream/main`. The maintainer's 2026-12-24 09:22 UTC rebase request is therefore addressed by the current branch state; no further rebase or force-push was needed.
+- Exact pushed head was checked out locally and revalidated on Windows/Python 3.13: `python -m pytest -q tests/test_contribute_trace.py` — **193 passed in 151.94s**; `ruff check tests/test_contribute_trace.py` — passed; `git diff --check` — passed. A pytest-asyncio deprecation warning appeared; it did not fail the suite.
+- Current GitHub Actions runs on this head: `ci` #51573244233 and `verdict-diff` #51573244422 are both completed with conclusion `action_required`; job listing is empty, indicating the workflows have not started. The contributor account cannot approve maintainer-gated runs.
+- Successfully posted a fresh validation/status comment using the authenticated local GitHub CLI: https://github.com/srpadmanabhuni/agentest/pull/1161#issuecomment-8031481872. It records the exact head/base, 193 passing tests, Ruff/diff checks, and asks a maintainer to approve the queued workflows.
+- Copilot review attempt again failed due remaining quota; this is not a code review.
+- Next action: wait for maintainer approval, then immediately verify both workflows execute and pass. Do not rebase or push unless upstream/main advances or GitHub reports a new conflict.
+
+### Other currently open authored PRs — live snapshot
+
+| Repository / PR | State | GitHub mergeability | Latest verified checks / discussion | Next action |
+|---|---|---|---|---|
+| SGLang #61094 — https://github.com/sgl-project/sglang/pull/61094 | Open | mergeable=true | Current title is correctly formatted: `[Fix] lfm2: Parse hyphenated tool-call identifiers`. All listed PR workflows are `action_required`; Copilot review quota failed. | Wait for maintainer workflow approval and review; keep LFM2.5 reporter validation outstanding. |
+| Pipecat #7605 — https://github.com/pipecat-ai/pipecat/pull/7605 | Open | mergeable=false | Local focused tests previously recorded 168 passed, Ruff and diff check passed; Read the Docs build passed. Current coverage/format/build/tests workflows are `action_required`. CodeRabbit's currency-expression test finding was addressed in the recorded follow-up. | Recheck merge conflict status and wait for maintainers to approve gated workflows; no duplicate comment needed yet. |
+| DeepEval #4254 — https://github.com/confident-ai/deepeval/pull/4254 | Open | mergeable=true | Current PR-head workflows: Py Core Tests and Py Metrics Tests fail; PR title, Confident tests, lint, and integration pass. Earlier base-commit comparison showed the same two failing tests already fail on base. Greptile confidence 5/5 said change appears safe to merge. Focused local tests recorded 21 passed. | Continue monitoring; do not change unrelated failing tests without new evidence. |
+| ForgeHand #26 — https://github.com/BehaviorForge/forgehand/pull/26 | Open | mergeable=true | No workflow runs found for the current head; Copilot review quota failed. | Await human review/CI. |
+| ForgeHand #25 — https://github.com/BehaviorForge/forgehand/pull/25 | Open | mergeable=true | No workflow runs found for the current head; Copilot review quota failed. | Await human review/CI. |
+| ForgeHand #24 — https://github.com/BehaviorForge/forgehand/pull/24 | Open | mergeable=true | No workflow runs found for the current head; previous comment documents environment protection blocking the isolated test job before tests executed. Copilot review quota failed. | Await maintainer action on the `code-review` environment restrictions; do not describe tests as executed. |
+| vLLM #77284 — https://github.com/vllm-project/vllm/pull/77284 | Open | not yet computed by GitHub (`mergeable=null`) | Author confirmed live server validation for the lost-text fix. Our split-end-tag finding was acknowledged as a separate base-branch bug already addressed by dependency PR #73918; author intends to rebase/add the regression after #73918 lands. Current head workflow runs are `action_required`. | Monitor #73918 and #77284; do not duplicate the parser fix or open a competing PR. |
+
+### Other tracked work and opportunity constraints
+- vLLM dependency PR #73918 remains open; #77284 follow-up is conditional on it landing.
+- SGLang #60422 / PR #61094 remains active; issue discussion and implementation history are preserved above.
+- LiteLLM #60871 is superseded by merged upstream PR #61114; local unpushed work remains abandoned.
+- SNAGLINE #1202 and PyTorch #210897 remain unavailable due matching competing PRs as previously recorded.
+- No new issue was claimed or patched in this reconciliation. Continue quality-first scans only after current review/CI blockers move; avoid duplicate fixes.
+- GitHub notification inbox itself is not exposed by the connected API integration. Tracked PR timelines, PR metadata, and workflow runs were checked directly; the user's supplied screenshot is additional inbox context, not a complete inbox audit.
+- The live authored-open-PR search returned the seven PRs listed above. Previously merged/closed contributions remain in the historical ledger; do not delete them.
