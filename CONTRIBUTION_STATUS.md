@@ -318,3 +318,20 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 
 ### Remaining portfolio
 - No other code changes or public comments were made in this pass. SGLang and Pipecat still require maintainer-approved CI; Pipecat also reports a merge conflict. DeepEval is still mergeable but needs human review. vLLM #77284 remains sequenced behind #73918. ForgeHand #24 remains blocked by environment protection; #25/#26 await review. Transformers #52320 remains closed without merge; closure reason not established.
+
+
+## Live follow-up — 2026-12-24 (latest check)
+
+### Agentest PR #1326 — T2-004 approval ordering
+- Current head: `bf0f3ec0c096870543843ba6def3c0cdd3b071ee`; PR remains OPEN and GitHub reports mergeable=true.
+- The CI rerun includes successful `failure-registry` and `verdict-diff` workflows. Main `ci` run #51624005079 was still in progress at the latest check.
+- In the Python 3.12 job, the broad pytest suite and standards-based checks had passed through the native-log/OTLP end-to-end checks; wheel-install smoke was running. Python 3.11 and Windows jobs were still running their test steps. Ruff and offline catalogue/version/docs checks had passed.
+- No maintainer response or merge confirmed. Do not describe the PR as CI-green until the main workflow completes.
+
+### Other portfolio checks
+- SGLang #61094 remains OPEN and mergeable; current head title is compliant. Existing comment already asks for approval of fork-originated workflows; all current-head workflows are action_required, so no duplicate comment was posted.
+- Pipecat #7605 remains OPEN with a merge conflict (GitHub mergeable=false). Existing full thread already records the corrected currency regression test (168 focused tests passed) and a request for gated CI approval. No duplicate comment was posted.
+- DeepEval #4254 remains OPEN and mergeable. Existing review/CI context remains unchanged; no new comment was posted because the prior request attempt was denied (HTTP 403).
+- ForgeHand #24/#25/#26 remain OPEN and mergeable. #24 already documents the environment-protection block; #25/#26 have no new discussion comments. No additional comments were posted without actionable maintainer feedback or executable CI.
+- Transformers #52320 remains CLOSED without merge. The fetched discussion contains the initial CI security-gate notice and the contributor's request for approval, but no closure explanation; do not infer why it was closed.
+- Agentest #1320, #1129 and #1132 remain unpatched. The missing revocation-event contract, missing read-only tool declaration evidence, and need to reproduce the exact refund trace remain unresolved; no speculative changes were made.
