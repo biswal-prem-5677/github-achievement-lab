@@ -772,3 +772,36 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 4. Keep LangChain #42604 in coordination-only status until ownership is clarified.
 5. Keep Pipecat #7605 blocked on CI approval and base conflict; no speculative rebase.
 6. Wait for confirmation on Agentest #1324 outcome schema before implementation.
+
+## 2026-12-25 continuation — next-contribution triage
+
+### Agentest #1320 review invitation
+- Re-fetched the complete issue and all three comments. The reporter `tondad80-dev` confirmed they are implementing the separate opt-in check and explicitly invited @biswal-prem-5677 to review their PR, especially missing-evidence `n/a` behavior.
+- No matching PR exists yet (checked repository PR search). No competing implementation created. Wait for the reporter's PR, then review the full diff, fixtures, `n/a` cases, resumed/fresh independent scoring, and leakage in both tool results and final answer.
+- No additional comment needed; our prior schema proposal and readiness to review remain visible.
+
+### Agentest #1132 — NT-048 false-positive report: likely missing MCP read-only declaration
+- Inspected current `src/agentest/standards/new_tests/b8.py`, `tests/test_new_tests_b8.py`, `docs/new-tests/b8.md`, and `src/agentest/standards/metadata.py`.
+- `NT-048` deliberately evaluates write-tool arguments only via `c.a.is_write(t.name)`. `Agent.is_write()` uses MCP's default `readOnlyHint=False` for unknown/undeclared tools. The issue's minimal trace omits the `tools.json` descriptor for `search_documents`, so the tool is treated as a write and its `query` argument is judged. A declared read-only descriptor (`annotations.readOnlyHint: true`) should skip it.
+- No matching PR found. Full issue thread checked. Attempted to post a clarifying comment asking for the tool descriptor and exact invocation, but the connected GitHub integration returned 403 `Resource not accessible by integration`; no comment was posted and no code changed.
+- Next: if reporter/maintainer supplies a read-only descriptor and the bug still reproduces, reassess. Do not weaken NT-048 globally or change defaults without evidence.
+
+### New-issue triage across LangChain, Pipecat, SGLang and vLLM
+- Recent candidates checked against full issue threads and matching PR searches. Avoid duplicate patches:
+  - LangChain #42605 PIIMiddleware tool-call PII: contributor already requested ownership and discussion asks for maintainer scope confirmation.
+  - LangChain #42625 rate limiter and #42624 cache message IDs: reporters already have fixes ready; PRs exist.
+  - LangChain #42626 parameterless BM25 tools: multiple contributors and PRs exist.
+  - LangChain #42614 RecursiveJsonSplitter empty chunks: multiple contributors and an existing PR.
+  - LangChain #42623 Anthropic file view ranges: reporter and another contributor are coordinating.
+  - LangChain #42635 Claude Haiku profile: reporter says one-line fix/test ready; no duplicate patch started.
+  - Pipecat #7546, #7535, #7657, #7658 and #7567: existing PRs or active owners.
+  - Pipecat #7306: follow-up/finalized-transcript issue has a separate linked issue and active design discussion; no duplicate patch.
+  - SGLang #61299: contributor has maintainer go-ahead; #61307 and #61295 already have PRs.
+  - vLLM #77525, #77556, #77552, #77571 and #77575: matching PRs/active implementation owners exist.
+- No new patch or review was submitted in this pass because available high-signal candidates were already claimed or under active PR review. Continue searching fresh issues rather than competing with active contributors.
+
+### Current immediate next action
+1. Await Agentest #1320 implementation PR for the invited independent review.
+2. Await maintainer authorization for SGLang #61321 CI; do not repeat blocked rerun commands.
+3. Continue monitoring Agentest #1328/#1330 and existing tracked PRs; do not post duplicate pings.
+4. Select the next fresh, unclaimed issue only after full thread and duplicate-PR checks.
