@@ -203,3 +203,11 @@ This section supersedes earlier notification/PR status notes wherever they confl
 3. vLLM #77284: reply that we agree to keep this PR scoped, then monitor dependency #73918. Do not duplicate its fix.
 4. Vaidya Sakhi: continue from merged main; keep the staging-only / no-clinician-approval limitation explicit.
 5. LiteLLM and Langfuse discussion notifications require no immediate reply.
+
+## Langfuse maintainer decision — 2026-12-24
+
+- New maintainer update in Langfuse Discussion #22944: SLevett spoke with the Langfuse engineering team. They rejected the proposed WAF exception/rules because they do not consider limiting internal tRPC route names logical; they prefer not to constrain route naming unless this becomes a recurring pattern.
+- This is a decision against the proposed workaround, not a rejection of the original observation that a WAF rule can produce false positives for tRPC paths.
+- Recommended disposition: acknowledge the engineering team's reasoning, thank the maintainer for checking internally, and close the loop. Do not push for the WAF exception or suggest renaming routes. Reopen only if the false-positive pattern recurs or new evidence changes the trade-off.
+- No code change or further technical action is currently warranted from our side.
+- Link: https://github.com/orgs/langfuse/discussions/22944
