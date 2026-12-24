@@ -90,3 +90,13 @@ Decision: no speculative new claim/comment/PR was made. Continue with the mainta
 - PyTorch #210897: two competing draft PRs #210972 and #210976 now explicitly fix the issue; remove from candidate pool.
 - GitHub notification inbox: no notification-list action is exposed in the connected GitHub tool set, so the notification inbox itself could not be queried. Tracked PR/issue timelines and metadata were checked directly.
 - Opportunity scan: no fresh issue passed all duplicate/claim/reproducibility checks in the newly searched PyTorch, SGLang, and LiteLLM queues. No new issue was claimed or patched. Best next action remains to finish Agentest #1161's CI gate; the best new issue opportunity is currently none verified.
+
+## Reconciliation and next candidate — 2026-12-24 (Asia/Kolkata)
+
+- LiteLLM #60871: superseded by upstream PR #61114; the issue is closed and the upstream fix merged. The user's local unpushed branch is abandoned; no further submission planned.
+- SNAGLINE #1202: no longer available. A directly matching open PR #1222, "fix(state): validate Redis lock settings before building the client", now implements the reported behavior. Do not duplicate.
+- Agentest #1161: latest GitHub metadata still shows OPEN, mergeable=true, base SHA `8315ad4f7977d3e18ab9b6f60a2b6efee7664cf8`, head SHA `de6e3cf90f16f5d32ecb1d0ac90df157fcd8a3de`. One commit ahead, zero behind current main. No merge confirmed; CI remains last known action_required. No new rebase/push performed.
+- vLLM #77284: still open and mergeable; dependency #73918 remains open. Continue monitoring; no duplicate patch.
+- New SGLang scan: #59937 already has a matching PR; #60542 has a matching PR; #60482 has a matching PR; #60423 has a matching PR; #60569 has an explicit contributor claim. #60422 (LFM2 parser loses tool calls with hyphenated tool/argument names) remains open, unassigned, with no matching open PR found by exact issue/keyword searches. Issue has a CPU-only direct parser reproducer. Candidate selected for source/test inspection; not claimed, patched, or submitted yet.
+- Other vLLM parser issues #77003 and #77002 already have directly relevant PRs; #77139 has active follow-up PRs and maintainer coordination. No duplicate work started.
+- No tests have been run for SGLang #60422 yet. Next step is inspect parser/test implementation and reproduce locally before any claim or patch.
