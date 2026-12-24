@@ -723,3 +723,52 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - Repository log explicitly requires a maintainer to comment `/tag-and-rerun-ci` (or `/approve-ci` if already tagged) before the CPU suite can run. The connected GitHub integration cannot rerun workflow jobs due 403 permission, so no bypass was attempted.
 - Posted `/rerun-test test/registered/bench_fn/test_benchmark_datasets_api.py` and a transparent request asking a maintainer to run `/tag-and-rerun-ci`. Awaiting maintainer authorization.
 - No local test execution has been claimed. Actual focused regression remains unverified until authorized CI runs.
+
+## 2026-12-25 notification reconciliation (screenshot inbox: 22)
+
+### Agentest #1320 — independent review invitation
+- Issue https://github.com/srpadmanabhuni/agentest/issues/1320 remains OPEN and unassigned; full issue body and all three comments checked.
+- Reporter ton dad80-dev (login `tondad80-dev`) explicitly asked @biswal-prem-5677 to independently review their implementation, especially cases where missing revocation/publication evidence must yield `n/a`, not pass.
+- No matching PR exists yet. Do not implement a competing version; wait for their PR, then independently review the event schema, evidence completeness, resumed/fresh-session scoring, and pass/fail/n-a fixtures. Acknowledge only if useful; no response posted in this pass.
+
+### MTEB #6460 — resolved by another contributor
+- Issue https://github.com/embeddings-benchmark/mteb/issues/6460 is CLOSED as completed.
+- Fix merged as https://github.com/embeddings-benchmark/mteb/pull/6554 (author Boulea7); it preserves variable-length multi-vector embeddings, strips attention-mask padding, routes multi-vector scoring through masked `max_sim`, and preserves caller-supplied zero rows and single-vector subclasses.
+- Five synthetic PyTorch tests and Ruff/format checks are recorded in the merged PR. Our previous comment only documented reproduction/investigation; no patch was submitted by us. Mark as resolved externally; do not duplicate.
+
+### LangChain #42604 — coordination remains necessary
+- Issue https://github.com/langchain-ai/langchain/issues/42604 remains OPEN, unassigned; full issue and all three comments checked. No matching PR found.
+- Another contributor (`yugborana`) already expressed interest. Our earlier comment explicitly asked maintainers whether a separate test/implementation slice was available and said we would wait rather than duplicate.
+- New comment from `eshaanjain26` proposes composition-time invariant: wrapping an agent as a tool must not widen authority beyond outer approval policy. Suggested matrix: inner shell call pauses under outer interrupt; read-only call proceeds; stricter inner policy wins. If propagation is impossible, warn when outer approval middleware is not inherited.
+- No direct maintainer assignment or coordination response yet. Do not claim or implement until ownership is clarified; monitor for a coordination opportunity.
+
+### SGLang #61321 — title corrected; all substantive CI still blocked
+- PR https://github.com/sgl-project/sglang/pull/61321 remains OPEN and mergeable at head `61981337bc4174fe6ccf093fecd2c27064dd76dd`.
+- Current check-runs show `Check PR title` SUCCESS and `pr-gate` SUCCESS. The failed PR Title run `51641043289` is historical and superseded by the later successful title check `51641127795`.
+- Base test orchestration remains skipped because the fork PR requires maintainer authorization; `pr-test-finish` failure is due to skipped tests, not a failing assertion. Other hardware/extra workflows report `action_required` or skipped. No actual focused CPU test has run.
+- Our `/rerun-test` request was rejected by repository policy (`cooldown_interval_minutes: 0` not enabled; write permission required). Do not repeat the command. We already asked a maintainer to run `/tag-and-rerun-ci`; await authorization.
+
+### Agentest PR #1328 and #1330 — automated review positive, human review pending
+- #1328 (BF-003) remains OPEN and mergeable; Copilot review recommends approval, no open issues. Requested reviewer remains `srpadmanabhuni`. No human maintainer approval/merge found.
+- #1330 (EX-004) remains OPEN and mergeable; two Copilot reviews recommend approval, no open issues. A later Copilot request failed due to review quota; it does not invalidate the earlier positive automated reviews. Requested reviewer remains `srpadmanabhuni`. No human maintainer approval/merge found.
+- Do not post duplicate review pings; both requested-reviewer assignments are active.
+
+### Pipecat #7605 — reviewer LGTM, merge conflict persists
+- PR https://github.com/pipecat-ai/pipecat/pull/7605 remains OPEN and currently reports `mergeable=false`.
+- Reviewer `lxcxjxhx` independently ran the exact head tests: 168 passed, 163 subtests passed, and gave LGTM. The earlier CodeRabbit actionable currency-test comment was addressed by adding a recognized `$42.50` case; user's recorded local validation is 168 passed plus Ruff/diff checks.
+- Existing workflow authorization gates remain unresolved. No rebase attempted because no verified local checkout is available.
+
+### Agentest #1324 — outcome schema proposal still awaiting maintainer confirmation
+- Full latest issue comments fetched. Maintainer's earlier guidance supports an Agentest-owned explicit outcome enum and distinct cancellation semantics. Our proposed `agentest.tool.call.outcome` values `allowed`, `denied`, `cancelled`, `error`, with absence=unknown, remains awaiting confirmation; no new maintainer reply found. Do not implement before agreement.
+
+### Confirmed closed/merged work
+- Agentest #1326 (T2-004) is merged; no action.
+- MTEB #6460 is resolved by external merged PR #6554; no duplicate work.
+
+### Current priority queue
+1. Wait for the Agentest #1320 author's PR and perform the invited independent review (especially `n/a` semantics).
+2. Monitor SGLang #61321 for maintainer CI authorization; do not rerun blocked commands.
+3. Monitor Agentest #1328 and #1330 for human review/merge; no duplicate pings.
+4. Keep LangChain #42604 in coordination-only status until ownership is clarified.
+5. Keep Pipecat #7605 blocked on CI approval and base conflict; no speculative rebase.
+6. Wait for confirmation on Agentest #1324 outcome schema before implementation.
