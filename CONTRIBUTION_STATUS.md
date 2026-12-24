@@ -715,3 +715,11 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 ### Agentest review requests
 - Agentest #1328 and #1330 remain open and mergeable, with `srpadmanabhuni` already listed as requested reviewer on both. Both have Copilot approval recommendations; these are not maintainer approvals.
 - No extra reminder comment posted: both PRs were submitted/recently updated within the same day, and the maintainer review request is already active. Avoid noisy duplicate review pings; wait for human feedback.
+
+### SGLang #61321 CI/title follow-up (2026-12-24)
+- Corrected title from invalid `[Bug] ...` to `[Fix] benchmark: Use first non-empty turn for agentic trace prompt length`, matching SGLang's required type/scope convention.
+- Rechecked checks: `Check PR title` now SUCCESS; `pr-gate` SUCCESS.
+- Base PR test orchestration skipped all actual test jobs because the PR is from a fork and the head commit has no maintainer run-CI approval. The `pr-test-finish` job failed only because tests were skipped; it is not a test assertion failure.
+- Repository log explicitly requires a maintainer to comment `/tag-and-rerun-ci` (or `/approve-ci` if already tagged) before the CPU suite can run. The connected GitHub integration cannot rerun workflow jobs due 403 permission, so no bypass was attempted.
+- Posted `/rerun-test test/registered/bench_fn/test_benchmark_datasets_api.py` and a transparent request asking a maintainer to run `/tag-and-rerun-ci`. Awaiting maintainer authorization.
+- No local test execution has been claimed. Actual focused regression remains unverified until authorized CI runs.
