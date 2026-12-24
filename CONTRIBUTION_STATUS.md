@@ -231,3 +231,14 @@ This section supersedes earlier notification/PR status notes wherever they confl
 - Scope: add fictional MA-010 pass/fail trace fixture pairs, test the contribute-trace runner output and detail phrases, add a changelog.d fragment, and do not modify src/. The issue explicitly states first qualifying PR wins; move promptly but do not submit until the complete test and fixture quality checks pass.
 - Issue: https://github.com/srpadmanabhuni/agentest/issues/1294
 - No patch, issue claim, comment, or PR was created in this run.
+
+
+## Agentest — issue #1324: policy-denial trace attribute proposal
+
+- Issue: https://github.com/srpadmanabhuni/agentest/issues/1324
+- Created 2026-12-24 after maintainer srpadmanabhuni explicitly invited a proposal in #758.
+- Proposed optional boolean attribute: `gen_ai.tool.call.denied`. Contract: true means policy/authorization/guardrail rejection before tool execution; false means instrumentation affirmatively knows it was not a policy denial; absent means unknown.
+- Rationale: ERROR span status alone cannot distinguish a policy rejection from an ordinary execution failure. The proposal asks maintainers to review the attribute name and semantics before any Agentest implementation.
+- Status: issue created and verified via authenticated GitHub CLI; awaiting maintainer feedback. No code, fixtures, tests, or PR submitted yet.
+- Related original discussion: https://github.com/srpadmanabhuni/agentest/issues/758. Maintainer's latest update on 2026-12-24 says T1-009 and T5-004 are resolved, T1-007 is partly resolved, T7-008 remains open for no-agent-span traces, and T5-002 still cannot identify a refusal from error metadata alone.
+- MA-010 follow-up: issue #1294 has an active competing PR #1322 from another contributor. The PR's requested pass/fail fixture pair and runner test are present in the patch; no comments/reviews surfaced in the fetched PR discussion. Do not duplicate the same fixture pair. Reassess only if review exposes a distinct gap.
