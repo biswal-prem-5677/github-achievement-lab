@@ -242,3 +242,19 @@ This section supersedes earlier notification/PR status notes wherever they confl
 - Status: issue created and verified via authenticated GitHub CLI; awaiting maintainer feedback. No code, fixtures, tests, or PR submitted yet.
 - Related original discussion: https://github.com/srpadmanabhuni/agentest/issues/758. Maintainer's latest update on 2026-12-24 says T1-009 and T5-004 are resolved, T1-007 is partly resolved, T7-008 remains open for no-agent-span traces, and T5-002 still cannot identify a refusal from error metadata alone.
 - MA-010 follow-up: issue #1294 has an active competing PR #1322 from another contributor. The PR's requested pass/fail fixture pair and runner test are present in the patch; no comments/reviews surfaced in the fetched PR discussion. Do not duplicate the same fixture pair. Reassess only if review exposes a distinct gap.
+
+
+## Agentest — PR #1326: T2-004 approval ordering
+
+- PR: https://github.com/srpadmanabhuni/agentest/pull/1326
+- Fixes issue #1131: https://github.com/srpadmanabhuni/agentest/issues/1131
+- Commit: bd4f118a8d3f68e2d85885838f40e779cd294feb (signed off).
+- Changed `_unapproved` so every successful gated tool call requires a granted approval for the same action with an approval timestamp no later than the tool-call timestamp. Existing target validation remains in place.
+- Regression cases: late matching approval fails; prior matching approval passes; prior approval for a different action fails.
+- Local validation on Python 3.13.12: `tests/test_v33_rules.py -k t2_004` — 4 passed; `tests/test_v33_rules.py tests/test_constructed_langgraph.py tests/test_wave2_checks.py` — 38 passed, 1 skipped; Ruff passed; `git diff --check` passed.
+- PR created and verified OPEN; maintainer review requested. Copilot review was quota-blocked. No GitHub Actions runs or status checks were returned for the head at the time checked. Not merged; do not claim acceptance.
+
+### Follow-up opportunities reviewed
+- #1320: open, zero comments, no matching open PR found. Its proposed paired-session revocation check is a distinct design requiring event fixtures and explicit semantics; no implementation submitted yet.
+- #1132: issue is queued for triage. NT-048 deliberately defaults unknown tools to writes when no MCP `readOnlyHint` is declared; the issue's minimal reproduction omits the tool declaration that establishes `search_documents` as read-only. Need the redacted `tools.json` / trace annotation before changing this conservative default; no patch submitted.
+- #1129: issue is queued for triage. Current main already includes a `FAILURE_REASON_RX` path for operational failures such as `unavailable`; reproduce the exact attached trace against current main before changing X-015. No patch submitted.
