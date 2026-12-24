@@ -517,3 +517,30 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 ### Local environment
 - C: drive free space observed at 73.12 GB in this pass.
 - Existing Agentest #1326 worktree is clean on `prem/t2-004-approval-order`, HEAD `bf0f3ec0c096870543843ba6def3c0cdd3b071ee`; no uncommitted files were touched.
+
+
+## Execution update — 2026-12-24 (latest)
+
+### Agentest #1328 — CI progressing
+- PR remains OPEN and mergeable; head `91558653764fd491dac1d6122bc255e6296fe5a4`.
+- Main CI run #51629996680: `failure-lab`, `action-self-test`, and `otel-sdk-conformance` completed SUCCESS.
+- Python 3.11, Python 3.12 and Windows test jobs were still IN PROGRESS at last poll. No failures reported at that point; do not claim full CI green yet.
+- Copilot review still recommends approval; maintainer review remains outstanding.
+
+### Pipecat #7605 — merge conflict confirmed by base drift
+- PR head `3f4a993a817ed54d9e1fb5cb05203f930cb83029`, original base `ae2f25c39c92b0af1a11d0392d1068853786c6b9`.
+- Current main is `7d96b511273d93a84ba1a1c762a89ea3a70477e1`; compare reports branch diverged, 3 commits ahead and 264 commits behind. PR metadata still reports `mergeable=false`.
+- An external reviewer `lxcxjxhx` checked out the exact PR head and independently ran the voice-formatting tests: 168 passed, 163 subtests passed; they confirmed the Language StrEnum normalization and transform gating behavior and said LGTM. This materially strengthens correctness evidence.
+- Issue #7265 discussion has no further maintainer decision; the PR body still says 166 passed (outdated relative to subsequent 168-test run).
+- Rebase is not attempted: remote desktop shell did not return a usable working-tree/disk listing, and no Pipecat checkout was verified. Do not force-update branch or use API-only file edits to simulate a rebase. Need a verified isolated checkout and conflict resolution followed by tests.
+
+### SGLang #61094 / DeepEval #4254 / vLLM #77284
+- SGLang current workflows remain `action_required`; no code execution. Existing PR text accurately documents that focused pytest could not run on Windows because of Unix-only `resource`. Keep awaiting maintainer action and upstream focused CPU/LFM2.5 checks.
+- DeepEval remains open and mergeable. Focused tests and lint are green; Py Core and Py Metrics failures are known on base as well. No new human review. No duplicate review request.
+- vLLM #77284 remains scoped to lost text before FunctionGemma start tag. Maintainer asked to defer split-end-tag buffering fix until #73918 lands. Existing agreement stands.
+
+### ForgeHand #24/#25/#26
+- PRs remain open/mergeable. Their latest `ForgeHand / verified` status is failure, but workflow jobs were still in `waiting` and no test logs were available. Do not represent as code/test failures. #24's previously documented environment protection gate remains; #25/#26 need maintainer-side workflow execution or accessible logs.
+
+### Operational constraint
+- Remote Desktop Commander returned a process that stalled after emitting only an initial `DISK` marker; disk/worktree state could not be verified. No local repository state was changed during this pass.
