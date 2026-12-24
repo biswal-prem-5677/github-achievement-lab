@@ -258,3 +258,49 @@ This section supersedes earlier notification/PR status notes wherever they confl
 - #1320: open, zero comments, no matching open PR found. Its proposed paired-session revocation check is a distinct design requiring event fixtures and explicit semantics; no implementation submitted yet.
 - #1132: issue is queued for triage. NT-048 deliberately defaults unknown tools to writes when no MCP `readOnlyHint` is declared; the issue's minimal reproduction omits the tool declaration that establishes `search_documents` as read-only. Need the redacted `tools.json` / trace annotation before changing this conservative default; no patch submitted.
 - #1129: issue is queued for triage. Current main already includes a `FAILURE_REASON_RX` path for operational failures such as `unavailable`; reproduce the exact attached trace against current main before changing X-015. No patch submitted.
+
+
+## Live portfolio reconciliation — 2026-12-24 21:43 IST
+
+This reconciliation supersedes prior live status snapshots where they conflict.
+
+### Agentest PR #1326 — T2-004 approval ordering
+- PR remains OPEN, mergeable=true, head `bd4f118a8d3f68e2d85885838f40e779cd294feb`.
+- Current GitHub Actions are NOT green: `ci` failed; failure-registry, verdict-diff, and welcome workflow passed.
+- Inspected both failing test jobs (Windows and Python 3.11): both fail only at `tests/test_end_to_end_showcase.py::test_end_to_end_showcase_reproduces`. The showcase's generated broken-trace report differs from the committed golden report after T2-004/T2-012 diagnostic text changed from `without approval` to `executed before matching approval`. The rule/test jobs themselves ran; overall totals were 1 failed, 3677 passed, 14 skipped, 2 xfailed on Python 3.11 and 1 failed, 3677 passed, 14 skipped, 2 xfailed on Windows.
+- This is a real regression in the PR's expected-output fixture, not a baseline failure. Do not claim CI green. Next: regenerate the broken showcase report from the PR head, inspect the exact diff, update the committed golden report (and any other expected report if changed), run the showcase plus focused T2-004 tests, then push and verify CI.
+- No patch pushed yet; the connected desktop process did not return usable output during this reconciliation.
+
+### SGLang PR #61094
+- OPEN, latest head `0476550cfbbcd94f8b72d18ac94e721c58db22af`, mergeable=true.
+- All nine listed workflow runs on this head are completed with `action_required`; jobs did not execute. The existing comment already asks a maintainer to approve fork-originated workflows. Current title is valid; the bot's title-format failure was on an older commit. No duplicate request posted.
+
+### Pipecat PR #7605
+- OPEN, latest known head `3f4a993a817ed54d9e1fb5cb05203f930cb83029`, mergeable=false.
+- Read the current patch and full PR discussion. CodeRabbit's currency test finding is addressed in the patch: the French non-English test includes the recognized `$42.50` expression. Existing contributor comment records 168 passing focused tests, Ruff, diff check, and successful Read the Docs build.
+- Coverage/format/build/tests remain `action_required`; only Read the Docs status is green. Merge conflict remains unresolved; do not claim merge-ready.
+
+### DeepEval PR #4254
+- OPEN, mergeable=true, head `f5d0ce8b74cd0cd2b7c3ababfd01b4916a9c1b10`.
+- Py Core Tests and Py Metrics Tests fail; lint, PR title, Confident tests, and integration pass. Greptile gave confidence 5/5 and said safe to merge. The prior base-commit comparison recorded by the contributor shows the same failures on base; focused local tests recorded 21 passed.
+- A new human-review request comment attempt returned GitHub API 403 (resource not accessible). Verified by refetching the thread that no new comment was posted. Do not retry through the same integration; wait for maintainer review or use an authorized path.
+
+### vLLM PR #77284 and dependency #73918
+- #77284 remains OPEN, mergeable=true on current metadata; reporter provided live-server validation for the lost-text fix.
+- Dependency #73918 remains OPEN and unmerged. Maintainer requested that #77284 remain narrowly scoped and the separate split-end-tag case be handled after #73918 lands.
+- Posted and verified agreement to keep scope narrow: https://github.com/vllm-project/vllm/pull/77284#issuecomment-8039132588.
+- Do not duplicate #73918's buffering fix; monitor dependency and re-evaluate the combined parser after it merges.
+
+### ForgeHand PRs #24, #25, #26
+- All remain OPEN and mergeable=true.
+- #24 has an existing contributor comment documenting that environment protection blocks the isolated test job before tests execute; no test result is available.
+- #25 and #26 have no human review surfaced in the fetched discussion. Copilot review attempts were quota-blocked. Current combined status for all three is failure; no workflow run detail was exposed through the queried run endpoint.
+- No additional comments or code changes posted.
+
+### Transformers PR #52320
+- CLOSED without merge, head `5ba4357a85ae10ac18f323bc6b0fc71cc19611fb`.
+- Current CI shows PR CI and documentation build failures; docs-check remained pending. The closing reason is not present in the fetched comments, so do not infer whether closure was author-initiated, maintainer-initiated, or caused by a technical blocker. Retrieve timeline/closure context before deciding whether to revive the work.
+
+### Other Agentest investigations
+- #1320, #1132, and #1129 remain unpatched for the previously recorded reasons: event-fixture contract not established; read-only tool declaration evidence missing; and exact attached trace must be reproduced before changing current behavior.
+- No issue comments or duplicate PRs were created for these investigations.
