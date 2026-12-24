@@ -166,3 +166,40 @@ This section supersedes earlier status statements above wherever they conflict w
 - No new issue was claimed or patched in this reconciliation. Continue quality-first scans only after current review/CI blockers move; avoid duplicate fixes.
 - GitHub notification inbox itself is not exposed by the connected API integration. Tracked PR timelines, PR metadata, and workflow runs were checked directly; the user's supplied screenshot is additional inbox context, not a complete inbox audit.
 - The live authored-open-PR search returned the seven PRs listed above. Previously merged/closed contributions remain in the historical ledger; do not delete them.
+## Notification reconciliation — 2026-12-24 17:10 IST
+
+## Notification reconciliation — 2026-12-24 17:10 IST
+
+This section supersedes earlier notification/PR status notes wherever they conflict with the live GitHub state below.
+
+### Inbox review
+- Queried the authenticated GitHub notifications feed on the user's connected Windows machine. There were **12 unread notifications** in the unread feed, plus recent read notifications. The review covered the current notification page and tracked work; it was not a blanket claim that every historical notification was reviewed.
+- The supplied screenshot's LiteLLM Discussions notification is a mention in BerriAI/litellm Discussion #60917. FerranSuils added a follow-up at 2026-12-24 11:25 UTC that agrees with our routing explanation and adds important caveats:
+  - LiteLLM 429/cooldown is best-effort failover, not reliable per-account daily-quota tracking; maintain quota state and exclude exhausted deployments if deterministic switching is required.
+  - Verify provider terms; do not base the product on aggregating free-tier allowances.
+  - Keep provider/master credentials server-side; the desktop client should authenticate to the app's own service.
+  - Keep hard per-customer usage limits and model real input/output unit economics.
+  - No reply is required from us; this is an informative corroborating comment.
+  - Link: https://github.com/BerriAI/litellm/discussions/60917#discussioncomment-20693017
+- Langfuse Discussion #22944: maintainer SLevett confirmed the endpoint names are tRPC procedure names and recommended a narrow WAF exception for the file-extension rule under `/api/trpc/` on the Langfuse host only. Renaming two procedures would not address all matching names; they will discuss options with engineering. This aligns with our earlier response. No follow-up action requested from us.
+  - Link: https://github.com/orgs/langfuse/discussions/22944#discussioncomment-20691835
+- SGLang PR #61094 generated multiple CI notifications. All nine current-head workflow runs retrieved for SHA `0476550cfbbcd94f8b72d18ac94e721c58db22af` are completed with `action_required`; jobs did not run. The current title `[Fix] lfm2: Parse hyphenated tool-call identifiers` conforms to the title convention; an earlier PR-title workflow failure was from an earlier run. The PR is open and GitHub currently reports `mergeable=true`. Human reviewers requested: Jiminator and JustinTong0323. Claude review says fork reviews are disabled unless a maintainer invokes it; Copilot review was blocked by quota. Local pytest collection remains blocked by missing `xgrammar`; do not describe tests as passed.
+  - Link: https://github.com/sgl-project/sglang/pull/61094
+- vLLM PR #77284: maintainer Manitchahar replied to our split-end-tag finding, confirmed it is a separate base-branch issue already fixed by dependency PR #73918, and asked to keep #77284 scoped to lost text before `<start_function_call>`, with the text/call/text/call case handled in a follow-up. The reporter's live-server test supports the current lost-text fix. Recommended next response: briefly agree to keep this PR scoped and defer the separate streaming sequence. No reply posted in this reconciliation.
+  - Link: https://github.com/vllm-project/vllm/pull/77284#issuecomment-8011849362
+- Agentest PR #1161: the latest event is our own validation comment (193 passed, Ruff and diff check passed); maintainer has not replied since the 09:22 UTC request to rebase. Live state remains OPEN, `mergeable=true`, base SHA `3288f55aaeb26a559b18af869960c88cb536ed22`, head SHA `5a17eb9e242115f72c7392aab8a61b99cef018da`. The `ci` and `verdict-diff` runs remain gated as `action_required`. No further code action is currently required from us.
+  - Link: https://github.com/srpadmanabhuni/agentest/pull/1161
+
+### Newly confirmed merged milestones — Vaidya Sakhi
+- PR #6, `feat: v0.7 runtime server, emergency layer, output filter, embeddable widget`, was merged on 2026-12-24 02:29:20 UTC. Merge commit: `0bc25358538e0518dbe25de14a2a955c5d2e2874`.
+  - Link: https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pull/6
+- PR #7, `feat: v0.7.1 one-command staging demo`, was merged on 2026-12-24 02:35:45 UTC. Merge commit: `c5e037d19bf53855b95dea5aa1dfb20a43769d41`.
+  - Link: https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pull/7
+- Both PRs explicitly retain staging-only status; neither represents clinician approval or production readiness. Preserve the safety limitation in all future project summaries.
+
+### Next actions
+1. Agentest #1161: wait for maintainer approval and execution of gated CI.
+2. SGLang #61094: wait for maintainer approval of fork workflows and human review; no pytest success claim.
+3. vLLM #77284: reply that we agree to keep this PR scoped, then monitor dependency #73918. Do not duplicate its fix.
+4. Vaidya Sakhi: continue from merged main; keep the staging-only / no-clinician-approval limitation explicit.
+5. LiteLLM and Langfuse discussion notifications require no immediate reply.
