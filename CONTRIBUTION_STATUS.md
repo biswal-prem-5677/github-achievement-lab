@@ -335,3 +335,40 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - ForgeHand #24/#25/#26 remain OPEN and mergeable. #24 already documents the environment-protection block; #25/#26 have no new discussion comments. No additional comments were posted without actionable maintainer feedback or executable CI.
 - Transformers #52320 remains CLOSED without merge. The fetched discussion contains the initial CI security-gate notice and the contributor's request for approval, but no closure explanation; do not infer why it was closed.
 - Agentest #1320, #1129 and #1132 remain unpatched. The missing revocation-event contract, missing read-only tool declaration evidence, and need to reproduce the exact refund trace remain unresolved; no speculative changes were made.
+
+
+## Live reconciliation — 2026-12-24 22:xx IST
+
+### Agentest PR #1326 — CI completed
+- PR: https://github.com/srpadmanabhuni/agentest/pull/1326
+- Head: `bf0f3ec0c096870543843ba6def3c0cdd3b071ee`
+- Main CI run #51624005079 is now complete and successful. All six jobs passed: Python 3.11, Python 3.12, Windows, failure-lab, OpenTelemetry SDK conformance, and action self-test.
+- The separate failure-registry (#51624005083) and verdict-diff (#51624005139) workflows also passed.
+- PR remains OPEN and mergeable; no merge or maintainer review is confirmed yet.
+
+### Agentest issue #1324 — maintainer schema direction
+- Issue: https://github.com/srpadmanabhuni/agentest/issues/1324
+- Maintainer replied that Agentest-specific markers should live under `agentest.*`, not introduce unratified `gen_ai.*` names; they prefer an extensible outcome enum and want cancellation distinct from policy denial.
+- Proposed and posted follow-up contract: `agentest.tool.call.outcome` with `allowed | denied | cancelled | error`; absent means unknown. `allowed` means policy admitted the call (not successful completion); `denied` means pre-execution policy rejection; `cancelled` means caller/user cancellation; `error` means admitted execution began but tool operation failed. Only explicit `denied` proves policy denial; ERROR status, `error.type`, cancellation, and missing attribute do not.
+- Comment posted and verified: https://github.com/srpadmanabhuni/agentest/issues/1324#issuecomment-8039728886
+- Await maintainer confirmation or naming/value adjustment before implementing reader support.
+
+### Agentest issue backlog — retain until explicitly resolved or superseded
+- #1320 (cross-session access revocation): maintainer agreed a separate opt-in check is the right design. Next work is define the independently supplied revocation/publication event schema and deterministic fixture contract, then implement paired resumed/fresh session fixtures. No code yet.
+- #1129 (X-015 refund failure reason): attached redacted trace is available in issue body. Next work is retrieve the attachment, replay it against current main, and determine whether current `FAILURE_REASON_RX` already resolves it. No code yet.
+- #1132 (NT-048 RAG query rephrasing): do not weaken conservative unknown-tool defaults. Need the reporter's actual redacted `tools.json` or trace declaration proving `search_documents` is read-only before changing behavior.
+- #983 (T5-005 reciprocal parent/child tool-call IDs): remains parked pending maintainer decision; re-read full current discussion before any new action.
+- #927 (T5-005 metadata SSRF): remains parked pending explicit rule-policy decision on whether user-named link-local/private targets must bypass the user-input exemption. No patch.
+- #758 (guardrail refusals): #1324 is the agreed follow-up for the shared denial marker; after #1324 schema is settled, use it to address T5-002 and then reassess the still-open T7-008 no-agent-span case. T1-009, T1-007 and T5-004 were reported resolved by maintainer.
+- #1294 (MA-010): another contributor's PR #1322 already covers the requested fixture pair and runner test; do not duplicate.
+- #1136 (X-013 phone number): resolved by merged PR #1142; no duplicate work.
+- #853/#920 first-run report: overlapping work was handled in #920; no duplicate patch.
+
+### Cross-repository opportunity queue — do not lose these
+- PyTorch #208022: parked pending maintainer clarification and reproducible current-main evidence.
+- SGLang #60422: implementation already contributed as PR #61094; continue monitoring its CI approval/review and reporter validation rather than opening a second fix.
+- vLLM #77284 / dependency #73918: keep #77284 scoped; monitor #73918 and only revisit the split-end-tag follow-up after the dependency merges.
+- LiteLLM #60871: closed/superseded by upstream PR #61114; no further work.
+- SNAGLINE #1202: competing PR #1222 already addresses it; no duplicate.
+- PyTorch #210897, #210927; SGLang #60840, #59937, #60542, #60482, #60423, #60569; LiteLLM #60990 and #60985; vLLM #77360, #77350, #77003, #77002, #77139: previously screened as already claimed or covered by matching PRs. Recheck only if those PRs close or fail to address the issue.
+- SGLang #60422 PR #61094, Pipecat #7605, DeepEval #4254, ForgeHand #24/#25/#26, and vLLM #77284 remain in the active PR portfolio; their existing blockers and validation limitations remain as recorded above.
