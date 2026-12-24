@@ -103,13 +103,12 @@ Decision: no speculative new claim/comment/PR was made. Continue with the mainta
 
 - SGLang #60422: reviewed current LFM2 parser and tests; issue remains open with no matching PR found. Posted a concrete implementation/test proposal in issue comment https://github.com/sgl-project/sglang/issues/60422#issuecomment-8017376485. No patch/PR claimed; comment explains reversible quote-aware normalization for both callee and keyword identifiers, restore before tool lookup/serialization, and required non-streaming/streaming regression coverage.
 
-## SGLang #60422 implementation — 2026-12-24
 
-- Created fork `biswal-prem-5677/sglang` and branch `fix/lfm2-hyphenated-tool-identifiers`.
-- Implemented reversible normalization for hyphens in LFM2 Pythonic call targets and keyword argument names, scoped outside string literals; restores original names before registry lookup/serialization.
-- Added regression tests for hyphenated tool+argument names, hyphens in values, reserved keyword composition, and streaming.
-- Draft PR: https://github.com/sgl-project/sglang/pull/61094 (3 commits; 2 files changed).
-- Posted issue follow-up asking reporter to validate against LFM2.5 in streaming and non-streaming modes: https://github.com/sgl-project/sglang/issues/60422#issuecomment-8018816323.
-- Validation: Python compilation passed for both changed files; standalone AST/normalization checks passed including reserved-keyword composition. Focused pytest collection blocked because local Python environment lacks `xgrammar`; full SGLang test suite not run. PR intentionally remains draft until CPU pytest and reporter's live-server checks pass.
+## SGLang #60422 implementation — 2026-12-24 (quality follow-up)
 
-- SGLang #60422 follow-through: fork was created; implementation and six focused regression tests are on `biswal-prem-5677/sglang:fix/lfm2-hyphenated-tool-identifiers`. PR #61094 is now READY FOR REVIEW (not draft): https://github.com/sgl-project/sglang/pull/61094. Head `2640359221ef0a9efcc6fd96ffe08155d4ecea4c`; 2 files changed, 160 additions/1 deletion. Local `py_compile` and standalone AST/helper checks were reported passing; focused pytest collection remains blocked by missing `xgrammar`, and full suite not run. Prior CI attempts were skipped/action_required while draft; ready-for-review transition should start a fresh run. Reporter YiboZh offered real LFM2.5 live-server validation in streaming/non-streaming modes; request is already recorded in issue comment. Do not call this merged or fully validated until CI and reporter results arrive.
+- PR #61094: https://github.com/sgl-project/sglang/pull/61094 — open, ready for review; latest head `0476550` (`0476550` full SHA to be confirmed from GitHub).
+- Hardened `_rename_hyphenated_identifiers` to preserve comments and single-/triple-quoted strings while rewriting only call targets and keyword identifiers.
+- Added regression tests for triple-quoted values and comments (8 focused tests total in the PR class).
+- Local checks on Windows: `py_compile` passed; `ruff check` passed; `ruff format` applied; `git diff --check` passed; standalone extracted-scanner tests passed for normal identifier rewrite, triple-quoted strings, comments, and hashes inside strings.
+- Focused pytest attempted with `PYTHONPATH=python`, but collection is blocked by Windows lacking the Unix-only `resource` module. No pytest cases executed. Do not report the unit suite as passing.
+- Latest GitHub Actions for the PR head remain skipped with `action_required`; maintainer approval/rerun and real LFM2.5 reporter validation are still pending. Not merged.
