@@ -304,3 +304,17 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 ### Other Agentest investigations
 - #1320, #1132, and #1129 remain unpatched for the previously recorded reasons: event-fixture contract not established; read-only tool declaration evidence missing; and exact attached trace must be reproduced before changing current behavior.
 - No issue comments or duplicate PRs were created for these investigations.
+
+
+## Follow-up execution — 2026-12-24
+
+### Agentest #1326 — CI regression corrected and pushed
+- Reproduced the showcase failure locally. The generated clean and broken traces were byte-identical to the committed trace fixtures.
+- Ran `examples/end-to-end/run.sh`; it correctly produced 129/129 pass for the clean trace and 125 pass / 3 fail for the broken trace (T2-004, T2-012, T6-005). The committed broken JSON/Markdown reports were stale only in the T2-004/T2-012 diagnostic strings.
+- Refreshed only `examples/end-to-end/reports/broken.json` and `broken.md`. No source code, trace fixture, or unrelated file changed.
+- Validation: end-to-end showcase test 1 passed; focused T2-004 tests 4 passed; `git diff --check` passed.
+- Commit pushed to the existing PR branch: `bf0f3ec0c096870543843ba6def3c0cdd3b071ee` (`test: refresh approval-order showcase reports`).
+- PR #1326 remains OPEN and mergeable. New CI workflows are queued at the time of this check; wait for their completion before claiming CI green.
+
+### Remaining portfolio
+- No other code changes or public comments were made in this pass. SGLang and Pipecat still require maintainer-approved CI; Pipecat also reports a merge conflict. DeepEval is still mergeable but needs human review. vLLM #77284 remains sequenced behind #73918. ForgeHand #24 remains blocked by environment protection; #25/#26 await review. Transformers #52320 remains closed without merge; closure reason not established.
