@@ -608,3 +608,62 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - Current GitHub snapshot: PR OPEN, requested reviewer `srpadmanabhuni`, mergeable=true; current base SHA `b01409f0fdb5012f93dd968be940ec6e77f3d9e5`. No merge or maintainer review confirmed.
 - Workflow run lookup for the new head returned no PR-event runs at the last check; CI status is therefore pending/unverified, not green.
 - This supersedes the prior candidate note saying #1269 had no matching PR. Do not open another PR or claim issue separately.
+
+## 2026-12-24 late-night reconciliation — notification audit
+
+### Agentest #1161 — NT-044 merged
+- Re-fetched the full PR discussion. Maintainer confirmed merge at 2026-12-24 12:48:59 UTC; PR closed/merged at 12:45:40 UTC.
+- Contribution: NT-044 pass/fail trace pair `state_change_before_deadline` / `state_change_after_deadline`.
+- Mark complete. No further action required.
+
+### Agentest #1326 — T2-004 merged
+- PR https://github.com/srpadmanabhuni/agentest/pull/1326 closed/merged at 2026-12-24 16:42:44 UTC; merge commit `f987e9094aacfe2b345476f765ff4ed8a7ad7611`.
+- Maintainer approved after verifying that T2-004/T2-012 require matching approval at or before each gated tool call; regression covers late, early, and wrong-action approvals. Maintainer confirmed CI green.
+- Mark complete. The screenshot's failed CI activity for branch `prem/t2-004-approval-order` is superseded by the later green checks and merge; do not reopen this work.
+
+### Agentest #1328 — BF-003 awaiting maintainer
+- PR https://github.com/srpadmanabhuni/agentest/pull/1328 remains OPEN and mergeable at head `91558653764fd491dac1d6122bc255e6296fe5a4`.
+- Latest main CI: all six jobs successful; verdict-diff successful (confirmed in the existing verified run record).
+- New Copilot review at https://github.com/srpadmanabhuni/agentest/pull/1328#pullrequestreview-6499030968 recommends approval and reports no open issues. This is automated review, not maintainer approval.
+- Requested maintainer review remains pending. No further comment is needed now; monitor for maintainer action.
+
+### Agentest #1324 — policy-denial outcome proposal awaiting maintainer confirmation
+- Issue https://github.com/srpadmanabhuni/agentest/issues/1324 remains OPEN.
+- Full thread checked. Maintainer welcomed the proposal but advised keeping the attribute Agentest-owned until upstream GenAI semantic conventions standardize it, favored an extensible outcome enum over a boolean, and requested separate cancellation semantics.
+- Our latest reply proposes optional `agentest.tool.call.outcome` with values `allowed`, `denied`, `cancelled`, `error`; absence means unknown. Only explicit `denied` proves pre-execution policy rejection; `cancelled`, runtime `error`, span ERROR, and absence do not.
+- Wait for maintainer confirmation or naming/value adjustment before implementing reader support. Do not start a speculative patch or post a duplicate follow-up.
+
+### Agentest #1294 — MA-010 unavailable
+- The maintainer-suggested issue https://github.com/srpadmanabhuni/agentest/issues/1294 is now CLOSED (completed). Its discussion shows another contributor had already posted a concrete claim/plan before closure.
+- Do not claim, implement, or reopen this task.
+
+### Pipecat #7605 — independent LGTM; CI remains gated
+- Full PR discussion checked. Reviewer `lxcxjxhx` independently tested exact head `3f4a993a817ed54d9e1fb5cb05203f930cb83029`, reporting 168 tests and 163 subtests passed and LGTM: https://github.com/pipecat-ai/pipecat/pull/7605#pullrequestreview-6498967303.
+- Four workflow runs (coverage, format, build, tests) still show `action_required`; no jobs executed. No maintainer approval yet.
+- Existing PR is also merge-conflicted/base-diverged per prior verification; do not attempt a rebase without a verified existing checkout. Existing reviewer validation is useful evidence but does not resolve CI or mergeability.
+
+### SGLang #61094 — title corrected; fork CI still needs maintainer execution
+- PR https://github.com/sgl-project/sglang/pull/61094 remains OPEN and mergeable at head `0476550cfbbcd94f8b72d18ac94e721c58db22af`.
+- Current title follows required `[Fix] scope: title` format: `[Fix] lfm2: Parse hyphenated tool-call identifiers`; the prior title-format failure on an earlier commit is not a current code failure.
+- Latest thread still records fork-originated workflow gating and no human maintainer review. Full pytest was not run locally because the Windows environment lacks Unix-only `resource` (and prior collection also lacked `xgrammar`). Keep validation limitations explicit; await focused CPU/live LFM2.5 checks.
+
+### vLLM #77284 — scoped coordination preserved
+- Latest full thread checked. Maintainer agreed to keep this PR focused on lost text before the FunctionGemma start tag and leave split-end-tag buffering to dependency PR #73918.
+- Our latest response confirms no duplicate implementation and commits to recheck combined streaming behavior after #73918 lands. No new response requiring action found.
+
+### Notification triage
+- Agentest #1328: author notification; open PR with automated approval recommendation, awaiting maintainer.
+- Agentest #1326: mention notification; PR is already merged.
+- Agentest #1324: mention notification; proposal discussion has our reply and awaits maintainer.
+- Agentest #1328 / #1326 / #1324 threads were fetched in full before classifying.
+- Pipecat #7605: new reviewer LGTM; workflow gate remains.
+- Agentest CI activity for `prem/t2-004-approval-order`: historical failed run superseded by subsequent green CI and merged PR #1326.
+- Langfuse #22944 thread fetch returned 404 in the connected GitHub API; no response or action is inferred from that unavailable thread.
+
+### Next actions
+1. Monitor Agentest #1328 for maintainer review/merge.
+2. Wait for maintainer confirmation on the Agentest #1324 outcome contract before implementation.
+3. Monitor Pipecat #7605 workflow approval and plan a safe rebase only when the existing checkout is verified.
+4. Monitor SGLang #61094 for maintainer review and focused upstream validation.
+5. Continue vLLM #77284 dependency watch for #73918.
+6. Re-scan fresh, unclaimed issues across AI/ML, agent evaluation, voice/speech, multilingual NLP, and developer tooling; inspect full issue discussions and matching PRs before claiming.
