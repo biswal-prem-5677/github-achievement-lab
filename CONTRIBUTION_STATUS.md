@@ -1028,6 +1028,8 @@ This update supersedes earlier status statements above where they conflict with 
 - PR #1333 remains open and is another contributor's NT-062 change; do not modify or claim authorship.
 
 ### Other active PR snapshot (2026-12-25)
+- CrewAI #11442 remains open and mergeable. On 2026-12-25 the user posted a review noting existing checks are green and requested one narrow regression test for attribute-backed `prompt_tokens_details` / `completion_tokens_details` objects (`SimpleNamespace` or Pydantic model), because current tests cover dict-backed nested values only. Await maintainer response; no further action yet.
+- Transformers #52320 is now **closed without merge** (closed 2026-12-23 10:39 UTC). Its issue label includes `Code agent slop`; the fetched discussion contains no maintainer explanation for closure. Do not reopen or resubmit without reviewing the complete close context and repository guidance.
 - CrewAI #11442 remains open and mergeable; latest update is a review/CI activity. Inspect the complete review thread before responding to any requested changes.
 - SGLang #61321 remains open and mergeable. SGLang #61094 remains open; prior workflow authorization gate still needs maintainer action. Do not claim CI pass until checks are confirmed.
 - DeepEval #4254 remains open and mergeable. Greptile marked it safe to merge; two previously reported CI failures were reproduced on the base commit and are not in the changed files. Focused local validation previously recorded as 21 passed.
