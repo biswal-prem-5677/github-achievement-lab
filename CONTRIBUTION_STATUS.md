@@ -1007,3 +1007,27 @@ This update supersedes earlier status statements above where they conflict with 
 5. Monitor CrewAI #11442 for a response to the attribute-backed nested-details coverage suggestion.
 6. Revisit LiteLLM #61584 only after a maintainer clarifies the safe Bedrock final-follow-up strategy.
 7. Continue searching newly active AI/ML, agent, evaluation, speech and developer-tool repositories for unclaimed, CPU-testable issues. Keep duplicate prevention and verified test evidence as the merge bar.
+
+
+## Verification update — 2026-12-25 (GitHub inbox and PR audit)
+
+### Agentest — issue #1136 / X-013 ungrouped phone cue
+- Maintainer explicitly invited a PR on issue #1136 because the competing PR #1142 remains closed: https://github.com/srpadmanabhuni/agentest/issues/1136
+- Existing fork branch: `biswal-prem-5677/agentest:fix/x-013-ungrouped-phone`, head `b8c958d4daeaa246c87d7489c57ee146e8b19267`.
+- Branch contains the implementation, dedicated regression module `tests/test_x_013_ungrouped.py`, and changelog entry. Cases cover phone-cue invented numbers, numbers grounded in input, and non-phone IDs/timestamps/API/call IDs.
+- Compared with upstream main: one commit ahead and three commits behind; diff contains only the three intended files. Branch needs rebasing before merge readiness.
+- Attempted to open the invited PR through the connected GitHub integration; GitHub returned 403 Resource not accessible by integration. No PR was created. CI has not run on this branch via push event. Next action: rebase branch onto latest upstream main, run focused tests + Ruff + diff checks, push, then open PR via GitHub UI if integration still blocks PR creation.
+
+### Agentest — recent merges and issue follow-up
+- PR #1326 (T2-004 approval timing) confirmed merged.
+- PR #1328 (BF-003 counterfactual tests) confirmed merged.
+- PR #1330 (EX-004 failure disclosure) confirmed merged.
+- Issue #1129: maintainer thanked the contributor for replaying the supplied trace and confirming PR #1045 resolves X-015 for that trace. This is a validation acknowledgement, not a new PR request.
+- PR #1333 remains open and is another contributor's NT-062 change; do not modify or claim authorship.
+
+### Other active PR snapshot (2026-12-25)
+- CrewAI #11442 remains open and mergeable; latest update is a review/CI activity. Inspect the complete review thread before responding to any requested changes.
+- SGLang #61321 remains open and mergeable. SGLang #61094 remains open; prior workflow authorization gate still needs maintainer action. Do not claim CI pass until checks are confirmed.
+- DeepEval #4254 remains open and mergeable. Greptile marked it safe to merge; two previously reported CI failures were reproduced on the base commit and are not in the changed files. Focused local validation previously recorded as 21 passed.
+- ForgeHand #24, #25, and #26 remain open. Copilot could not review PR #1 in agent-bridge due exhausted review quota; this is not a code-review verdict.
+- Pipecat issue #7265 remains open. The recent notifications for the user's issue branch and another branch say “No jobs were run”; they do not establish test failures or test success. Recheck workflow event/configuration and the exact branch/commit before taking action.
