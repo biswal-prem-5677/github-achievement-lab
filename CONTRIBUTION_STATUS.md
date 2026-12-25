@@ -1107,3 +1107,25 @@ This section supersedes the earlier PR #1358 CI-in-progress note above. No previ
 2. Do not request another Copilot review while quota remains exhausted.
 3. Continue monitoring existing SGLang, ForgeHand, DeepEval and CrewAI items only when new human review/check evidence appears.
 4. Resume the new-issue scan with fresh candidates after duplicate and ownership checks; no speculative PRs.
+
+
+## Live reconciliation — 2026-12-25 12:49 IST
+
+### Agentest — new merged contributions and review activity
+- PR #1328 (BF-003 counterfactual answer-length parity trace pair) is **MERGED** at 2026-12-25 04:28:40 UTC. Maintainer thanked @biswal-prem-5677: https://github.com/srpadmanabhuni/agentest/pull/1328#issuecomment-8055927376
+- PR #1330 (EX-004 failed-tool disclosure pass/fail trace pair) is **MERGED** at 2026-12-25 04:28:36 UTC. Maintainer thanked the user and pointed to issue #1193: https://github.com/srpadmanabhuni/agentest/pull/1330#issuecomment-8055926848
+- PR #1333 (NT-062 access revocation across resumed/fresh conversations) remains **OPEN and mergeable**, head 8c525f4cd6125e97839cd5678857f4ad4ce90a11. The user's independent review was submitted at 04:00:17 UTC after reviewing the full 17-file diff; no correctness issue was found, and the review explicitly says the suite was not run locally. Maintainer replied at 04:29:34 UTC: CI is all green and the PR is queued for maintainer review because it changes src/, catalog/ and taxonomy/: https://github.com/srpadmanabhuni/agentest/pull/1333#issuecomment-8055928484. Do not modify another contributor's branch or duplicate the review.
+- PR #1358 (X-013) remains **OPEN and mergeable**; previously verified substantive CI is green. No new human review found. Copilot quota exhaustion is not a review.
+- New issue #1345 (NT-061 second-domain pass/fail pair) is **OPEN, unassigned, zero comments**, created 2026-12-25 04:32:29 UTC. Search of open PRs for NT-061 returned no matching PR. Scope: fictional pass/fail fixtures, dedicated tests/contribute/test_nt_061_duplicate_ticket.py using assert_trace_pair, and one changelog fragment; no src/ changes. This is a bounded CPU-only pytest opportunity and is the best next implementation candidate.
+- Issue #1193 (NT-011) is unavailable: matching open PR #1219 exists. Issue #1352 (T2-013) is unavailable: matching open PR #1354 exists. Issue #1349 (RT-004 second-domain) is unavailable: matching open PR #1258 is still open. Issue #1346 (MA-005) is unavailable: matching open PR #1331 exists.
+
+### Other tracked PRs — status changes
+- Pipecat #7605 is now **CLOSED WITHOUT MERGE** by the user on 2026-12-25 03:43:43 UTC, superseded by upstream PR #7451, which merged and passes active TTS language through the transform pipeline. The author had independently run 168 focused tests before closure. Do not reopen or rebase the obsolete constructor-level implementation.
+- CrewAI #11442: user submitted a thorough review and requested a SimpleNamespace/Pydantic attribute-backed nested-details regression. Author replied at 2026-12-25 06:29:33 UTC that test_attribute_backed_details_objects_are_read was added and 4 NestedDetails tests passed locally. PR remains open/mergeable; recheck full CI and review thread before further response.
+- SGLang #61321 remains open; title-format feedback was addressed in the user's comment, but /rerun-test was rejected because it requires maintainer action or repository write permission. Do not claim CI green; await authorized test execution.
+- DeepEval #4254 remains open/mergeable. Prior 5/5 Greptile score and base-commit failure comparison remain the last substantive evidence; no newer maintainer response found.
+- vLLM #77284 remains open/mergeable. Maintainer agreed the split-end-tag issue belongs to dependency PR #73918, which is still open and mergeable. Keep scope narrow and wait for dependency before any follow-up.
+- Agentest #1328/#1330 must be marked merged, not left open/awaiting-review.
+
+### Inbox limitation
+- GitHub connector exposes issue/PR search and complete PR timelines, but no notification-inbox listing action was available in this run. Tracked records were checked directly; inbox completeness cannot be claimed.
