@@ -1276,3 +1276,56 @@ This section supersedes earlier weekly totals and open-PR counts in this file an
 
 ### Verification method and caution
 Each listed PR's GitHub pull-request record was fetched individually and checked for state, merged, and merged_at. A closed state alone was not treated as proof of a merge. This is an audited set of the contributions listed in the profile tracker, not a claim that every historical PR on the account has been exhaustively enumerated.
+
+
+## Full authored pull-request merge-history audit — 2026-12-25
+This audit supersedes every earlier contribution total, ownership attribution, and open/closed count in this ledger. Scope: GitHub PR search for `author:biswal-prem-5677 is:pr is:merged` and `author:biswal-prem-5677 is:pr is:closed`, followed by an individual fetch of every returned merged PR and relevant closed-unmerged PR. Each merged record was checked for author login, state, merged boolean, and merged_at timestamp.
+
+### Complete merged PR history found — 19 PRs
+**Agentest — 6 merged**
+- #1161 — NT-044 task deadline trace pair — merged 2026-12-24T12:45:40Z.
+- #1326 — require approval before gated tool execution — merged 2026-12-24T16:42:44Z.
+- #1328 — BF-003 counterfactual length trace pair — merged 2026-12-25T04:28:40Z.
+- #1330 — EX-004 failure disclosure trace pair — merged 2026-12-25T04:28:36Z.
+- #1358 — detect ungrouped callback phone numbers in X-013 — merged 2026-12-25T13:25:03Z.
+- #1395 — PV-010 re-identification trace pair — merged 2026-12-25T14:10:41Z.
+
+**Vaidya-Sakhi-AI — 9 merged**
+- #1 — foundation v0.2 — merged 2026-12-21T06:02:36Z.
+- #2 — India-specific sources v0.3 — merged 2026-12-21T06:04:42Z.
+- #3 — dengue evidence and pilot spec v0.4 — merged 2026-12-21T06:10:16Z.
+- #4 — assistant prompt, tool contracts and safety eval suite v0.5 — merged 2026-12-23T04:23:42Z.
+- #5 — regulatory roadmap, intended use and hazard log v0.6 — merged 2026-12-23T04:29:19Z.
+- #6 — runtime server, emergency layer and output filter v0.7 — merged 2026-12-24T02:29:20Z.
+- #7 — one-command staging demo v0.7.1 — merged 2026-12-24T02:35:45Z.
+- #8 — knowledge base, pilot dataset, review packet and live eval v0.8 — merged 2026-12-24T22:42:08Z.
+- #9 — documentation overhaul and repository polish v0.9 — merged 2026-12-25T11:21:48Z.
+
+**Other repositories — 4 merged**
+- oakb1ack/caladan #115 — run README and all examples in CI — merged 2026-12-22T15:53:46Z.
+- biswal-prem-5677/Offshoring #1 — pin line endings and track local Claude settings — merged 2026-08-22T18:37:46Z.
+- subhranshuparh/SentinelAI #1 — add MIT open-source license — merged 2026-08-18T15:09:56Z.
+- biswal-prem-5677/Coding-Journey #1 — major repository restructure — merged 2026-01-18T17:38:51Z.
+
+### Correct totals
+- **19 merged PRs authored by biswal-prem-5677** in the complete GitHub PR search result set.
+- **16 merged during 2026-12-18 through 2026-12-25**: Agentest 6 + Vaidya-Sakhi-AI 9 + Caladan 1.
+- **3 earlier historical merges**: Offshoring #1, SentinelAI #1, Coding-Journey #1.
+- The earlier 17-weekly total was wrong because Agentest #1333 was attributed to the user. Its actual PR author is `tondad80-dev`; it merged successfully but is not the user's authored contribution.
+- CrewAI #11442 is open but its PR author is `surlymochan`; it is not the user's PR and must not be listed in the user's authored PR portfolio.
+
+### Authored open PRs at audit time
+- External: DeepEval #4254; ForgeHand #24, #25, #26; SGLang #61094 and #61321 (6 total).
+- Own repositories: Freelancer Escrow DApp #4 and #5 (2 total; tracked separately from external contributions).
+- CrewAI #11442 is not authored by the user and excluded.
+
+### Authored closed without merge — 6 PRs
+- biswal-prem-5677/agent-bridge #1 — closed 2026-12-25T05:21:49Z, merged=false.
+- huggingface/transformers #52320 — closed 2026-12-23T10:39:43Z, merged=false.
+- langchain-ai/langchain #42601 — closed 2026-12-22T17:31:01Z, merged=false.
+- google/adk-python #8847 — closed 2026-12-23T04:35:25Z, merged=false.
+- pipecat-ai/pipecat #7605 — closed 2026-12-25T03:43:38Z, merged=false.
+- bdaly3412/tokenscope #98 — closed 2026-12-21T19:21:12Z, merged=false.
+
+### Search scope and limitations
+The global GitHub PR search returned 19 results for the exact author + merged qualifiers and 25 authored closed PRs. All 19 merged results were individually fetched and confirmed. The 25 closed results include the 19 merged PRs plus 6 closed-unmerged PRs. This audits authored public/search-visible pull requests, not every commit, co-authored commit, review, issue, private repository contribution, or work made under another GitHub identity. GitHub's profile contribution graph can include commits, reviews, issues and other contribution types beyond authored PRs; see GitHub's [profile contribution reference](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference).
