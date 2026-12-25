@@ -1081,3 +1081,29 @@ This section supersedes the earlier PR #1358 CI-in-progress note above. No previ
 3. Keep existing maintainer-gated SGLang workflows parked; do not repeat unauthorized reruns.
 4. Monitor CrewAI #11442, DeepEval #4254 and ForgeHand #24–26 for actual human review or new CI evidence.
 5. Revisit the opportunity scan only after this live queue is reconciled; continue avoiding duplicate or reporter-owned fixes.
+
+
+## CI completion update — 2026-12-25 (latest check)
+
+### Agentest PR #1358
+- Re-fetched the full workflow job list after the prior snapshot.
+- All substantive jobs are now completed SUCCESS: Python 3.11, Python 3.12, Windows regressions, action self-test, OpenTelemetry SDK conformance, failure-lab, diff, failure-registry, verdict-diff and record-pull-request.
+- The only skipped job is `welcome-issue`, which is not a required test failure.
+- GitHub reports the PR OPEN, `mergeable=true`, but `mergeable_state=blocked`. The only review entry remains Copilot's insufficient-quota notice; no human maintainer review or comment is present.
+- Local focused validation remains 76 passed, Ruff passed, and diff check passed.
+- Conclusion: **CI is green across the reported substantive jobs; merge is still blocked pending review/required repository gate.** Do not merge or claim acceptance.
+
+### Opportunity screening — 2026-12-25
+- LiteLLM #61599: not selected. The reporter explicitly offered to send their own PR; no competing implementation should be opened.
+- LiteLLM #61595: not selected. The reporter explicitly said they would be happy to submit a PR; respect that ownership.
+- vLLM #77737: not available; matching PR #77738 is already open and the reporter said they were opening it.
+- vLLM #77729: not available; matching PR #77730 is already open.
+- vLLM #77748: not available; matching PR #77757 is already open and the reporter has a fix.
+- Pipecat #7676: not available; matching PR #7677 is already open. The full issue thread also documents a known caveat in a prior wait-based approach; do not duplicate or revive that design.
+- No new PR was opened in this screen. Continue only with a fresh issue that has no matching PR and no explicit reporter/other-contributor ownership, and that can be reproduced and tested with a practical environment.
+
+### Next actions
+1. Monitor Agentest #1358 for human maintainer review and any required changes; its substantive CI is green.
+2. Do not request another Copilot review while quota remains exhausted.
+3. Continue monitoring existing SGLang, ForgeHand, DeepEval and CrewAI items only when new human review/check evidence appears.
+4. Resume the new-issue scan with fresh candidates after duplicate and ownership checks; no speculative PRs.
