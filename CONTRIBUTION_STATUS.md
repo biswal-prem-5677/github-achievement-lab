@@ -1201,3 +1201,51 @@ This section supersedes the earlier PR #1358 CI-in-progress note above. No previ
 4. Keep Freelancer Escrow DApp #4/#5 as draft until server-only credentials and upload/E2E behavior are verified; Vercel preview Ready is not production validation.
 5. Await user decision on the co-maintainer invitation; do not reply on the user's behalf.
 6. Continue checking tracked PR/issue timelines and Gmail. The connected GitHub tool catalog still has no notification-inbox listing action, so direct inbox completeness cannot be claimed.
+
+
+## Weekly contribution ledger — 2026-12-18 through 2026-12-25 (reconciled)
+
+### Merged pull requests — 16 confirmed
+- Agentest: #1161 (NT-044), #1326 (T2-004), #1328 (BF-003), #1330 (EX-004), #1333 (NT-062), #1358 (X-013).
+- Caladan: oakb1ack/caladan #115 (README and example execution in CI).
+- Vaidya-Sakhi-AI: #1 through #9 (nine staged project increments, all merged; #9 is the latest docs/repository polish merge).
+- Total: 16 confirmed merged PRs across three repositories. Do not conflate closed-but-unmerged PRs with accepted work.
+
+### Still open — 10 PRs at this reconciliation
+- Agentest #1395 — PV-010 trace-pair contribution.
+- SGLang #61094 and #61321.
+- DeepEval #4254.
+- CrewAI #11442.
+- ForgeHand #24, #25 and #26.
+- Freelancer Escrow DApp #4 and #5 (both remain draft; preview deployments are not production validation).
+
+### Closed without merge — do not count as accepted
+- Hugging Face Transformers #52320; Google ADK #8847; LangChain #42601; Pipecat #7605; TokenScope #98; personal agent-bridge #1. These are closed but the API reports merged=false. Preserve their issue/PR history; do not count them toward merged contribution totals.
+
+### Additional contribution evidence
+- Agentest issue #1324: proposed explicit policy-denied tool-call trace outcome contract; maintainer called the contract crisp and well-scoped, and is reviewing schema/docs before wiring semantics.
+- Agentest issue #1129: replayed reporter's trace and confirmed existing PR #1045 resolves X-015 on that trace; maintainer acknowledged this evidence. Await original reporter confirmation.
+- Agentest PR #1333: performed careful independent review; maintainer explicitly cited it when offering co-maintainer responsibilities.
+- Several duplicate/ownership screens rejected matching issues where an existing contributor already had an active PR; no duplicate PRs were created.
+
+### Co-maintainer invitation — reply sent
+- The invitation arrived in the Agentest PR #1330 conversation on 2026-12-25. Maintainer asked for help with triage, labelling/organising issues and PRs, and onboarding new contributors. They explicitly withheld a formal collaborator invite because personal repositories expose only read/write/admin collaborator roles.
+- On 2026-12-25, @biswal-prem-5677 replied publicly: interested in a clearly scoped trial focused on triage and contributor onboarding; code changes and merge decisions remain with existing maintainers unless explicitly agreed; asked to agree expected time commitment, boundaries, and safest minimum access. Reply: https://github.com/srpadmanabhuni/agentest/pull/1330#issuecomment-8067975456
+- No collaborator invitation or permission change has been accepted or made. Await maintainer's response and do not accept broad write/admin access without reviewing exact scope.
+
+### Gmail and GitHub notification reconciliation
+- Gmail search for Dec 18–25 returned GitHub notification emails for the merged Agentest PRs, the invitation, issue #1129, issue #1324, CrewAI #11442, SGLang #61094/#61321, Vaidya-Sakhi-AI #8/#9 CI, Freelancer Escrow #4/#5 Vercel previews, and Agentest #1395.
+- Important: SGLang #61321 required the repository's [Fix] scope: title format; the /rerun-test command was blocked by repository CI permissions, so a maintainer must rerun if needed. SGLang #61094 also had PR-title/check failures and Copilot quota exhaustion notices. Copilot quota exhaustion is not a code review.
+- Vaidya-Sakhi-AI #8 had failed browser E2E jobs in earlier runs; later merged PR #9's Copilot review identified the five post-merge follow-up gaps recorded above. Verify current main before any new fix.
+- The GitHub connector has no notifications inbox-listing operation. The user's desktop screenshot is evidence of 52 inbox items at capture time; Gmail notifications were searched separately. Do not claim a full live inbox export or that every notification has been enumerated.
+
+### Achievement / badge strategy
+- GitHub's official profile documentation says achievements are awarded automatically and eligibility criteria are intentionally unpublished. A co-maintainer title or invitation does not guarantee a GitHub profile achievement/badge.
+- Do not optimize by repeating the same kind of low-value PR for a badge. Continue quality-first work in new repos and areas, aim for substantive accepted/merged contributions, thoughtful reviews, issue triage, and contributor support. Treat profile achievements as a by-product, not a deliverable.
+
+### Immediate next actions
+1. Await maintainer response to the scoped co-maintainer trial proposal; review any requested permission before accepting.
+2. Monitor Agentest #1395 CI/review and CrewAI #11442.
+3. Resolve SGLang title/check requirements and diagnose CI before touching code.
+4. Verify the five Vaidya-Sakhi-AI post-merge findings independently; highest priority is approval-hash coverage for VSAI_MODEL.
+5. Keep the contribution mix diversified; prioritize fresh unclaimed, technically substantive AI/ML/agent/speech issues over repeated easy fixture-only contributions.
