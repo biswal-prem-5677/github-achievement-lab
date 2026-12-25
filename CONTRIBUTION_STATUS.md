@@ -828,3 +828,60 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - LangChain issue #42622 is open and unassigned, but the reporter explicitly says a fix and tests are ready and asks for assignment; do not duplicate.
 - Agentest's newest issue queue is heavily covered by open PRs (including #1323, #1310, #1314, #1331 and #1333); no new implementation issue passed the unclaimed/no-matching-PR screen in this pass.
 - Best next action: independently review Agentest PR #1333, following the explicit invitation on issue #1320. Focus on independent evidence handling, temporal ordering, duplicate/conflicting event facts, all four run identities, missing-evidence n/a precedence versus demonstrated leakage, and whether the fixtures truly isolate resumed-versus-fresh behavior. Do not submit a review until the entire diff and test suite have been inspected.
+
+## 2026-12-25 comprehensive status refresh (09:11–09:40 IST)
+
+### Agentest — new NT-062 PR and active PRs
+- Issue #1320 produced PR https://github.com/srpadmanabhuni/agentest/pull/1333, authored by `tondad80-dev`, with `srpadmanabhuni` explicitly requested as reviewer.
+- PR #1333 remains OPEN and mergeable. Current head `8c525f4cd6125e97839cd5678857f4ad4ce90a11` has 8/8 successful checks: failure-lab, action-self-test, Python 3.11, Python 3.12, Windows, OpenTelemetry conformance, diff, and rerun.
+- Independently inspected the full 17-file diff, rule, fixtures and test coverage; no correctness issue found. Attempted formal APPROVE review, but GitHub integration returned 403 Resource not accessible by integration. Reviews endpoint remains empty; **no review was posted**. User can submit the prepared approval from GitHub UI if desired.
+- #1328 and #1330 remain OPEN and mergeable, with all 7/7 checks green on each. Requested reviewer remains `srpadmanabhuni`; no new human maintainer review or merge.
+- #1324 remains awaiting maintainer confirmation of the explicit outcome enum; no new maintainer reply.
+- #1129 remains awaiting the issue reporter's confirmation after our earlier replay/configuration analysis; no new reply.
+
+### SGLang — two open PRs, no substantive tests executed
+- #61094 (`[Fix] lfm2: Parse hyphenated tool-call identifiers`) remains OPEN and mergeable. Head `0476550cfbbcd94f8b72d18ac94e721c58db22af`; requested reviewers are `Jiminator` and `JustinTong0323`; no new reviewer reply. 66 check-runs: 15 success, 50 skipped, 1 `pr-test-finish` failure caused by skipped tests. No actual test job executed; maintainer CI authorization is still needed.
+- #61321 (`[Fix] benchmark: Use first non-empty turn for agentic trace prompt length`) remains OPEN and mergeable. Head `61981337bc4174fe6ccf093fecd2c27064dd76dd`. 67 check-runs: 15 success, 50 skipped, 1 current `pr-test-finish` failure caused by skipped tests, plus an older title-check failure superseded by a later successful `Check PR title` run. No focused CPU test executed. Do not repeat blocked `/rerun-test`; maintainer `/tag-and-rerun-ci` authorization remains necessary.
+
+### Pipecat — PR #7605 retired as superseded
+- Closed user's PR #7605 after verifying upstream PR #7451 merged on Dec 23 and replaced the old constructor-level language setting with runtime language propagation into text transforms.
+- Posted a closure comment explaining why the upstream architecture supersedes this branch. Do not reopen or rebase the old approach.
+
+### ForgeHand — all three branches updated to current upstream main
+- Upstream main advanced to `08cac90a719e7e9a0af53758064eedf07012b2e7`. Created merge commits in the user's fork, preserving each PR's content while incorporating current main:
+  - PR #24 branch `issue-20-python-cli-caller`: merge commit `4f1c4bdf0f6d4d8f3222ada05882f719ea51baf6`. Reapplied only the Python-caller docs additions to the latest README and retained `examples/inspect_from_python.py`.
+  - PR #25 branch `issue-19-monorepo-inspection-docs`: merge commit `30aed83dd9898ccb8ba79816a1cd6eb7b1811eac`. Reapplied the monorepo README link and retained `docs/MONOREPO.md`.
+  - PR #26 branch `issue-21-xcode-name-privacy-tests`: merge commit `1c5530541ae492eb09b945258720e1e5a3f37911`. Preserved `tests/test_cli.py` changes on top of latest main.
+- All three PRs report mergeable=true and are no longer behind. Their new merge commits currently have no check-runs published (0 reported); do not claim CI or tests passed. Repository review/required-check gate remains.
+
+### DeepEval — PR #4254 and external PR triage
+- User PR #4254 remains OPEN and mergeable, head `f5d0ce8b74cd0cd2b7c3ababfd01b4916a9c1b10`. Current checks: 12 success, 2 test jobs failed. Failures are in unrelated core/storage and System One shared-eval tests; the latter is tracked as a baseline problem (#3964). Lint, PR title, Greptile, and integration checks are green. No new maintainer review.
+- Issues #4327, #4331, #4335, and #4142 already have external PRs #4328, #4333, #4336, and #4143 respectively; no duplicate patch created.
+- Independently reviewed #4328's structured retrieval-context serialization in sync/async and hybrid paths; no correctness issue found. Attempted formal approval, but GitHub integration returned 403; no review posted.
+- External PR #4336 has three failing checks (PR title and two test jobs); it is not the user's PR and was not modified.
+
+### Transformers — correction to PR #52320 status and other issue triage
+- **Correction:** user PR #52320 is CLOSED, not open or merged. Maintainer `zucchini-nlp` closed it on Dec 23 and applied label `Code agent slop`; no explanation comment was provided. The underlying issue #52315 remains OPEN. Do not reopen/resubmit until maintainer feedback is obtained. This repo has also explicitly discouraged taking over an issue when its reporter wants to submit their own PR (#51994); respect reporter ownership.
+- #51994: stock `Gemma4AudioFeatureExtractor` returns a boolean mask; the audio tower's subsampling layer preserves the incoming dtype. Tested the issue's minimal int64 indexing expression locally under PyTorch 2.9.1: it raises IndexError for the stated [1,3,4] / [1,3] tensors, not repeated rows. The issue reporter needs to provide actual input mask construction, tensor shapes, and runtime version. Attempted to add this evidence to the issue, but GitHub integration returned 403; no comment was posted. No patch created.
+- #51469 already has external PR #52375; #51467 has external PR #52395; #51940's reporter is awaiting CER/maintainer direction after an earlier PR closed; #52055 and other recent candidates have active PRs/owners. No duplicate changes.
+
+### LangChain — recent issue ownership / coordination
+- #42604 remains coordination-only; new comment from `Voicescape` notes that the proposed agent-as-tool approval policy is still under discussion. Another contributor has expressed interest; no separate implementation started.
+- #42622 has a contributor with a patch ready and is awaiting maintainer assignment.
+- #42636 has multiple active contributors coordinating callback parent-run semantics.
+- #42639 and #42640 each have reporters with local fixes and PRs (#42641 and #42642) that were auto-closed by the issue-assignment gate; do not duplicate their patches.
+- #42614, #42623, #42624, #42625, #42626 and #42635 all have active contributors or PRs. No duplicate implementation started.
+
+### vLLM — external PR attribution correction and new unclaimed issue candidate
+- **Correction:** PR #77284 (`Preserve streamed text before FunctionGemma start tag`) is authored by `Manitchahar`, and PR #73918 (`Avoid duplicating buffered tag prefix`) is authored by `startGalway`. Neither is a user's PR. They are external PRs in the FunctionGemma tool-parser workstream; user's prior involvement is issue/coordination context only.
+- #77573 is claimed by `DeepanB15`; maintainer explicitly told them to proceed. #77713 is an unassigned, unclaimed NemotronParse TP-loading bug with no matching PR or discussion owner. Root cause: use the layer-specific weight loaders for `lm_head` and RADIO neck `sum_proj`, and gather the neck projection output before LayerNorm. `NemotronParse3.5` has a useful implementation reference.
+- Read vLLM's repository/agent and model-test guidance. It requires human submitter review and execution of relevant tests, with real model-loading validation. No branch or PR was created because the required CPU/Gloo/model-loading regression has not been run by the human submitter; this must not become a pure-agent PR. Keep #77713 as a high-value candidate pending user review/test capability.
+
+### Current actionable queue
+1. User to submit the prepared formal review for Agentest #1333 in GitHub UI (the integration cannot post it); all 8 CI checks are green.
+2. Wait for SGLang maintainers to authorize CI for #61094 and #61321; do not repeat blocked commands.
+3. Wait for human reviews on Agentest #1328/#1330; all 7 checks each are green.
+4. Check ForgeHand #24/#25/#26 after the branch refresh; wait for checks/reviews (none published on new commits yet).
+5. DeepEval #4254: monitor for maintainer feedback and resolve only the two known baseline test failures if maintainers request it.
+6. Consider vLLM #77713 only after user can review the code and run the required CPU/Gloo and model-loading regression; do not open a PR beforehand.
+7. Keep Haystack/LangChain/Transformers issue candidates in coordination-only or duplicate-avoidance status until an unclaimed, permission-compatible task is available.
