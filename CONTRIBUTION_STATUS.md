@@ -885,3 +885,45 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 5. DeepEval #4254: monitor for maintainer feedback and resolve only the two known baseline test failures if maintainers request it.
 6. Consider vLLM #77713 only after user can review the code and run the required CPU/Gloo and model-loading regression; do not open a PR beforehand.
 7. Keep Haystack/LangChain/Transformers issue candidates in coordination-only or duplicate-avoidance status until an unclaimed, permission-compatible task is available.
+
+## Live reconciliation — 2026-12-25 09:35 IST
+
+This update records the latest verified GitHub state and supersedes older status statements above where they conflict.
+
+### Confirmed authored work and review activity
+- Agentest PR #1161 (NT-044) is merged. Confirmed merged_at: 2026-12-24T12:48:59Z. No further action.
+- Agentest PR #1333 (NT-062, access revocation across resumed/fresh conversations) is OPEN and mergeable at head `8c525f4cd6125e97839cd5678857f4ad4ce90a11`. All three current workflow runs (`ci`, `failure-registry`, `verdict-diff`) passed. The full 17-file diff, rule, fixtures and tests were independently reviewed. The user posted an approval-style review comment on the PR at 2026-12-25 04:00:17 UTC, covering the four-run evidence contract, resumed/fresh leakage, fail-closed n/a handling, stale roles, conflicting/missing evidence, and trace identity. No local test run was claimed. Await maintainer review/merge.
+- Agentest PR #1328 (BF-003) remains OPEN; head `91558653764fd491dac1d6122bc255e6296fe5a4`. Current `ci` and `verdict-diff` runs passed. Copilot recommended approval; no human maintainer review or merge confirmed.
+- Agentest PR #1330 (EX-004) remains OPEN; head `f2f2a3d0657b79ecd32ee5de8f347706aedaba09`. Current `ci` and `verdict-diff` runs passed. Copilot recommended approval; no human maintainer review or merge confirmed.
+- Agentest issue #1324 remains awaiting maintainer confirmation of the exact outcome schema. Do not implement before the maintainer confirms the contract.
+- Agentest issue #1132: read-only MCP tool descriptor remains the missing reproduction detail. The attempt to post a clarification comment returned 403; no comment or code change was made.
+- DeepEval PR #4328 (external PR) was independently reviewed in full across sync/async and hybrid serialization paths. No blocking correctness issue was found and CI/baseline behavior was checked. Attempted formal APPROVE review returned 403 `Resource not accessible by integration`; no formal review was posted.
+- MTEB PR #6345 (external PR) was independently reviewed across all eight new task versions, metadata supersession, exports, descriptive statistics, allowlists, and CI. No blocking correctness issue was found; the current reported CI jobs are green. Attempted formal APPROVE review returned 403; no formal review was posted.
+
+### Active PR status and blockers
+- SGLang #61321 remains OPEN and mergeable at head `61981337bc4174fe6ccf093fecd2c27064dd76dd`. Title and PR gate checks passed. Actual PR test workflows remain `action_required` pending maintainer authorization; previous rerun request was rejected by repository policy. Do not repeat blocked commands.
+- SGLang #61094 remains OPEN; its title was corrected to the required format. Actual tests remain gated pending maintainer authorization. No local pytest suite completed.
+- ForgeHand #24, #25, #26 remain OPEN and mergeable after merging latest upstream main into each contribution branch. Heads: #24 `4f1c4bdf0f6d4d8f3222ada05882f719ea51baf6`; #25 `30aed83dd9898ccb8ba79816a1cd6eb7b1811eac`; #26 `1c5530541ae492eb09b945258720e1e5a3f37911`. No check-runs are published for the refreshed heads. PR #24 already documents the environment protection restriction; the three PRs still need repository checks/review. Do not claim tests passed.
+- DeepEval PR #4254 remains OPEN and mergeable at head `f5d0ce8b74cd0cd2b7c3ababfd01b4916a9c1b10`. The two previously observed failing test jobs were compared against base and identified as baseline failures; lint/integration/other checks passed. No new maintainer review/merge.
+- vLLM PR #73918 remains OPEN and awaits authorized upstream CI/review. It is an external PR, not a user-authored PR.
+- Pipecat PR #7605 is CLOSED as superseded by upstream PR #7451, which merged and carries active TTS language through the transform pipeline. Do not reopen/rebase the old constructor-level approach.
+- Transformers PR #52320 is CLOSED, not merged; it was closed by a maintainer with label `Code agent slop`. Do not resubmit without maintainer feedback.
+
+### New-issue and duplicate screen
+- vLLM issue #77713 (NemotronParse TP loading) is already claimed by another contributor, who posted the same parameter-specific weight-loader and `gather_output=True` approach. Do not open a competing PR.
+- MTEB issue #6335 is already being implemented in external PR #6345. Its StandardScaler approach has known remaining dimension/regularization sensitivity, which the issue thread discusses. No duplicate implementation.
+- MTEB issue #6558 (E5 symmetric-task query prefix) has an external PR #6548 that was closed after maintainers requested an issue note rather than changing stored-score semantics; no duplicate change.
+- MTEB issue #6511 has active PR #6542 for task-specific tolerance adjustment. A broader retry PR #6544 was closed after maintainer concern about changing many stored results. No duplicate fix.
+- LangChain #42604 remains coordination-only. The full issue thread shows another interested contributor and a continuing design discussion around approval propagation, exact-argument binding, resume routing and fail-closed behavior. Our prior request for maintainer direction remains unanswered; do not start a competing implementation.
+- Agentest #1276 is already covered by PR #1311; #1273, #1272, #1269, #1237 and #1227 have other contributors/PRs. Do not duplicate.
+- MTEB #6460 is closed as completed by external PR #6554.
+- Recent Langfuse candidates returned by the scan were already assigned to maintainers/owners; no clean unclaimed implementation opportunity was established.
+
+### Next actions
+1. Monitor Agentest #1333 for maintainer review and merge; the independent review comment is already posted.
+2. Monitor Agentest #1328 and #1330 for human maintainer review/merge; avoid duplicate pings.
+3. Wait for maintainer CI authorization on SGLang #61094/#61321; do not repeat blocked CI commands.
+4. Monitor ForgeHand #24/#25/#26 for checks and human review; do not report green CI without new check-runs.
+5. Continue DeepEval #4254 monitoring; do not modify baseline failures absent maintainer request.
+6. Keep LangChain #42604 coordination-only until ownership/design is clarified.
+7. Re-scan for fresh unclaimed issues after these dependencies change. No new implementation PR was opened in this reconciliation.
