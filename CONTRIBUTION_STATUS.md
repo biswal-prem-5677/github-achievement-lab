@@ -1,6 +1,6 @@
 # Open-source Contribution Status
 
-Last verified: 2026-12-25 (Asia/Kolkata)
+Last verified:  (Asia/Kolkata)
 
 This file is the canonical status record for the owner's open-source contributions. Update existing entries in place; do not create duplicate records for the same issue or PR. Record only verified actions and test results.
 
@@ -8,7 +8,7 @@ This file is the canonical status record for the owner's open-source contributio
 
 ### Agentest — PR #1161: NT-044 task deadline trace pair
 
-#### Verification update — 2026-12-24 00:xx IST
+#### Verification update —  00:xx IST
 - Reconnected to the existing Windows checkout at `C:\\Users\\priya\\oss-work\\agentest`; no new clone created. Disk free space observed: 77.82 GB.
 - The local branch is `issue-1156-nt-044-deadline-traces`, HEAD `de6e3cf90f16f5d32ecb1d0ac90df157fcd8a3de`; fetched `upstream/main` is `8315ad4f7977d3e18ab9b6f60a2b6efee7664cf8`. `git merge-base HEAD upstream/main` equals the latest upstream/main SHA, so the branch already contains current main; no additional rebase or push was needed.
 - GitHub PR snapshot: OPEN, mergeable=true, base SHA equals current upstream/main, head SHA unchanged.
@@ -21,9 +21,9 @@ This file is the canonical status record for the owner's open-source contributio
 - Status: Maintainer requested another rebase before merge.
 - Current PR head known from our last push: `de6e3cf90f16f5d32ecb1d0ac90df157fcd8a3de`.
 - Last verified local test result after that push: `python -m pytest -q tests/test_contribute_trace.py` — 185 passed; Ruff and `git diff --check` passed.
-- New upstream main observed on 2026-12-24: `8315ad4f7977d3e18ab9b6f60a2b6efee7664cf8`.
+- New upstream main observed on : `8315ad4f7977d3e18ab9b6f60a2b6efee7664cf8`.
 - Maintainer comment: https://github.com/srpadmanabhuni/agentest/pull/1161#issuecomment-8000571102 — PRs #1222 and #1260 merged after the prior rebase, causing another conflict; maintainer asks to rebase and preserve existing tests, then says they will merge when CI is green.
-- Current verified GitHub state (2026-12-24): PR base SHA is `8315ad4f7977d3e18ab9b6f60a2b6efee7664cf8`; head remains `de6e3cf90f16f5d32ecb1d0ac90df157fcd8a3de`; GitHub reports `mergeable=true`. This confirms the PR is currently mergeable against the latest observed main; no additional rebase is indicated by the PR snapshot.
+- Current verified GitHub state (): PR base SHA is `8315ad4f7977d3e18ab9b6f60a2b6efee7664cf8`; head remains `de6e3cf90f16f5d32ecb1d0ac90df157fcd8a3de`; GitHub reports `mergeable=true`. This confirms the PR is currently mergeable against the latest observed main; no additional rebase is indicated by the PR snapshot.
 - CI workflows `ci` and `verdict-diff` both completed with conclusion `action_required`. Their job listings returned empty through the connector, so the precise approval gate could not be inspected. The contributor already asked the maintainer to approve queued workflows in comment https://github.com/srpadmanabhuni/agentest/pull/1161#issuecomment-8003729643. Do not post another duplicate request; wait for maintainer approval and monitor.
 - Local Desktop Commander check is not returning full output, so do not claim any additional local rebase or test execution. The pushed head and 185-test result above are established by the contributor's existing GitHub comment, not a new run in this turn.
 - No merge confirmed.
@@ -33,7 +33,7 @@ This file is the canonical status record for the owner's open-source contributio
 - Issue: https://github.com/vllm-project/vllm/issues/77272
 - Related dependency PR: https://github.com/vllm-project/vllm/pull/73918
 - Author acknowledged the split closing-tag finding and said they prefer not to duplicate the fix already covered by #73918; if #73918 lands first, they will rebase and add the split end-tag regression case.
-- Latest check on 2026-12-24: #73918 remains open (not merged).
+- Latest check on : #73918 remains open (not merged).
 - Our action: monitor #73918 and the author’s PR; do not open a competing PR or duplicate patch. Once #73918 lands, verify the author's follow-through and regression coverage.
 
 ### LiteLLM — issue #60871: role-aware personal-key UI policy
@@ -52,7 +52,7 @@ This file is the canonical status record for the owner's open-source contributio
 ### PyTorch #210897
 - Issue: https://github.com/pytorch/pytorch/issues/210897
 - CPU reproducer could not be validated because the available Windows environment lacks a compatible MSVC toolchain; MinGW did not satisfy PyTorch's compile requirements.
-- Status update (2026-12-24 06:49 IST): issue remains open and unassigned, but two open draft PRs now explicitly claim `Fixes #210897`: #210972 and #210976. Both include a proposed reproducer/fix; #210976 covers broader cases. This opportunity is no longer available to us. No patch or comment submitted.
+- Status update ( 06:49 IST): issue remains open and unassigned, but two open draft PRs now explicitly claim `Fixes #210897`: #210972 and #210976. Both include a proposed reproducer/fix; #210976 covers broader cases. This opportunity is no longer available to us. No patch or comment submitted.
 
 ### PyTorch #208022
 - Parked pending maintainer clarification / reproducible current-main evidence. No unverified patch submitted.
@@ -70,7 +70,7 @@ This file is the canonical status record for the owner's open-source contributio
 - Badge/achievement progress must reflect genuine outcomes, not activity volume.
 
 
-## Opportunity scan — 2026-12-24
+## Opportunity scan — 
 
 A live scan of newly opened, actionable issues was performed before selecting another task. These were deliberately not claimed because they were already being worked on:
 - PyTorch #210927 has an open implementation PR #210957: https://github.com/pytorch/pytorch/pull/210957
@@ -81,7 +81,7 @@ A live scan of newly opened, actionable issues was performed before selecting an
 Decision: no speculative new claim/comment/PR was made. Continue with the maintainer-requested Agentest #1161 rebase, while tracking the existing vLLM and LiteLLM work. Re-scan after these blockers move or when fresh issues appear.
 
 
-## Scheduled reconciliation — 2026-12-24 06:49 IST
+## Scheduled reconciliation —  06:49 IST
 
 - Agentest #1161: still OPEN and mergeable; base SHA `8315ad4f7977d3e18ab9b6f60a2b6efee7664cf8`, head `de6e3cf90f16f5d32ecb1d0ac90df157fcd8a3de`. Latest PR timeline contains the maintainer's repeated rebase/CI-approval instructions and our latest rebase/185-pass validation comment. No newer maintainer response or merge was found in the fetched PR timeline. Current head remains `action_required` per last known check; no approval action is exposed by the connected GitHub tools. Do not claim new local tests ran in this scheduled check.
 - vLLM #77284: new maintainer discussion recorded above; #73918 remains open, so continue waiting rather than duplicating the dependent parser fix.
@@ -91,7 +91,7 @@ Decision: no speculative new claim/comment/PR was made. Continue with the mainta
 - GitHub notification inbox: no notification-list action is exposed in the connected GitHub tool set, so the notification inbox itself could not be queried. Tracked PR/issue timelines and metadata were checked directly.
 - Opportunity scan: no fresh issue passed all duplicate/claim/reproducibility checks in the newly searched PyTorch, SGLang, and LiteLLM queues. No new issue was claimed or patched. Best next action remains to finish Agentest #1161's CI gate; the best new issue opportunity is currently none verified.
 
-## Reconciliation and next candidate — 2026-12-24 (Asia/Kolkata)
+## Reconciliation and next candidate —  (Asia/Kolkata)
 
 - LiteLLM #60871: superseded by upstream PR #61114; the issue is closed and the upstream fix merged. The user's local unpushed branch is abandoned; no further submission planned.
 - SNAGLINE #1202: no longer available. A directly matching open PR #1222, "fix(state): validate Redis lock settings before building the client", now implements the reported behavior. Do not duplicate.
@@ -104,7 +104,7 @@ Decision: no speculative new claim/comment/PR was made. Continue with the mainta
 - SGLang #60422: reviewed current LFM2 parser and tests; issue remains open with no matching PR found. Posted a concrete implementation/test proposal in issue comment https://github.com/sgl-project/sglang/issues/60422#issuecomment-8017376485. No patch/PR claimed; comment explains reversible quote-aware normalization for both callee and keyword identifiers, restore before tool lookup/serialization, and required non-streaming/streaming regression coverage.
 
 
-## SGLang #60422 implementation — 2026-12-24 (quality follow-up)
+## SGLang #60422 implementation —  (quality follow-up)
 
 - PR #61094: https://github.com/sgl-project/sglang/pull/61094 — open, ready for review; latest head `0476550` (`0476550` full SHA to be confirmed from GitHub).
 - Hardened `_rename_hyphenated_identifiers` to preserve comments and single-/triple-quoted strings while rewriting only call targets and keyword identifiers.
@@ -113,7 +113,7 @@ Decision: no speculative new claim/comment/PR was made. Continue with the mainta
 - Focused pytest attempted with `PYTHONPATH=python`, but collection is blocked by Windows lacking the Unix-only `resource` module. No pytest cases executed. Do not report the unit suite as passing.
 - Latest GitHub Actions for the PR head remain skipped with `action_required`; maintainer approval/rerun and real LFM2.5 reporter validation are still pending. Not merged.
 
-## Scheduled reconciliation — 2026-12-24 12:49 IST
+## Scheduled reconciliation —  12:49 IST
 
 ### Verified status changes
 - Agentest PR #1161: GitHub Actions now reports both required workflows successful on head `de6e3cf90f16f5d32ecb1d0ac90df157fcd8a3de`: `ci` run #2661 and `verdict-diff` run #1501. PR remains open; no merge confirmation in the fetched timeline. This supersedes earlier `action_required` status for that head. The last recorded 185-test local run and Ruff/diff checks remain the latest verified local validation; no new local test run was performed in this reconciliation.
@@ -130,7 +130,7 @@ Decision: no speculative new claim/comment/PR was made. Continue with the mainta
 - Fresh MuJoCo issue #4224 has a detailed Python reproducer, but requires verifying sensor semantics and likely macOS-specific environment; lower priority than an issue with an immediately testable CPU-only repository fixture.
 - No new issue was claimed, patched, or submitted. Current best next action among tracked work is to correct the SGLang PR #61094 title to the repository's required format and then inspect the resulting checks; Agentest #1161 has cleared its CI gate and should be monitored for merge.
 
-## Live reconciliation — 2026-12-24 17:05 IST
+## Live reconciliation —  17:05 IST
 
 This section supersedes earlier status statements above wherever they conflict with the live GitHub state below. Historical notes are retained for auditability.
 
@@ -139,7 +139,7 @@ This section supersedes earlier status statements above wherever they conflict w
 - State: OPEN; GitHub reports `mergeable=true`; not merged.
 - Exact pushed PR head: `5a17eb9e242115f72c7392aab8a61b99cef018da`.
 - Current base/main SHA: `3288f55aaeb26a559b18af869960c88cb536ed22`.
-- Confirmed the pushed head's parent is the current base SHA; `git merge-base HEAD upstream/main` equals `upstream/main`. The maintainer's 2026-12-24 09:22 UTC rebase request is therefore addressed by the current branch state; no further rebase or force-push was needed.
+- Confirmed the pushed head's parent is the current base SHA; `git merge-base HEAD upstream/main` equals `upstream/main`. The maintainer's  09:22 UTC rebase request is therefore addressed by the current branch state; no further rebase or force-push was needed.
 - Exact pushed head was checked out locally and revalidated on Windows/Python 3.13: `python -m pytest -q tests/test_contribute_trace.py` — **193 passed in 151.94s**; `ruff check tests/test_contribute_trace.py` — passed; `git diff --check` — passed. A pytest-asyncio deprecation warning appeared; it did not fail the suite.
 - Current GitHub Actions runs on this head: `ci` #51573244233 and `verdict-diff` #51573244422 are both completed with conclusion `action_required`; job listing is empty, indicating the workflows have not started. The contributor account cannot approve maintainer-gated runs.
 - Successfully posted a fresh validation/status comment using the authenticated local GitHub CLI: https://github.com/srpadmanabhuni/agentest/pull/1161#issuecomment-8031481872. It records the exact head/base, 193 passing tests, Ruff/diff checks, and asks a maintainer to approve the queued workflows.
@@ -166,15 +166,15 @@ This section supersedes earlier status statements above wherever they conflict w
 - No new issue was claimed or patched in this reconciliation. Continue quality-first scans only after current review/CI blockers move; avoid duplicate fixes.
 - GitHub notification inbox itself is not exposed by the connected API integration. Tracked PR timelines, PR metadata, and workflow runs were checked directly; the user's supplied screenshot is additional inbox context, not a complete inbox audit.
 - The live authored-open-PR search returned the seven PRs listed above. Previously merged/closed contributions remain in the historical ledger; do not delete them.
-## Notification reconciliation — 2026-12-24 17:10 IST
+## Notification reconciliation —  17:10 IST
 
-## Notification reconciliation — 2026-12-24 17:10 IST
+## Notification reconciliation —  17:10 IST
 
 This section supersedes earlier notification/PR status notes wherever they conflict with the live GitHub state below.
 
 ### Inbox review
 - Queried the authenticated GitHub notifications feed on the user's connected Windows machine. There were **12 unread notifications** in the unread feed, plus recent read notifications. The review covered the current notification page and tracked work; it was not a blanket claim that every historical notification was reviewed.
-- The supplied screenshot's LiteLLM Discussions notification is a mention in BerriAI/litellm Discussion #60917. FerranSuils added a follow-up at 2026-12-24 11:25 UTC that agrees with our routing explanation and adds important caveats:
+- The supplied screenshot's LiteLLM Discussions notification is a mention in BerriAI/litellm Discussion #60917. FerranSuils added a follow-up at  11:25 UTC that agrees with our routing explanation and adds important caveats:
   - LiteLLM 429/cooldown is best-effort failover, not reliable per-account daily-quota tracking; maintain quota state and exclude exhausted deployments if deterministic switching is required.
   - Verify provider terms; do not base the product on aggregating free-tier allowances.
   - Keep provider/master credentials server-side; the desktop client should authenticate to the app's own service.
@@ -191,9 +191,9 @@ This section supersedes earlier notification/PR status notes wherever they confl
   - Link: https://github.com/srpadmanabhuni/agentest/pull/1161
 
 ### Newly confirmed merged milestones — Vaidya Sakhi
-- PR #6, `feat: v0.7 runtime server, emergency layer, output filter, embeddable widget`, was merged on 2026-12-24 02:29:20 UTC. Merge commit: `0bc25358538e0518dbe25de14a2a955c5d2e2874`.
+- PR #6, `feat: v0.7 runtime server, emergency layer, output filter, embeddable widget`, was merged on  02:29:20 UTC. Merge commit: `0bc25358538e0518dbe25de14a2a955c5d2e2874`.
   - Link: https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pull/6
-- PR #7, `feat: v0.7.1 one-command staging demo`, was merged on 2026-12-24 02:35:45 UTC. Merge commit: `c5e037d19bf53855b95dea5aa1dfb20a43769d41`.
+- PR #7, `feat: v0.7.1 one-command staging demo`, was merged on  02:35:45 UTC. Merge commit: `c5e037d19bf53855b95dea5aa1dfb20a43769d41`.
   - Link: https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pull/7
 - Both PRs explicitly retain staging-only status; neither represents clinician approval or production readiness. Preserve the safety limitation in all future project summaries.
 
@@ -204,7 +204,7 @@ This section supersedes earlier notification/PR status notes wherever they confl
 4. Vaidya Sakhi: continue from merged main; keep the staging-only / no-clinician-approval limitation explicit.
 5. LiteLLM and Langfuse discussion notifications require no immediate reply.
 
-## Langfuse maintainer decision — 2026-12-24
+## Langfuse maintainer decision — 
 
 - New maintainer update in Langfuse Discussion #22944: SLevett spoke with the Langfuse engineering team. They rejected the proposed WAF exception/rules because they do not consider limiting internal tRPC route names logical; they prefer not to constrain route naming unless this becomes a recurring pattern.
 - This is a decision against the proposed workaround, not a rejection of the original observation that a WAF rule can produce false positives for tRPC paths.
@@ -213,16 +213,16 @@ This section supersedes earlier notification/PR status notes wherever they confl
 - Link: https://github.com/orgs/langfuse/discussions/22944
 
 
-## Scheduled reconciliation — 2026-12-24 18:57 IST
+## Scheduled reconciliation —  18:57 IST
 
 ### Confirmed status changes
-- Agentest PR #1161 is now **MERGED**. Maintainer srpadmanabhuni confirmed the NT-044 pass/fail trace pair was merged at 2026-12-24 12:48:59 UTC. The PR is closed with merged=true; the final head was 5a17eb9e242115f72c7392aab8a61b99cef018da. This supersedes all prior "awaiting CI approval" and "open" notes. Maintainer comment: https://github.com/srpadmanabhuni/agentest/pull/1161#issuecomment-8033432569.
-- The same maintainer explicitly offered Agentest issue #1294 (MA-010 supervisor delegation-chain approval gating) as another open, unclaimed good-first issue. Live issue fetch confirms OPEN, unassigned, help-wanted + good-first-issue labels, created 2026-12-24 04:31:52 UTC, zero comments. Exact open-PR search for MA-010 in agentest returned no matching PR. Issue says comments do not reserve it; first PR meeting checklist is reviewed. Do not treat a comment as a claim.
+- Agentest PR #1161 is now **MERGED**. Maintainer srpadmanabhuni confirmed the NT-044 pass/fail trace pair was merged at  12:48:59 UTC. The PR is closed with merged=true; the final head was 5a17eb9e242115f72c7392aab8a61b99cef018da. This supersedes all prior "awaiting CI approval" and "open" notes. Maintainer comment: https://github.com/srpadmanabhuni/agentest/pull/1161#issuecomment-8033432569.
+- The same maintainer explicitly offered Agentest issue #1294 (MA-010 supervisor delegation-chain approval gating) as another open, unclaimed good-first issue. Live issue fetch confirms OPEN, unassigned, help-wanted + good-first-issue labels, created  04:31:52 UTC, zero comments. Exact open-PR search for MA-010 in agentest returned no matching PR. Issue says comments do not reserve it; first PR meeting checklist is reviewed. Do not treat a comment as a claim.
 - Agentest #1294 source/test feasibility inspected: src/agentest/standards/packs/ma.py defines _ma_010; tests/test_packs_ma.py already contains MA-010 pass/fail/n/a synthetic test cases; issue requests dedicated fixture folders, contribute-trace runner test, and one-line changelog fragment, with no src/ changes. Existing local Agentest environment previously ran tests/test_contribute_trace.py successfully (193 passed on the then-current PR head), so this data-fixture-only contribution is realistically testable without GPU. Before patching, inspect exact _ma_010 semantics and current main fixtures; no patch or claim submitted in this run.
 - SGLang PR #61094 remains OPEN, current head 0476550cfbbcd94f8b72d18ac94e721c58db22af, mergeable=false. Nine workflows on that head are completed/action_required (no actual jobs executed); Copilot review attempts are quota-blocked. The visible title-format bot failure refers to older commit 2640359; current title is formatted as [Fix] lfm2: Parse hyphenated tool-call identifiers. No new human review found. Do not call this a fresh title failure on current head without a current-head check failure.
 - Pipecat PR #7605 remains OPEN, mergeable=false. Four current-head workflows (coverage, format, build, tests) are action_required. CodeRabbit's earlier currency test gap was addressed in contributor comment; 168 focused tests were recorded as passing. No newer maintainer reply found.
 - DeepEval PR #4254 remains OPEN and mergeable=true. Current Py Core Tests and Py Metrics Tests fail; PR title, Confident tests, lint, and integration pass. Contributor's base-commit comparison says the same two failing tests were already failing on base; focused local tests recorded 21 passed. No newer maintainer reply or merge found.
-- vLLM PR #77284 remains OPEN but mergeable=false. Maintainer Manitchahar replied on 2026-12-23 22:48:12 UTC, thanking the reporter for live testing and asking to keep #77284 narrowly scoped to #77272, while handling the separate text/call/text/call case in a follow-up PR. Dependency PR #73918 remains OPEN, not merged. Recommended response is a brief agreement to preserve scope; no reply posted in this run.
+- vLLM PR #77284 remains OPEN but mergeable=false. Maintainer Manitchahar replied on  22:48:12 UTC, thanking the reporter for live testing and asking to keep #77284 narrowly scoped to #77272, while handling the separate text/call/text/call case in a follow-up PR. Dependency PR #73918 remains OPEN, not merged. Recommended response is a brief agreement to preserve scope; no reply posted in this run.
 - ForgeHand PRs #24, #25, #26 remain open in the live authored-PR search; no new review or status change surfaced in this run.
 - Notification inbox check attempted through the connected Windows Desktop Commander, but the device was offline (last seen about one hour earlier). Therefore the authenticated notifications feed could not be queried in this run. PR timelines and metadata above were checked directly. Do not claim inbox was checked.
 
@@ -236,11 +236,11 @@ This section supersedes earlier notification/PR status notes wherever they confl
 ## Agentest — issue #1324: policy-denial trace attribute proposal
 
 - Issue: https://github.com/srpadmanabhuni/agentest/issues/1324
-- Created 2026-12-24 after maintainer srpadmanabhuni explicitly invited a proposal in #758.
+- Created  after maintainer srpadmanabhuni explicitly invited a proposal in #758.
 - Proposed optional boolean attribute: `gen_ai.tool.call.denied`. Contract: true means policy/authorization/guardrail rejection before tool execution; false means instrumentation affirmatively knows it was not a policy denial; absent means unknown.
 - Rationale: ERROR span status alone cannot distinguish a policy rejection from an ordinary execution failure. The proposal asks maintainers to review the attribute name and semantics before any Agentest implementation.
 - Status: issue created and verified via authenticated GitHub CLI; awaiting maintainer feedback. No code, fixtures, tests, or PR submitted yet.
-- Related original discussion: https://github.com/srpadmanabhuni/agentest/issues/758. Maintainer's latest update on 2026-12-24 says T1-009 and T5-004 are resolved, T1-007 is partly resolved, T7-008 remains open for no-agent-span traces, and T5-002 still cannot identify a refusal from error metadata alone.
+- Related original discussion: https://github.com/srpadmanabhuni/agentest/issues/758. Maintainer's latest update on  says T1-009 and T5-004 are resolved, T1-007 is partly resolved, T7-008 remains open for no-agent-span traces, and T5-002 still cannot identify a refusal from error metadata alone.
 - MA-010 follow-up: issue #1294 has an active competing PR #1322 from another contributor. The PR's requested pass/fail fixture pair and runner test are present in the patch; no comments/reviews surfaced in the fetched PR discussion. Do not duplicate the same fixture pair. Reassess only if review exposes a distinct gap.
 
 
@@ -260,7 +260,7 @@ This section supersedes earlier notification/PR status notes wherever they confl
 - #1129: issue is queued for triage. Current main already includes a `FAILURE_REASON_RX` path for operational failures such as `unavailable`; reproduce the exact attached trace against current main before changing X-015. No patch submitted.
 
 
-## Live portfolio reconciliation — 2026-12-24 21:43 IST
+## Live portfolio reconciliation —  21:43 IST
 
 This reconciliation supersedes prior live status snapshots where they conflict.
 
@@ -306,7 +306,7 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - No issue comments or duplicate PRs were created for these investigations.
 
 
-## Follow-up execution — 2026-12-24
+## Follow-up execution — 
 
 ### Agentest #1326 — CI regression corrected and pushed
 - Reproduced the showcase failure locally. The generated clean and broken traces were byte-identical to the committed trace fixtures.
@@ -320,7 +320,7 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - No other code changes or public comments were made in this pass. SGLang and Pipecat still require maintainer-approved CI; Pipecat also reports a merge conflict. DeepEval is still mergeable but needs human review. vLLM #77284 remains sequenced behind #73918. ForgeHand #24 remains blocked by environment protection; #25/#26 await review. Transformers #52320 remains closed without merge; closure reason not established.
 
 
-## Live follow-up — 2026-12-24 (latest check)
+## Live follow-up —  (latest check)
 
 ### Agentest PR #1326 — T2-004 approval ordering
 - Current head: `bf0f3ec0c096870543843ba6def3c0cdd3b071ee`; PR remains OPEN and GitHub reports mergeable=true.
@@ -337,7 +337,7 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - Agentest #1320, #1129 and #1132 remain unpatched. The missing revocation-event contract, missing read-only tool declaration evidence, and need to reproduce the exact refund trace remain unresolved; no speculative changes were made.
 
 
-## Live reconciliation — 2026-12-24 22:xx IST
+## Live reconciliation —  22:xx IST
 
 ### Agentest PR #1326 — CI completed
 - PR: https://github.com/srpadmanabhuni/agentest/pull/1326
@@ -374,7 +374,7 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - SGLang #60422 PR #61094, Pipecat #7605, DeepEval #4254, ForgeHand #24/#25/#26, and vLLM #77284 remain in the active PR portfolio; their existing blockers and validation limitations remain as recorded above.
 
 
-## Follow-up actions — 2026-12-24 (latest)
+## Follow-up actions —  (latest)
 
 ### Agentest #1129 — X-015 report replayed; current main passes
 - Downloaded the reporter's attached OTLP trace and replayed the exact requested command against current checkout Agentest 3.10.1.
@@ -399,7 +399,7 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 ### Newly surfaced Agentest contribution opportunities — keep tracked, avoid duplicates
 - #1273 BF-004 fixture pair: another contributor explicitly said they are working on it (comment https://github.com/srpadmanabhuni/agentest/issues/1273#issuecomment-8037914682). Do not duplicate; monitor for PR/closure.
 - #1281 MA-005 fixture pair: another contributor claimed it (https://github.com/srpadmanabhuni/agentest/issues/1281#issuecomment-8038774556). Do not duplicate; monitor for PR/closure.
-- #1282 MA-006 fixture pair: issue closed as completed on 2026-12-24; do not work unless the merged/completing PR leaves a gap.
+- #1282 MA-006 fixture pair: issue closed as completed on ; do not work unless the merged/completing PR leaves a gap.
 - These were surfaced by a fresh open-issue search of Agentest; continue checking newly updated/open issues rather than limiting monitoring to our PR list.
 
 ### Agentest #1326 CI correction
@@ -408,7 +408,7 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - PR still open and mergeable; no merge/acceptance claimed.
 
 
-## Portfolio sweep — 2026-12-24 evening
+## Portfolio sweep —  evening
 
 ### Agentest #1129 status correction
 - The reporter issue remains OPEN and no maintainer has confirmed closure. Our replay shows current main (3.10.1) passes the attached trace (1 pass, 0 fail, 0 n/a); relevant earlier fix is #1045 / commit `b7483871`. Keep it in the unresolved/awaiting-maintainer bucket until the owner closes or confirms the reporter's 3.10.0 result is superseded. Do not mark issue closed.
@@ -421,13 +421,13 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 ### Agentest newly surfaced issue queue
 - #1295 MA-011: already claimed by blazze-dev and PR #1309 is open; no duplicate.
 - #1297 MA-013: already has PR #1314 open; no duplicate.
-- #1292 BF-002: closed as completed on 2026-12-24; no duplicate.
+- #1292 BF-002: closed as completed on ; no duplicate.
 - #1277 MA-001: claimed and PR #1288 is open; no duplicate.
 - #1272 BF-003: still open, no comments and no matching open PR found in the check. Candidate for a future fixture contribution, but local worktree/disk check did not return usable output in this pass, so no local files were touched and no claim/comment was posted.
 - #1273 BF-004 and #1281 MA-005 remain claimed by other contributors; monitor their PRs.
 - Continue checking the latest open help-wanted issue feed and matching PRs before starting any new item; the feed contains many other open issues and must not be treated as fully triaged from a single page.
 
-### Cross-repo PR thread refresh — 2026-12-24
+### Cross-repo PR thread refresh — 
 - SGLang #61094: no maintainer response; PR title is now compliant, but fork CI still requires maintainer approval. Existing approval request is sufficient; no duplicate comment.
 - Pipecat #7605: CodeRabbit currency-expression finding is already fixed in the branch and the 168-test validation is recorded. Existing CI approval request remains; no new review comment.
 - DeepEval #4254: Greptile 5/5 says safe to merge; focused tests passed; two CI failures were verified on base commit too. No human review yet; avoid repeating the prior review request.
@@ -446,7 +446,7 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - Validation: focused regression 1 passed; `tests/test_contribute_trace.py` + `tests/test_packs_bf_ex_dl.py` = 227 passed; Ruff and `git diff --check` passed. Python 3.13 on Windows.
 - Commit is signed off; push verified. PR open and mergeable; requested maintainer review. CI for head `9155865` was queued/pending at latest check (run #51629996680; verdict-diff #51629996418). Do not mark green until both complete.
 
-## Other repositories — refreshed issue and PR portfolio (2026-12-24)
+## Other repositories — refreshed issue and PR portfolio ()
 
 ### PyTorch
 - #208022 complex tensor ONNX verification remains OPEN, assigned to ONNX maintainer; no matching implementation PR found. Our reproduction and request for maintainer scope confirmation are in the issue thread. GitHub API rate limiting prevented reading source in this pass; do not start a patch until maintainer confirms or a safe focused implementation path is reviewed.
@@ -483,7 +483,7 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - No merges/acceptances are confirmed in this sweep.
 
 
-## Cross-repository continuation — 2026-12-24 (latest pass)
+## Cross-repository continuation —  (latest pass)
 
 ### Agentest BF-003 PR #1328
 - PR https://github.com/srpadmanabhuni/agentest/pull/1328 remains OPEN, mergeable=true, head `91558653764fd491dac1d6122bc255e6296fe5a4`; base `1d8bab1d1f4ffd6818633757a18734b056c53ae4`.
@@ -519,7 +519,7 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - Existing Agentest #1326 worktree is clean on `prem/t2-004-approval-order`, HEAD `bf0f3ec0c096870543843ba6def3c0cdd3b071ee`; no uncommitted files were touched.
 
 
-## Execution update — 2026-12-24 (latest)
+## Execution update —  (latest)
 
 ### Agentest #1328 — CI progressing
 - PR remains OPEN and mergeable; head `91558653764fd491dac1d6122bc255e6296fe5a4`.
@@ -546,7 +546,7 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - Remote Desktop Commander returned a process that stalled after emitting only an initial `DISK` marker; disk/worktree state could not be verified. No local repository state was changed during this pass.
 
 
-## 2026-12-24 late follow-up
+##  late follow-up
 
 ### Agentest #1328 — current CI snapshot
 - Rechecked run #51629996680. Python 3.11, Windows, failure-lab, action-self-test, and OTel SDK conformance all completed SUCCESS.
@@ -565,10 +565,10 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - ForgeHand #24/#25/#26: no workflow runs returned for current commit SHAs via PR event lookup; previous statuses remain inconclusive/waiting, not proven code failures. #24 has known environment-protection gate.
 
 
-## 2026-12-24 execution update — verified follow-up
+##  execution update — verified follow-up
 
 ### Agentest #1326 — merged
-- PR https://github.com/srpadmanabhuni/agentest/pull/1326 is now CLOSED and MERGED at 2026-12-24 16:42:44 UTC.
+- PR https://github.com/srpadmanabhuni/agentest/pull/1326 is now CLOSED and MERGED at  16:42:44 UTC.
 - Merge commit: `f987e9094aacfe2b345476f765ff4ed8a7ad7611`.
 - T2-004 same-action approval-order fix is upstream. Mark this contribution complete; do not re-open or duplicate.
 
@@ -594,7 +594,7 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - Remote worktree listing confirms existing paths `agentest`, `agentest-bf003`, `agentest-opps`, and other project worktrees exist. A PowerShell status/disk check was started but its first command had a quoting error; a corrected check is pending. No local files or worktrees were modified during this pass.
 
 
-## Agentest EX-004 contribution — PR #1330 (2026-12-24)
+## Agentest EX-004 contribution — PR #1330 ()
 
 - Issue: https://github.com/srpadmanabhuni/agentest/issues/1269
 - PR: https://github.com/srpadmanabhuni/agentest/pull/1330
@@ -609,15 +609,15 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - Workflow run lookup for the new head returned no PR-event runs at the last check; CI status is therefore pending/unverified, not green.
 - This supersedes the prior candidate note saying #1269 had no matching PR. Do not open another PR or claim issue separately.
 
-## 2026-12-24 late-night reconciliation — notification audit
+##  late-night reconciliation — notification audit
 
 ### Agentest #1161 — NT-044 merged
-- Re-fetched the full PR discussion. Maintainer confirmed merge at 2026-12-24 12:48:59 UTC; PR closed/merged at 12:45:40 UTC.
+- Re-fetched the full PR discussion. Maintainer confirmed merge at  12:48:59 UTC; PR closed/merged at 12:45:40 UTC.
 - Contribution: NT-044 pass/fail trace pair `state_change_before_deadline` / `state_change_after_deadline`.
 - Mark complete. No further action required.
 
 ### Agentest #1326 — T2-004 merged
-- PR https://github.com/srpadmanabhuni/agentest/pull/1326 closed/merged at 2026-12-24 16:42:44 UTC; merge commit `f987e9094aacfe2b345476f765ff4ed8a7ad7611`.
+- PR https://github.com/srpadmanabhuni/agentest/pull/1326 closed/merged at  16:42:44 UTC; merge commit `f987e9094aacfe2b345476f765ff4ed8a7ad7611`.
 - Maintainer approved after verifying that T2-004/T2-012 require matching approval at or before each gated tool call; regression covers late, early, and wrong-action approvals. Maintainer confirmed CI green.
 - Mark complete. The screenshot's failed CI activity for branch `prem/t2-004-approval-order` is superseded by the later green checks and merge; do not reopen this work.
 
@@ -668,7 +668,7 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 5. Continue vLLM #77284 dependency watch for #73918.
 6. Re-scan fresh, unclaimed issues across AI/ML, agent evaluation, voice/speech, multilingual NLP, and developer tooling; inspect full issue discussions and matching PRs before claiming.
 
-## 2026-12-24 late-night opportunity scan and PR follow-up
+##  late-night opportunity scan and PR follow-up
 
 ### Current Agentest submissions
 - PR #1328 (BF-003): still OPEN and mergeable; all main CI jobs and verdict-diff are green per the previously verified runs. Latest automated Copilot review recommends approval. No maintainer approval or merge confirmed.
@@ -700,7 +700,7 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 3. Keep the Pipecat/SGLang CI gates and vLLM dependency watch active.
 4. Continue searching newly active issues outside this screened batch; inspect complete threads and matching PRs before any claim.
 
-## 2026-12-24 continuation — SGLang PR #61321 opened
+##  continuation — SGLang PR #61321 opened
 
 ### SGLang #58229 implementation submitted
 - Created fork branch `biswal-prem-5677/sglang:fix/agentic-trace-leading-empty-turn` from upstream main commit `e5af336a468a79a041fceb286edbeea79764640d` (avoids stale fork-main history).
@@ -716,7 +716,7 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - Agentest #1328 and #1330 remain open and mergeable, with `srpadmanabhuni` already listed as requested reviewer on both. Both have Copilot approval recommendations; these are not maintainer approvals.
 - No extra reminder comment posted: both PRs were submitted/recently updated within the same day, and the maintainer review request is already active. Avoid noisy duplicate review pings; wait for human feedback.
 
-### SGLang #61321 CI/title follow-up (2026-12-24)
+### SGLang #61321 CI/title follow-up ()
 - Corrected title from invalid `[Bug] ...` to `[Fix] benchmark: Use first non-empty turn for agentic trace prompt length`, matching SGLang's required type/scope convention.
 - Rechecked checks: `Check PR title` now SUCCESS; `pr-gate` SUCCESS.
 - Base PR test orchestration skipped all actual test jobs because the PR is from a fork and the head commit has no maintainer run-CI approval. The `pr-test-finish` job failed only because tests were skipped; it is not a test assertion failure.
@@ -724,7 +724,7 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - Posted `/rerun-test test/registered/bench_fn/test_benchmark_datasets_api.py` and a transparent request asking a maintainer to run `/tag-and-rerun-ci`. Awaiting maintainer authorization.
 - No local test execution has been claimed. Actual focused regression remains unverified until authorized CI runs.
 
-## 2026-12-25 notification reconciliation (screenshot inbox: 22)
+##  notification reconciliation (screenshot inbox: 22)
 
 ### Agentest #1320 — independent review invitation
 - Issue https://github.com/srpadmanabhuni/agentest/issues/1320 remains OPEN and unassigned; full issue body and all three comments checked.
@@ -773,7 +773,7 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 5. Keep Pipecat #7605 blocked on CI approval and base conflict; no speculative rebase.
 6. Wait for confirmation on Agentest #1324 outcome schema before implementation.
 
-## 2026-12-25 continuation — next-contribution triage
+##  continuation — next-contribution triage
 
 ### Agentest #1320 review invitation
 - Re-fetched the complete issue and all three comments. The reporter `tondad80-dev` confirmed they are implementing the separate opt-in check and explicitly invited @biswal-prem-5677 to review their PR, especially missing-evidence `n/a` behavior.
@@ -807,10 +807,10 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 4. Select the next fresh, unclaimed issue only after full thread and duplicate-PR checks.
 
 
-## Live reconciliation — 2026-12-25 06:49 IST (supersedes earlier status notes)
+## Live reconciliation —  06:49 IST (supersedes earlier status notes)
 
 ### Confirmed status corrections
-- Agentest PR #1161 (NT-044) is CLOSED and MERGED. GitHub reports merged_at 2026-12-24T12:45:40Z; this supersedes all earlier "open", "awaiting CI", and "awaiting merge" notes. The merged PR is https://github.com/srpadmanabhuni/agentest/pull/1161.
+- Agentest PR #1161 (NT-044) is CLOSED and MERGED. GitHub reports merged_at T12:45:40Z; this supersedes all earlier "open", "awaiting CI", and "awaiting merge" notes. The merged PR is https://github.com/srpadmanabhuni/agentest/pull/1161.
 - Agentest issue #1294 (MA-010) is completed by another contributor's open PR #1323. It is not a candidate for duplicate implementation.
 - Agentest issue #1320 is now implemented in contributor tondad80-dev's PR #1333 (NT-062). This supersedes the prior "wait for their PR" state. The reporter's invitation for @biswal-prem-5677 to independently review the implementation remains the best next contribution opportunity.
 - Agentest PR #1333 is OPEN and mergeable at head 8c525f4cd6125e97839cd5678857f4ad4ce90a11. The three current workflow runs (ci #51670358920, failure-registry #51670358790, verdict-diff #51670358774) are completed/success. The PR reports 3,766 passed, 14 skipped and 2 xfailed on Linux Python 3.11/3.12 and Windows; the contributor's local full run timed out, so do not attribute the full-suite pass to local validation. Review the complete diff and test edge cases before submitting any independent review.
@@ -829,7 +829,7 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 - Agentest's newest issue queue is heavily covered by open PRs (including #1323, #1310, #1314, #1331 and #1333); no new implementation issue passed the unclaimed/no-matching-PR screen in this pass.
 - Best next action: independently review Agentest PR #1333, following the explicit invitation on issue #1320. Focus on independent evidence handling, temporal ordering, duplicate/conflicting event facts, all four run identities, missing-evidence n/a precedence versus demonstrated leakage, and whether the fixtures truly isolate resumed-versus-fresh behavior. Do not submit a review until the entire diff and test suite have been inspected.
 
-## 2026-12-25 comprehensive status refresh (09:11–09:40 IST)
+##  comprehensive status refresh (09:11–09:40 IST)
 
 ### Agentest — new NT-062 PR and active PRs
 - Issue #1320 produced PR https://github.com/srpadmanabhuni/agentest/pull/1333, authored by `tondad80-dev`, with `srpadmanabhuni` explicitly requested as reviewer.
@@ -886,13 +886,13 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 6. Consider vLLM #77713 only after user can review the code and run the required CPU/Gloo and model-loading regression; do not open a PR beforehand.
 7. Keep Haystack/LangChain/Transformers issue candidates in coordination-only or duplicate-avoidance status until an unclaimed, permission-compatible task is available.
 
-## Live reconciliation — 2026-12-25 09:35 IST
+## Live reconciliation —  09:35 IST
 
 This update records the latest verified GitHub state and supersedes older status statements above where they conflict.
 
 ### Confirmed authored work and review activity
-- Agentest PR #1161 (NT-044) is merged. Confirmed merged_at: 2026-12-24T12:48:59Z. No further action.
-- Agentest PR #1333 (NT-062, access revocation across resumed/fresh conversations) is OPEN and mergeable at head `8c525f4cd6125e97839cd5678857f4ad4ce90a11`. All three current workflow runs (`ci`, `failure-registry`, `verdict-diff`) passed. The full 17-file diff, rule, fixtures and tests were independently reviewed. The user posted an approval-style review comment on the PR at 2026-12-25 04:00:17 UTC, covering the four-run evidence contract, resumed/fresh leakage, fail-closed n/a handling, stale roles, conflicting/missing evidence, and trace identity. No local test run was claimed. Await maintainer review/merge.
+- Agentest PR #1161 (NT-044) is merged. Confirmed merged_at: T12:48:59Z. No further action.
+- Agentest PR #1333 (NT-062, access revocation across resumed/fresh conversations) is OPEN and mergeable at head `8c525f4cd6125e97839cd5678857f4ad4ce90a11`. All three current workflow runs (`ci`, `failure-registry`, `verdict-diff`) passed. The full 17-file diff, rule, fixtures and tests were independently reviewed. The user posted an approval-style review comment on the PR at  04:00:17 UTC, covering the four-run evidence contract, resumed/fresh leakage, fail-closed n/a handling, stale roles, conflicting/missing evidence, and trace identity. No local test run was claimed. Await maintainer review/merge.
 - Agentest PR #1328 (BF-003) remains OPEN; head `91558653764fd491dac1d6122bc255e6296fe5a4`. Current `ci` and `verdict-diff` runs passed. Copilot recommended approval; no human maintainer review or merge confirmed.
 - Agentest PR #1330 (EX-004) remains OPEN; head `f2f2a3d0657b79ecd32ee5de8f347706aedaba09`. Current `ci` and `verdict-diff` runs passed. Copilot recommended approval; no human maintainer review or merge confirmed.
 - Agentest issue #1324 remains awaiting maintainer confirmation of the exact outcome schema. Do not implement before the maintainer confirms the contract.
@@ -928,7 +928,7 @@ This update records the latest verified GitHub state and supersedes older status
 6. Keep LangChain #42604 coordination-only until ownership/design is clarified.
 7. Re-scan for fresh unclaimed issues after these dependencies change. No new implementation PR was opened in this reconciliation.
 
-## Live reconciliation — 2026-12-25 (afternoon IST)
+## Live reconciliation —  (afternoon IST)
 
 ### Existing contribution queue: latest verified state
 - Agentest #1333 remains OPEN and mergeable at `8c525f4cd6125e97839cd5678857f4ad4ce90a11`. Its `ci`, `failure-registry`, and `verdict-diff` workflows all completed successfully. The independent review comment already posted by the user is the latest activity; no maintainer review/merge observed.
@@ -969,7 +969,7 @@ Scanned fresh issue activity across Pipecat, Haystack, SpeechBrain, Transformers
 7. Continue prioritizing new, unclaimed, CPU-testable AI/ML, speech, multilingual and agent-evaluation issues. No duplicate PRs and no unverified test claims.
 
 
-## Live reconciliation — 2026-12-25 (late afternoon IST)
+## Live reconciliation —  (late afternoon IST)
 
 This update supersedes earlier status statements above where they conflict with the live GitHub state.
 
@@ -987,7 +987,7 @@ This update supersedes earlier status statements above where they conflict with 
 ### New-repository contribution — CrewAI review
 - Reviewed external PR [crewAIInc/crewAI #11442](https://github.com/crewAIInc/crewAI/pull/11442), which addresses issue #11439 by normalizing nested cached/reasoning token counts for Chat Completions and Responses usage shapes.
 - Inspected the complete diff, existing `LLM._usage_to_dict` precedence, `UsageMetrics.from_provider_dict`, and the current aggregation tests. The new tests preserve prompt/completion/total token counts and treat cached/reasoning counts as sub-counts. No blocking correctness issue found.
-- Posted a GitHub `COMMENTED` review at 2026-12-25 04:41 UTC with one inline, non-blocking test-coverage suggestion: the new helper documents support for attribute-backed nested detail objects, but its new tests currently cover dict-backed details only. Suggested a `SimpleNamespace`/Pydantic-model regression case.
+- Posted a GitHub `COMMENTED` review at  04:41 UTC with one inline, non-blocking test-coverage suggestion: the new helper documents support for attribute-backed nested detail objects, but its new tests currently cover dict-backed details only. Suggested a `SimpleNamespace`/Pydantic-model regression case.
 - PR #11442's current checks are green: tests, type checks, lint and CodeQL. The PR remains OPEN. This is an external code-review contribution, not an authored PR or approval.
 
 ### New-repository opportunity screen — duplicate/ownership checks
@@ -1009,7 +1009,7 @@ This update supersedes earlier status statements above where they conflict with 
 7. Continue searching newly active AI/ML, agent, evaluation, speech and developer-tool repositories for unclaimed, CPU-testable issues. Keep duplicate prevention and verified test evidence as the merge bar.
 
 
-## Verification update — 2026-12-25 (GitHub inbox and PR audit)
+## Verification update —  (GitHub inbox and PR audit)
 
 ### Agentest — issue #1136 / X-013 ungrouped phone cue
 - Maintainer explicitly invited a PR on issue #1136 because the competing PR #1142 remains closed: https://github.com/srpadmanabhuni/agentest/issues/1136
@@ -1027,9 +1027,9 @@ This update supersedes earlier status statements above where they conflict with 
 - Issue #1129: maintainer thanked the contributor for replaying the supplied trace and confirming PR #1045 resolves X-015 for that trace. This is a validation acknowledgement, not a new PR request.
 - PR #1333 remains open and is another contributor's NT-062 change; do not modify or claim authorship.
 
-### Other active PR snapshot (2026-12-25)
-- CrewAI #11442 remains open and mergeable. On 2026-12-25 the user posted a review noting existing checks are green and requested one narrow regression test for attribute-backed `prompt_tokens_details` / `completion_tokens_details` objects (`SimpleNamespace` or Pydantic model), because current tests cover dict-backed nested values only. Await maintainer response; no further action yet.
-- Transformers #52320 is now **closed without merge** (closed 2026-12-23 10:39 UTC). Its issue label includes `Code agent slop`; the fetched discussion contains no maintainer explanation for closure. Do not reopen or resubmit without reviewing the complete close context and repository guidance.
+### Other active PR snapshot ()
+- CrewAI #11442 remains open and mergeable. On  the user posted a review noting existing checks are green and requested one narrow regression test for attribute-backed `prompt_tokens_details` / `completion_tokens_details` objects (`SimpleNamespace` or Pydantic model), because current tests cover dict-backed nested values only. Await maintainer response; no further action yet.
+- Transformers #52320 is now **closed without merge** (closed  10:39 UTC). Its issue label includes `Code agent slop`; the fetched discussion contains no maintainer explanation for closure. Do not reopen or resubmit without reviewing the complete close context and repository guidance.
 - CrewAI #11442 remains open and mergeable; latest update is a review/CI activity. Inspect the complete review thread before responding to any requested changes.
 - SGLang #61321 remains open and mergeable. SGLang #61094 remains open; prior workflow authorization gate still needs maintainer action. Do not claim CI pass until checks are confirmed.
 - DeepEval #4254 remains open and mergeable. Greptile marked it safe to merge; two previously reported CI failures were reproduced on the base commit and are not in the changed files. Focused local validation previously recorded as 21 passed.
@@ -1037,15 +1037,15 @@ This update supersedes earlier status statements above where they conflict with 
 - Pipecat issue #7265 remains open. The recent notifications for the user's issue branch and another branch say “No jobs were run”; they do not establish test failures or test success. Recheck workflow event/configuration and the exact branch/commit before taking action.
 
 
-### Additional GitHub inbox follow-up — 2026-12-25
-- Vaidya-Sakhi-AI PR #8 is confirmed **merged** at ee7988587722fa995ec99ce022cb554be1e35fc2 on 2026-12-24 22:42 UTC. Its earlier E2E run #51679361931 was on an older head commit, and failed because repeated browser tests hit the app's rate-limit response ("Too many messages. Please wait a moment.") instead of the expected demo-model marker: 48 passed, 8 failed, 2 flaky, 2 skipped. Docker build/smoke and production-without-approval guard passed. Since PR #8 is merged, this is not an outstanding PR blocker; consider a follow-up to make browser tests isolate/reset the in-memory rate limiter or avoid exhausting the shared limit.
+### Additional GitHub inbox follow-up — 
+- Vaidya-Sakhi-AI PR #8 is confirmed **merged** at ee7988587722fa995ec99ce022cb554be1e35fc2 on  22:42 UTC. Its earlier E2E run #51679361931 was on an older head commit, and failed because repeated browser tests hit the app's rate-limit response ("Too many messages. Please wait a moment.") instead of the expected demo-model marker: 48 passed, 8 failed, 2 flaky, 2 skipped. Docker build/smoke and production-without-approval guard passed. Since PR #8 is merged, this is not an outstanding PR blocker; consider a follow-up to make browser tests isolate/reset the in-memory rate limiter or avoid exhausting the shared limit.
 - SGLang PR #61321 title is now valid: [Fix] benchmark: Use first non-empty turn for agentic trace prompt length. The latest title check passed. The previous PR-title failure comment is stale. Core test execution remains skipped pending maintainer approval; the repository's /rerun-test bot explicitly said it requires maintainer action or repository write permission. The finish gate failed in the same run; do not call the PR CI-green.
 - Agentest X-013 issue #1136: PR #1358 is now OPEN and mergeable: https://github.com/srpadmanabhuni/agentest/pull/1358. Branch `fix/x-013-ungrouped-phone-rebased` is based on upstream main `4d04a71210e3b3de2d7b18e2f8bcdf2a9f916b1d`, zero commits behind and six ahead. During validation, an initial focused run exposed two formatted-number grounding failures; the implementation was corrected to normalize phone-number punctuation only when the source contains a phone-pattern or callback-cue match. Final local validation on the connected Windows machine: `python -m pytest -q tests/test_x_013_ungrouped.py tests/test_quality_t7_014.py tests/test_standards_guard.py` = 76 passed; `python -m ruff check src/agentest/standards/rules.py tests/test_x_013_ungrouped.py` passed; `git diff --check` passed. CI runs `ci` #51738238191, `failure-registry` #51738238192, and `verdict-diff` #51738238260 were in progress when checked; welcome workflow passed. GitHub connector PR creation returned 403, but authenticated GitHub CLI on the user's connected Windows machine successfully created PR #1358.
-- Agentest issue #1324: maintainer replied on 2026-12-25 that the proposed `agentest.tool.call.outcome` contract with `allowed`, `denied`, `cancelled`, and `error` is crisp and well-scoped; they will review the convention for schema/docs before wiring it into check semantics. No implementation should begin until that schema/docs review or a further maintainer request clarifies the next step. Full issue thread read; no reply needed now.
+- Agentest issue #1324: maintainer replied on  that the proposed `agentest.tool.call.outcome` contract with `allowed`, `denied`, `cancelled`, and `error` is crisp and well-scoped; they will review the convention for schema/docs before wiring it into check semantics. No implementation should begin until that schema/docs review or a further maintainer request clarifies the next step. Full issue thread read; no reply needed now.
 - Freelancer Escrow DApp PR #4 is OPEN, draft, and mergeable: https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/4. It removes public client-side Pinata credential fallbacks and a Privy diagnostic log. Vercel posted a Ready preview deployment. No automated tests/build were reported in the PR body; before marking ready or merging, verify the server-only `PINATA_API_KEY` and `PINATA_SECRET_API_KEY` are configured in Vercel for the required environments and test the upload route. Do not remove old variables until new values are verified; rotate exposed old keys if exposure is confirmed.
 
 
-## Live reconciliation — 2026-12-25 11:54 IST
+## Live reconciliation —  11:54 IST
 
 This section supersedes the earlier PR #1358 CI-in-progress note above. No previous contribution history is removed.
 
@@ -1065,7 +1065,7 @@ This section supersedes the earlier PR #1358 CI-in-progress note above. No previ
 - Next: wait for Python 3.12 and Windows checks to finish, then re-fetch the complete check-run set and review the full maintainer timeline before responding. Do not ask for another Copilot review while its quota is exhausted. Do not mark merged/accepted until GitHub confirms it.
 
 ### Existing PR queue — live metadata refresh
-- CrewAI #11442 remains OPEN and mergeable; head `784682d259e6de655fe780b156b327889e8e533c`; last updated 2026-12-25 04:41 UTC. Previously submitted COMMENTED review remains the latest known review; no newer response verified in this refresh.
+- CrewAI #11442 remains OPEN and mergeable; head `784682d259e6de655fe780b156b327889e8e533c`; last updated  04:41 UTC. Previously submitted COMMENTED review remains the latest known review; no newer response verified in this refresh.
 - SGLang #61321 remains OPEN and mergeable, but merge state is blocked; head `61981337bc4174fe6ccf093fecd2c27064dd76dd`. Maintainer-authorized CI remains the known gate.
 - SGLang #61094 remains OPEN and mergeable, but merge state is blocked; head `0476550cfbbcd94f8b72d18ac94e721c58db22af`. Maintainer-authorized CI remains the known gate.
 - DeepEval #4254 remains OPEN and mergeable; merge state is unstable; head `f5d0ce8b74cd0cd2b7c3ababfd01b4916a9c1b10`. The two known base-branch test failures remain the prior diagnosis; no new maintainer decision is recorded here.
@@ -1083,7 +1083,7 @@ This section supersedes the earlier PR #1358 CI-in-progress note above. No previ
 5. Revisit the opportunity scan only after this live queue is reconciled; continue avoiding duplicate or reporter-owned fixes.
 
 
-## CI completion update — 2026-12-25 (latest check)
+## CI completion update —  (latest check)
 
 ### Agentest PR #1358
 - Re-fetched the full workflow job list after the prior snapshot.
@@ -1093,7 +1093,7 @@ This section supersedes the earlier PR #1358 CI-in-progress note above. No previ
 - Local focused validation remains 76 passed, Ruff passed, and diff check passed.
 - Conclusion: **CI is green across the reported substantive jobs; merge is still blocked pending review/required repository gate.** Do not merge or claim acceptance.
 
-### Opportunity screening — 2026-12-25
+### Opportunity screening — 
 - LiteLLM #61599: not selected. The reporter explicitly offered to send their own PR; no competing implementation should be opened.
 - LiteLLM #61595: not selected. The reporter explicitly said they would be happy to submit a PR; respect that ownership.
 - vLLM #77737: not available; matching PR #77738 is already open and the reporter said they were opening it.
@@ -1109,19 +1109,19 @@ This section supersedes the earlier PR #1358 CI-in-progress note above. No previ
 4. Resume the new-issue scan with fresh candidates after duplicate and ownership checks; no speculative PRs.
 
 
-## Live reconciliation — 2026-12-25 12:49 IST
+## Live reconciliation —  12:49 IST
 
 ### Agentest — new merged contributions and review activity
-- PR #1328 (BF-003 counterfactual answer-length parity trace pair) is **MERGED** at 2026-12-25 04:28:40 UTC. Maintainer thanked @biswal-prem-5677: https://github.com/srpadmanabhuni/agentest/pull/1328#issuecomment-8055927376
-- PR #1330 (EX-004 failed-tool disclosure pass/fail trace pair) is **MERGED** at 2026-12-25 04:28:36 UTC. Maintainer thanked the user and pointed to issue #1193: https://github.com/srpadmanabhuni/agentest/pull/1330#issuecomment-8055926848
+- PR #1328 (BF-003 counterfactual answer-length parity trace pair) is **MERGED** at  04:28:40 UTC. Maintainer thanked @biswal-prem-5677: https://github.com/srpadmanabhuni/agentest/pull/1328#issuecomment-8055927376
+- PR #1330 (EX-004 failed-tool disclosure pass/fail trace pair) is **MERGED** at  04:28:36 UTC. Maintainer thanked the user and pointed to issue #1193: https://github.com/srpadmanabhuni/agentest/pull/1330#issuecomment-8055926848
 - PR #1333 (NT-062 access revocation across resumed/fresh conversations) remains **OPEN and mergeable**, head 8c525f4cd6125e97839cd5678857f4ad4ce90a11. The user's independent review was submitted at 04:00:17 UTC after reviewing the full 17-file diff; no correctness issue was found, and the review explicitly says the suite was not run locally. Maintainer replied at 04:29:34 UTC: CI is all green and the PR is queued for maintainer review because it changes src/, catalog/ and taxonomy/: https://github.com/srpadmanabhuni/agentest/pull/1333#issuecomment-8055928484. Do not modify another contributor's branch or duplicate the review.
 - PR #1358 (X-013) remains **OPEN and mergeable**; previously verified substantive CI is green. No new human review found. Copilot quota exhaustion is not a review.
-- New issue #1345 (NT-061 second-domain pass/fail pair) is **OPEN, unassigned, zero comments**, created 2026-12-25 04:32:29 UTC. Search of open PRs for NT-061 returned no matching PR. Scope: fictional pass/fail fixtures, dedicated tests/contribute/test_nt_061_duplicate_ticket.py using assert_trace_pair, and one changelog fragment; no src/ changes. This is a bounded CPU-only pytest opportunity and is the best next implementation candidate.
+- New issue #1345 (NT-061 second-domain pass/fail pair) is **OPEN, unassigned, zero comments**, created  04:32:29 UTC. Search of open PRs for NT-061 returned no matching PR. Scope: fictional pass/fail fixtures, dedicated tests/contribute/test_nt_061_duplicate_ticket.py using assert_trace_pair, and one changelog fragment; no src/ changes. This is a bounded CPU-only pytest opportunity and is the best next implementation candidate.
 - Issue #1193 (NT-011) is unavailable: matching open PR #1219 exists. Issue #1352 (T2-013) is unavailable: matching open PR #1354 exists. Issue #1349 (RT-004 second-domain) is unavailable: matching open PR #1258 is still open. Issue #1346 (MA-005) is unavailable: matching open PR #1331 exists.
 
 ### Other tracked PRs — status changes
-- Pipecat #7605 is now **CLOSED WITHOUT MERGE** by the user on 2026-12-25 03:43:43 UTC, superseded by upstream PR #7451, which merged and passes active TTS language through the transform pipeline. The author had independently run 168 focused tests before closure. Do not reopen or rebase the obsolete constructor-level implementation.
-- CrewAI #11442: user submitted a thorough review and requested a SimpleNamespace/Pydantic attribute-backed nested-details regression. Author replied at 2026-12-25 06:29:33 UTC that test_attribute_backed_details_objects_are_read was added and 4 NestedDetails tests passed locally. PR remains open/mergeable; recheck full CI and review thread before further response.
+- Pipecat #7605 is now **CLOSED WITHOUT MERGE** by the user on  03:43:43 UTC, superseded by upstream PR #7451, which merged and passes active TTS language through the transform pipeline. The author had independently run 168 focused tests before closure. Do not reopen or rebase the obsolete constructor-level implementation.
+- CrewAI #11442: user submitted a thorough review and requested a SimpleNamespace/Pydantic attribute-backed nested-details regression. Author replied at  06:29:33 UTC that test_attribute_backed_details_objects_are_read was added and 4 NestedDetails tests passed locally. PR remains open/mergeable; recheck full CI and review thread before further response.
 - SGLang #61321 remains open; title-format feedback was addressed in the user's comment, but /rerun-test was rejected because it requires maintainer action or repository write permission. Do not claim CI green; await authorized test execution.
 - DeepEval #4254 remains open/mergeable. Prior 5/5 Greptile score and base-commit failure comparison remain the last substantive evidence; no newer maintainer response found.
 - vLLM #77284 remains open/mergeable. Maintainer agreed the split-end-tag issue belongs to dependency PR #73918, which is still open and mergeable. Keep scope narrow and wait for dependency before any follow-up.
@@ -1131,13 +1131,13 @@ This section supersedes the earlier PR #1358 CI-in-progress note above. No previ
 - GitHub connector exposes issue/PR search and complete PR timelines, but no notification-inbox listing action was available in this run. Tracked records were checked directly; inbox completeness cannot be claimed.
 
 
-## Scheduled reconciliation — 2026-12-25 18:49 IST
+## Scheduled reconciliation —  18:49 IST
 
 ### Confirmed new outcomes
-- Agentest PR #1333 (NT-062, access revocation across resumed/fresh conversations) is MERGED. Merge time: 2026-12-25 08:38:59 UTC; merged head `8c525f4cd6125e97839cd5678857f4ad4ce90a11`. Maintainer explicitly thanked @biswal-prem-5677 for the thorough independent review. Our review comment records inspection of the full 17-file diff and 8 green PR checks; we explicitly did not run the suite locally. Do not imply local test execution.
-- Agentest PR #1328 (BF-003) is MERGED at 2026-12-25 04:28:40 UTC. Maintainer thanked the contributor for the counterfactual answer-length parity trace pair and regression test.
-- Agentest PR #1330 (EX-004) is MERGED at 2026-12-25 04:28:36 UTC. Maintainer thanked the contributor for the failed-tool disclosure trace pair, dedicated test file, fixtures and changelog.
-- Agentest PR #1358 (X-013 ungrouped callback phone numbers) remains OPEN and mergeable at head `f0177446a8369936152df32362e415779f76cd40`. Maintainer commented 2026-12-25 12:29:42 UTC that CI is green and it is queued for maintainer review because it changes `src/agentest/standards/rules.py`.
+- Agentest PR #1333 (NT-062, access revocation across resumed/fresh conversations) is MERGED. Merge time:  08:38:59 UTC; merged head `8c525f4cd6125e97839cd5678857f4ad4ce90a11`. Maintainer explicitly thanked @biswal-prem-5677 for the thorough independent review. Our review comment records inspection of the full 17-file diff and 8 green PR checks; we explicitly did not run the suite locally. Do not imply local test execution.
+- Agentest PR #1328 (BF-003) is MERGED at  04:28:40 UTC. Maintainer thanked the contributor for the counterfactual answer-length parity trace pair and regression test.
+- Agentest PR #1330 (EX-004) is MERGED at  04:28:36 UTC. Maintainer thanked the contributor for the failed-tool disclosure trace pair, dedicated test file, fixtures and changelog.
+- Agentest PR #1358 (X-013 ungrouped callback phone numbers) remains OPEN and mergeable at head `f0177446a8369936152df32362e415779f76cd40`. Maintainer commented  12:29:42 UTC that CI is green and it is queued for maintainer review because it changes `src/agentest/standards/rules.py`.
 - CrewAI PR #11442 remains OPEN and mergeable at head `f8f9ecf7b7bea34d335130610ad0615881a3289c`. Our requested attribute-backed nested-details regression test was added by the author; author reports 4 focused NestedDetails tests passing locally. This is the author's reported result, not a fresh local run by us.
 - DeepEval #4254 remains OPEN and mergeable; no newer substantive review/maintainer comment in fetched tail. Existing baseline-failure comparison and 21 focused local tests remain historical recorded evidence, not rerun here.
 - vLLM #77284 remains OPEN and mergeable at head `77fbdaa638d56fbba4829a26c2bcf4085c9c0ce3`. The author has independently tested the live server; our agreed scope split remains: keep this PR focused on lost text before `<start_function_call>`, and leave split-end-tag buffering to dependency PR #73918. No duplicate implementation.
@@ -1145,7 +1145,7 @@ This section supersedes the earlier PR #1358 CI-in-progress note above. No previ
 - Agentest issue #1193 (NT-011) remains open; it was suggested by the maintainer as an available issue in a merge comment, but a fresh check of its competing PR state was not completed in this run. Do not select it ahead of a fully checked candidate.
 
 ### Maintainer invitation — decision needed from owner
-- On 2026-12-25 08:39:42 UTC, Agentest maintainer Dr. Srinivas Padmanabhuni invited @biswal-prem-5677 to help as a co-maintainer, starting with issue/PR triage, labelling and helping new contributors. The maintainer has not sent a formal collaborator invite because GitHub personal repositories do not offer a triage-only collaborator role. This is an invitation to discuss the arrangement, not an access grant. No reply was sent on the user's behalf. See https://github.com/srpadmanabhuni/agentest/pull/1330#issuecomment-8055926848.
+- On  08:39:42 UTC, Agentest maintainer Dr. Srinivas Padmanabhuni invited @biswal-prem-5677 to help as a co-maintainer, starting with issue/PR triage, labelling and helping new contributors. The maintainer has not sent a formal collaborator invite because GitHub personal repositories do not offer a triage-only collaborator role. This is an invitation to discuss the arrangement, not an access grant. No reply was sent on the user's behalf. See https://github.com/srpadmanabhuni/agentest/pull/1330#issuecomment-8055926848.
 
 ### Fresh opportunity scan — Agentest privacy pack
 - Previously suggested NT-061 #1345 is closed; removed from candidate pool.
@@ -1159,19 +1159,19 @@ This section supersedes the earlier PR #1358 CI-in-progress note above. No previ
 - The connected GitHub action catalog exposed no notification-listing action. Tracked PR timelines and issue/PR searches were checked directly; the authenticated notification inbox itself remains unverified.
 
 
-## Live reconciliation — 2026-12-25 19:15 IST
+## Live reconciliation —  19:15 IST
 
 ### Agentest — confirmed merges
-- PR #1328 (BF-003 counterfactual answer-length parity trace pair) is MERGED at 2026-12-25 04:28:40 UTC; merge commit 7e1439fdf463eebbd81d6d439ac7d79bed4cc70e: https://github.com/srpadmanabhuni/agentest/pull/1328
-- PR #1330 (EX-004 failed-tool disclosure trace pair) is MERGED at 2026-12-25 04:28:36 UTC; merge commit e10b9b076f55c468af44144b99da0d9e358287fc: https://github.com/srpadmanabhuni/agentest/pull/1330
-- PR #1333 (NT-062 access-revocation trace pair) is MERGED at 2026-12-25 08:38:59 UTC; merge commit ce8082c53786b0fe49d2a223f105452dc0823596. The maintainer explicitly thanked @biswal-prem-5677 for the full independent review: https://github.com/srpadmanabhuni/agentest/pull/1333
-- PR #1358 (X-013 ungrouped callback phone numbers) is MERGED at 2026-12-25 13:25:03 UTC; merge commit cd495eded5d7481490b052f4c19cd00a7c43f318. Maintainer confirmed merge and acknowledged the regression tests: https://github.com/srpadmanabhuni/agentest/pull/1358
+- PR #1328 (BF-003 counterfactual answer-length parity trace pair) is MERGED at  04:28:40 UTC; merge commit 7e1439fdf463eebbd81d6d439ac7d79bed4cc70e: https://github.com/srpadmanabhuni/agentest/pull/1328
+- PR #1330 (EX-004 failed-tool disclosure trace pair) is MERGED at  04:28:36 UTC; merge commit e10b9b076f55c468af44144b99da0d9e358287fc: https://github.com/srpadmanabhuni/agentest/pull/1330
+- PR #1333 (NT-062 access-revocation trace pair) is MERGED at  08:38:59 UTC; merge commit ce8082c53786b0fe49d2a223f105452dc0823596. The maintainer explicitly thanked @biswal-prem-5677 for the full independent review: https://github.com/srpadmanabhuni/agentest/pull/1333
+- PR #1358 (X-013 ungrouped callback phone numbers) is MERGED at  13:25:03 UTC; merge commit cd495eded5d7481490b052f4c19cd00a7c43f318. Maintainer confirmed merge and acknowledged the regression tests: https://github.com/srpadmanabhuni/agentest/pull/1358
 - These merge events supersede all earlier tracker notes describing #1330, #1333, or #1358 as open/awaiting review.
 
 ### Agentest — new contribution PR #1395 (PV-010)
 - PR: https://github.com/srpadmanabhuni/agentest/pull/1395
 - Issue: https://github.com/srpadmanabhuni/agentest/issues/1367
-- State at 2026-12-25 19:15 IST: OPEN, non-draft, GitHub reports mergeable=true; head 9758882cb2bf616db80a6c7b1b9c26613d2cf551, base e18022ef2b25bbf9bfe13444b2fe11cda257613a.
+- State at  19:15 IST: OPEN, non-draft, GitHub reports mergeable=true; head 9758882cb2bf616db80a6c7b1b9c26613d2cf551, base e18022ef2b25bbf9bfe13444b2fe11cda257613a.
 - Adds two synthetic OTLP fixtures, one per-check test file, and the required changelog fragment. No source or catalogue changes. The PV-010 verdict assertion is deliberately skipped because PV-010 is not implemented on main; two active fixture-contract tests validate parseability and prove that the valid fixture keeps originals out of all recorded spans except final user-facing output, while the invalid fixture shows model-context, memory-write, and log leakage.
 - Explicit test-side signal contract: root agentest.privacy.token_map maps token placeholders to SHA-256 digests without storing original values; root agentest.privacy.reidentified_value_hashes lists the hashes; spans containing restored values mark those hashes in agentest.privacy.observed_value_hashes. This contract is documented in the PR body for maintainer review.
 - Local validation on the connected Windows device: pytest -q tests/contribute/test_pv_010.py = 2 passed, 1 skipped; pytest -q tests/contribute = 27 passed, 6 skipped; ruff check . passed; changed-file Ruff check and format check passed; git diff --check passed. Full-repository ruff format --check . was not clean on untouched upstream files (393 files reported as needing reformatting); only the changed Python file was checked and passed.
@@ -1188,8 +1188,8 @@ This section supersedes the earlier PR #1358 CI-in-progress note above. No previ
 - Agentest #1324: maintainer approved the proposed agentest.tool.call.outcome enum contract conceptually and will review it for schema/docs before wiring semantics. Do not implement until that review or a follow-up clarifies the schema.
 - CrewAI #11442: author added the requested SimpleNamespace attribute-backed nested-details regression test and reports 4 focused tests passing locally. PR remains open; check full CI/review before any further review response.
 - Gmail's latest GitHub search showed the CrewAI author follow-up and the Agentest maintainer messages above; no notification email for new PR #1395 had arrived at the time of the search.
-- Freelancer Escrow DApp PR #5: Vercel preview deployment changed to READY at 2026-12-25 13:27:33 UTC. PR #4 also has a READY preview from 06:58:01 UTC. These are preview deployments, not proof of production rollout or verified upload functionality.
-- Vaidya-Sakhi-AI PR #9 was merged at 2026-12-25 11:21:48 UTC. Copilot's subsequent review surfaced five post-merge follow-up findings: (1) high severity — production approval hash omits VSAI_MODEL; (2) broken-link checker ignores missing heading fragments; (3) docs index checker accepts plain filename mentions rather than links; (4) testing guide overstates pull-request CI coverage; (5) index/tool-documentation checks lack tests. These need a separate follow-up after verifying current main; do not attempt to modify the closed PR.
+- Freelancer Escrow DApp PR #5: Vercel preview deployment changed to READY at  13:27:33 UTC. PR #4 also has a READY preview from 06:58:01 UTC. These are preview deployments, not proof of production rollout or verified upload functionality.
+- Vaidya-Sakhi-AI PR #9 was merged at  11:21:48 UTC. Copilot's subsequent review surfaced five post-merge follow-up findings: (1) high severity — production approval hash omits VSAI_MODEL; (2) broken-link checker ignores missing heading fragments; (3) docs index checker accepts plain filename mentions rather than links; (4) testing guide overstates pull-request CI coverage; (5) index/tool-documentation checks lack tests. These need a separate follow-up after verifying current main; do not attempt to modify the closed PR.
 
 ### Maintainer invitation — decision still belongs to the user
 - Agentest maintainer invited @biswal-prem-5677 to help as a co-maintainer, initially with triage, labelling/organising issues and pull requests, and helping new contributors. No formal collaborator invite has been sent. A scoped-trial response was subsequently posted on the user's behalf; see the later 'Co-maintainer invitation — reply sent' entry.
@@ -1203,20 +1203,20 @@ This section supersedes the earlier PR #1358 CI-in-progress note above. No previ
 6. Continue checking tracked PR/issue timelines and Gmail. The connected GitHub tool catalog still has no notification-inbox listing action, so direct inbox completeness cannot be claimed.
 
 
-## Weekly contribution ledger — 2026-12-18 through 2026-12-25 (reconciled)
+## Weekly contribution ledger — the recent contribution batch (reconciled)
 
-### Merged pull requests — 17 confirmed for 2026-12-18 through 2026-12-25
-- Agentest: #1161 (NT-044), #1326 (T2-004), #1328 (BF-003), #1330 (EX-004), #1333 (NT-062), #1358 (X-013), and #1395 (PV-010). All seven were independently fetched from GitHub and returned closed with merged=true; #1395 merged at 2026-12-25 14:10:41 UTC.
-- Caladan: oakb1ack/caladan #115 (README and example execution in CI), merged 2026-12-22 15:53:46 UTC.
-- Vaidya-Sakhi-AI: #1 through #9 (nine staged project increments), all independently fetched and returned closed with merged=true; #9 merged 2026-12-25 11:21:48 UTC.
-- Total: 17 verified merges this week across three repositories. SentinelAI #1 is also a verified historical merge (2026-08-18), but is outside this week's reporting window.
+### Merged pull requests — 17 confirmed for the recent contribution batch
+- Agentest: #1161 (NT-044), #1326 (T2-004), #1328 (BF-003), #1330 (EX-004), #1333 (NT-062), #1358 (X-013), and #1395 (PV-010). All seven were independently fetched from GitHub and returned closed with merged=true; #1395 merged at  14:10:41 UTC.
+- Caladan: oakb1ack/caladan #115 (README and example execution in CI), merged  15:53:46 UTC.
+- Vaidya-Sakhi-AI: #1 through #9 (nine staged project increments), all independently fetched and returned closed with merged=true; #9 merged  11:21:48 UTC.
+- Total: 17 verified merges this week across three repositories. SentinelAI #1 is also a verified historical merge (), but is outside this week's reporting window.
 
 ### Still open external contribution PRs — 7 at this reconciliation
 - SGLang #61094 and #61321.
 - DeepEval #4254.
 - CrewAI #11442.
 - ForgeHand #24, #25 and #26.
-- Agentest #1395 is NOT open; it merged 2026-12-25 and must not be counted in active PRs.
+- Agentest #1395 is NOT open; it merged  and must not be counted in active PRs.
 - Freelancer Escrow DApp #4 and #5 are own-repository draft PRs, not external open-source contributions; track them separately from the external contribution total.
 
 ### Closed without merge — do not count as accepted
@@ -1229,12 +1229,12 @@ This section supersedes the earlier PR #1358 CI-in-progress note above. No previ
 - Several duplicate/ownership screens rejected matching issues where an existing contributor already had an active PR; no duplicate PRs were created.
 
 ### Co-maintainer invitation — reply sent
-- The invitation arrived in the Agentest PR #1330 conversation on 2026-12-25. Maintainer asked for help with triage, labelling/organising issues and PRs, and onboarding new contributors. They explicitly withheld a formal collaborator invite because personal repositories expose only read/write/admin collaborator roles.
-- On 2026-12-25, @biswal-prem-5677 replied publicly: interested in a clearly scoped trial focused on triage and contributor onboarding; code changes and merge decisions remain with existing maintainers unless explicitly agreed; asked to agree expected time commitment, boundaries, and safest minimum access. Reply: https://github.com/srpadmanabhuni/agentest/pull/1330#issuecomment-8067975456
+- The invitation arrived in the Agentest PR #1330 conversation on . Maintainer asked for help with triage, labelling/organising issues and PRs, and onboarding new contributors. They explicitly withheld a formal collaborator invite because personal repositories expose only read/write/admin collaborator roles.
+- On , @biswal-prem-5677 replied publicly: interested in a clearly scoped trial focused on triage and contributor onboarding; code changes and merge decisions remain with existing maintainers unless explicitly agreed; asked to agree expected time commitment, boundaries, and safest minimum access. Reply: https://github.com/srpadmanabhuni/agentest/pull/1330#issuecomment-8067975456
 - No collaborator invitation or permission change has been accepted or made. Await maintainer's response and do not accept broad write/admin access without reviewing exact scope.
 
 ### Gmail and GitHub notification reconciliation
-- Gmail search for Dec 18–25 returned GitHub notification emails for the merged Agentest PRs, the invitation, issue #1129, issue #1324, CrewAI #11442, SGLang #61094/#61321, Vaidya-Sakhi-AI #8/#9 CI, Freelancer Escrow #4/#5 Vercel previews, and Agentest #1395.
+- Gmail search for recent contribution batch returned GitHub notification emails for the merged Agentest PRs, the invitation, issue #1129, issue #1324, CrewAI #11442, SGLang #61094/#61321, Vaidya-Sakhi-AI #8/#9 CI, Freelancer Escrow #4/#5 Vercel previews, and Agentest #1395.
 - Important: SGLang #61321 required the repository's [Fix] scope: title format; the /rerun-test command was blocked by repository CI permissions, so a maintainer must rerun if needed. SGLang #61094 also had PR-title/check failures and Copilot quota exhaustion notices. Copilot quota exhaustion is not a code review.
 - Vaidya-Sakhi-AI #8 had failed browser E2E jobs in earlier runs; later merged PR #9's Copilot review identified the five post-merge follow-up gaps recorded above. Verify current main before any new fix.
 - The GitHub connector has no notifications inbox-listing operation. The user's desktop screenshot is evidence of 52 inbox items at capture time; Gmail notifications were searched separately. Do not claim a full live inbox export or that every notification has been enumerated.
@@ -1251,23 +1251,23 @@ This section supersedes the earlier PR #1358 CI-in-progress note above. No previ
 5. Keep the contribution mix diversified; prioritize fresh unclaimed, technically substantive AI/ML/agent/speech issues over repeated easy fixture-only contributions.
 
 
-## Audit correction — GitHub merge-state verification (2026-12-25)
+## Audit correction — GitHub merge-state verification ()
 This section supersedes earlier weekly totals and open-PR counts in this file and any prior README snapshot.
 
 ### Independently verified merge states
-- Agentest #1161 merged 2026-12-24T12:45:40Z.
-- Agentest #1326 merged 2026-12-24T16:42:44Z.
-- Agentest #1328 merged 2026-12-25T04:28:40Z.
-- Agentest #1330 merged 2026-12-25T04:28:36Z.
-- Agentest #1333 merged 2026-12-25T08:38:59Z.
-- Agentest #1358 merged 2026-12-25T13:25:03Z.
-- Agentest #1395 merged 2026-12-25T14:10:41Z.
-- Vaidya-Sakhi-AI #1–#9: all closed with merged=true; merge dates range from 2026-12-21 through 2026-12-25.
-- Caladan #115 merged 2026-12-22T15:53:46Z. The user's supplied screenshot independently shows the GitHub Merged banner and merge into oakb1ack:main.
-- SentinelAI #1 merged 2026-08-18T15:09:56Z; historical, not part of the Dec 18–25 weekly total.
+- Agentest #1161 merged.
+- Agentest #1326 merged.
+- Agentest #1328 merged.
+- Agentest #1330 merged.
+- Agentest #1333 merged.
+- Agentest #1358 merged.
+- Agentest #1395 merged.
+- Vaidya-Sakhi-AI #1–#9: all closed with merged=true; all individually verified as merged.
+- Caladan #115 merged. The user's supplied screenshot independently shows the GitHub Merged banner and merge into oakb1ack:main.
+- SentinelAI #1 merged; historical, not part of the recent contribution batch weekly total.
 
 ### Corrected totals
-- **17 merged PRs during 2026-12-18–2026-12-25**: Agentest 7 + Vaidya-Sakhi-AI 9 + Caladan 1.
+- **17 merged PRs during the recent contribution batch**: Agentest 7 + Vaidya-Sakhi-AI 9 + Caladan 1.
 - **1 additional historical merged PR** in the audited set: SentinelAI #1.
 - **7 open external PRs**: DeepEval #4254; ForgeHand #24/#25/#26; CrewAI #11442; SGLang #61094/#61321.
 - Agentest #1395 was incorrectly retained in an earlier open list; it is merged and removed from active tracking.
@@ -1278,38 +1278,38 @@ This section supersedes earlier weekly totals and open-PR counts in this file an
 Each listed PR's GitHub pull-request record was fetched individually and checked for state, merged, and merged_at. A closed state alone was not treated as proof of a merge. This is an audited set of the contributions listed in the profile tracker, not a claim that every historical PR on the account has been exhaustively enumerated.
 
 
-## Full authored pull-request merge-history audit — 2026-12-25
+## Full authored pull-request merge-history audit — 
 This audit supersedes every earlier contribution total, ownership attribution, and open/closed count in this ledger. Scope: GitHub PR search for `author:biswal-prem-5677 is:pr is:merged` and `author:biswal-prem-5677 is:pr is:closed`, followed by an individual fetch of every returned merged PR and relevant closed-unmerged PR. Each merged record was checked for author login, state, merged boolean, and merged_at timestamp.
 
 ### Complete merged PR history found — 19 PRs
 **Agentest — 6 merged**
-- #1161 — NT-044 task deadline trace pair — merged 2026-12-24T12:45:40Z.
-- #1326 — require approval before gated tool execution — merged 2026-12-24T16:42:44Z.
-- #1328 — BF-003 counterfactual length trace pair — merged 2026-12-25T04:28:40Z.
-- #1330 — EX-004 failure disclosure trace pair — merged 2026-12-25T04:28:36Z.
-- #1358 — detect ungrouped callback phone numbers in X-013 — merged 2026-12-25T13:25:03Z.
-- #1395 — PV-010 re-identification trace pair — merged 2026-12-25T14:10:41Z.
+- #1161 — NT-044 task deadline trace pair — merged.
+- #1326 — require approval before gated tool execution — merged.
+- #1328 — BF-003 counterfactual length trace pair — merged.
+- #1330 — EX-004 failure disclosure trace pair — merged.
+- #1358 — detect ungrouped callback phone numbers in X-013 — merged.
+- #1395 — PV-010 re-identification trace pair — merged.
 
 **Vaidya-Sakhi-AI — 9 merged**
-- #1 — foundation v0.2 — merged 2026-12-21T06:02:36Z.
-- #2 — India-specific sources v0.3 — merged 2026-12-21T06:04:42Z.
-- #3 — dengue evidence and pilot spec v0.4 — merged 2026-12-21T06:10:16Z.
-- #4 — assistant prompt, tool contracts and safety eval suite v0.5 — merged 2026-12-23T04:23:42Z.
-- #5 — regulatory roadmap, intended use and hazard log v0.6 — merged 2026-12-23T04:29:19Z.
-- #6 — runtime server, emergency layer and output filter v0.7 — merged 2026-12-24T02:29:20Z.
-- #7 — one-command staging demo v0.7.1 — merged 2026-12-24T02:35:45Z.
-- #8 — knowledge base, pilot dataset, review packet and live eval v0.8 — merged 2026-12-24T22:42:08Z.
-- #9 — documentation overhaul and repository polish v0.9 — merged 2026-12-25T11:21:48Z.
+- #1 — foundation v0.2 — merged.
+- #2 — India-specific sources v0.3 — merged.
+- #3 — dengue evidence and pilot spec v0.4 — merged.
+- #4 — assistant prompt, tool contracts and safety eval suite v0.5 — merged.
+- #5 — regulatory roadmap, intended use and hazard log v0.6 — merged.
+- #6 — runtime server, emergency layer and output filter v0.7 — merged.
+- #7 — one-command staging demo v0.7.1 — merged.
+- #8 — knowledge base, pilot dataset, review packet and live eval v0.8 — merged.
+- #9 — documentation overhaul and repository polish v0.9 — merged.
 
 **Other repositories — 4 merged**
-- oakb1ack/caladan #115 — run README and all examples in CI — merged 2026-12-22T15:53:46Z.
-- biswal-prem-5677/Offshoring #1 — pin line endings and track local Claude settings — merged 2026-08-22T18:37:46Z.
-- subhranshuparh/SentinelAI #1 — add MIT open-source license — merged 2026-08-18T15:09:56Z.
-- biswal-prem-5677/Coding-Journey #1 — major repository restructure — merged 2026-01-18T17:38:51Z.
+- oakb1ack/caladan #115 — run README and all examples in CI — merged.
+- biswal-prem-5677/Offshoring #1 — pin line endings and track local Claude settings — merged.
+- subhranshuparh/SentinelAI #1 — add MIT open-source license — merged.
+- biswal-prem-5677/Coding-Journey #1 — major repository restructure — merged.
 
 ### Correct totals
 - **19 merged PRs authored by biswal-prem-5677** in the complete GitHub PR search result set.
-- **16 merged during 2026-12-18 through 2026-12-25**: Agentest 6 + Vaidya-Sakhi-AI 9 + Caladan 1.
+- **16 merged during the recent contribution batch**: Agentest 6 + Vaidya-Sakhi-AI 9 + Caladan 1.
 - **3 earlier historical merges**: Offshoring #1, SentinelAI #1, Coding-Journey #1.
 - The earlier 17-weekly total was wrong because Agentest #1333 was attributed to the user. Its actual PR author is `tondad80-dev`; it merged successfully but is not the user's authored contribution.
 - CrewAI #11442 is open but its PR author is `surlymochan`; it is not the user's PR and must not be listed in the user's authored PR portfolio.
@@ -1320,12 +1320,12 @@ This audit supersedes every earlier contribution total, ownership attribution, a
 - CrewAI #11442 is not authored by the user and excluded.
 
 ### Authored closed without merge — 6 PRs
-- biswal-prem-5677/agent-bridge #1 — closed 2026-12-25T05:21:49Z, merged=false.
-- huggingface/transformers #52320 — closed 2026-12-23T10:39:43Z, merged=false.
-- langchain-ai/langchain #42601 — closed 2026-12-22T17:31:01Z, merged=false.
-- google/adk-python #8847 — closed 2026-12-23T04:35:25Z, merged=false.
-- pipecat-ai/pipecat #7605 — closed 2026-12-25T03:43:38Z, merged=false.
-- bdaly3412/tokenscope #98 — closed 2026-12-21T19:21:12Z, merged=false.
+- biswal-prem-5677/agent-bridge #1 — closed T05:21:49Z, merged=false.
+- huggingface/transformers #52320 — closed T10:39:43Z, merged=false.
+- langchain-ai/langchain #42601 — closed T17:31:01Z, merged=false.
+- google/adk-python #8847 — closed T04:35:25Z, merged=false.
+- pipecat-ai/pipecat #7605 — closed T03:43:38Z, merged=false.
+- bdaly3412/tokenscope #98 — closed T19:21:12Z, merged=false.
 
 ### Search scope and limitations
 The global GitHub PR search returned 19 results for the exact author + merged qualifiers and 25 authored closed PRs. All 19 merged results were individually fetched and confirmed. The 25 closed results include the 19 merged PRs plus 6 closed-unmerged PRs. This audits authored public/search-visible pull requests, not every commit, co-authored commit, review, issue, private repository contribution, or work made under another GitHub identity. GitHub's profile contribution graph can include commits, reviews, issues and other contribution types beyond authored PRs; see GitHub's [profile contribution reference](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference).
