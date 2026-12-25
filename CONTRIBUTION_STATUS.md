@@ -1,6 +1,6 @@
 # Open-source Contribution Status
 
-Last verified:  (Asia/Kolkata)
+Last verified: 2026-12-26 00:49 IST (Asia/Kolkata)
 
 This file is the canonical status record for the owner's open-source contributions. Update existing entries in place; do not create duplicate records for the same issue or PR. Record only verified actions and test results.
 
@@ -1281,7 +1281,7 @@ Each listed PR's GitHub pull-request record was fetched individually and checked
 ## Full authored pull-request merge-history audit — 
 This audit supersedes every earlier contribution total, ownership attribution, and open/closed count in this ledger. Scope: GitHub PR search for `author:biswal-prem-5677 is:pr is:merged` and `author:biswal-prem-5677 is:pr is:closed`, followed by an individual fetch of every returned merged PR and relevant closed-unmerged PR. Each merged record was checked for author login, state, merged boolean, and merged_at timestamp.
 
-### Complete merged PR history found — 19 PRs
+### Complete merged PR history found — 20 PRs
 **Agentest — 6 merged**
 - #1161 — NT-044 task deadline trace pair — merged.
 - #1326 — require approval before gated tool execution — merged.
@@ -1301,15 +1301,16 @@ This audit supersedes every earlier contribution total, ownership attribution, a
 - #8 — knowledge base, pilot dataset, review packet and live eval v0.8 — merged.
 - #9 — documentation overhaul and repository polish v0.9 — merged.
 
-**Other repositories — 4 merged**
+**Other repositories — 5 merged**
 - oakb1ack/caladan #115 — run README and all examples in CI — merged.
+- biswal-prem-5677/llm-guardrail-proxy #1 — guarded chat completions proxy — merged 2026-12-25 17:59:31 UTC.
 - biswal-prem-5677/Offshoring #1 — pin line endings and track local Claude settings — merged.
 - subhranshuparh/SentinelAI #1 — add MIT open-source license — merged.
 - biswal-prem-5677/Coding-Journey #1 — major repository restructure — merged.
 
 ### Correct totals
-- **19 merged PRs authored by biswal-prem-5677** in the complete GitHub PR search result set.
-- **16 merged during the recent contribution batch**: Agentest 6 + Vaidya-Sakhi-AI 9 + Caladan 1.
+- **20 merged PRs authored by biswal-prem-5677** in the complete GitHub PR search result set.
+- **17 merged during the recent contribution batch**: Agentest 6 + Vaidya-Sakhi-AI 9 + Caladan 1 + llm-guardrail-proxy 1.
 - **3 earlier historical merges**: Offshoring #1, SentinelAI #1, Coding-Journey #1.
 - The earlier 17-weekly total was wrong because Agentest #1333 was attributed to the user. Its actual PR author is `tondad80-dev`; it merged successfully but is not the user's authored contribution.
 - CrewAI #11442 is open but its PR author is `surlymochan`; it is not the user's PR and must not be listed in the user's authored PR portfolio.
@@ -1329,3 +1330,49 @@ This audit supersedes every earlier contribution total, ownership attribution, a
 
 ### Search scope and limitations
 The global GitHub PR search returned 19 results for the exact author + merged qualifiers and 25 authored closed PRs. All 19 merged results were individually fetched and confirmed. The 25 closed results include the 19 merged PRs plus 6 closed-unmerged PRs. This audits authored public/search-visible pull requests, not every commit, co-authored commit, review, issue, private repository contribution, or work made under another GitHub identity. GitHub's profile contribution graph can include commits, reviews, issues and other contribution types beyond authored PRs; see GitHub's [profile contribution reference](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference).
+
+
+## Scheduled reconciliation — 2026-12-26 00:49 IST
+
+### Newly verified authored merge
+- `biswal-prem-5677/llm-guardrail-proxy#1` — **merged** at 2026-12-25 17:59:31 UTC. The guarded chat-completions proxy PR is now part of the repository. The global authored-merged PR search returns 20 records; the prior 19-PR audit is superseded. Updated the existing merge-history totals above rather than creating a duplicate portfolio record.
+- Agentest #1358 (X-013 ungrouped callback phone numbers) merged at 2026-12-25 13:25:03 UTC. The maintainer confirmed the regression coverage protects unrelated account/order/timestamp digit runs. This PR was already in the 20-PR merge audit.
+- Agentest #1395 (PV-010 re-identification trace pair) merged at 2026-12-25 14:10:41 UTC. This PR was already in the 20-PR merge audit.
+- Agentest #1326, #1328 and #1330 remain confirmed merged. Agentest #1333 was authored by tondad80-dev, not the user; it is a reviewed/acknowledged contribution, not an authored merge.
+
+### Live authored-open PR snapshot
+- External: SGLang #61094 and #61321; DeepEval #4254; ForgeHand #24, #25 and #26 (6).
+- User-owned repositories: IndicVoiceBench #24 and #46; Freelancer Escrow DApp #4 and #5 (4).
+- LLM Guardrail Proxy #1 is merged and is not active/open.
+- SGLang #61094 remains open and GitHub-mergeable, but the maintainer's live LFM2.5 validation found a value-corruption edge case when malformed quoted values contain a hyphenated token after a comma. The maintainer also identified five unrelated changed lines that cause three existing parser tests to fail. The proposed recursive placeholder restoration has not been validated on the live server in our PR.
+- A competing SGLang PR #61584 by saitarrun is open and mergeable against the same #60422 issue. The maintainer confirmed its new broken-quote regression case passes, all 295 parser tests pass, and 6,000 random LFM2 outputs leave no marker residue; the author added recursive restoration and regression coverage. Do not duplicate its fix. Compare the two diffs and coordinate with the maintainer before deciding whether to close #61094 as superseded; no close or push was performed.
+- SGLang #61321 remains open/mergeable with fork-originated workflows in `action_required`; its title format was corrected. The requested `/rerun-test` command was blocked by repository permissions, so no new focused CI result is claimed.
+- DeepEval #4254 remains open/mergeable. Existing Greptile confidence feedback and the previously recorded 21 focused passing tests remain the latest substantive review/validation evidence; no new maintainer review or merge was found.
+- ForgeHand #24/#25/#26 remain open and mergeable. No new human review was found; Copilot quota-exhaustion comments are not code reviews.
+- IndicVoiceBench #45 is closed without merge; #46 is the open successor and is mergeable. Copilot found no open review issues on #46 but could not independently verify some external citations (notably Vistaar, IndicVoices and several 2026 references); manual source verification remains outstanding. Copilot quota-exhaustion notices are not review feedback.
+- IndicVoiceBench #24 remains open/mergeable; its CI and CodeQL workflows succeeded on head `c5fcddf5bf784c7752154809cd5796176f0469d8`.
+- IndicVoiceBench main's latest commit `126acc4ecc26f2d749bf135022069588aa5afe30` has a successful CI run. Several earlier main commits from 2026-12-25 had failed CI runs, but the latest main run is green; do not describe those earlier failures as the current main state.
+- Freelancer Escrow DApp #4 and #5 remain open/mergeable. Vercel deployment notification emails arrived; deployment success was not independently verified in this reconciliation.
+
+### Agentest issue and review reconciliation
+- #1338 — Hindi refusal-stability trace pair: still open, unassigned, no matching open PR found. The user correctly identified that the original issue body mixed Hindi with T7-003 (Tamil). The maintainer replied on 2026-12-25 16:35:01 UTC, confirmed Hindi is T7-002, and explicitly invited the user to submit the pair in `tests/contribute/test_t7_002.py`. Current main has `tests/contribute/test_t7_003.py` for Tamil; `test_t7_002.py` does not yet exist. `docs/tests/T7-002.md` confirms the Hindi round-trip semantics. **Best next contribution:** implement the T7-002 Hindi pass/fail trace pair, after aligning the stale issue acceptance checklist (still mentioning T7-003 / Hindi paths) with the maintainer's correction. Use language-reviewed, synthetic Hindi/English content; assert the real check verdicts and detail phrases. No claim, patch or PR has been made.
+- #1193 (NT-011) is no longer available: PR #1219 by Neeraj111010 has merged. Do not duplicate.
+- #1389 (T2-006 false positive) is claimed by AdithyaKotian; the maintainer explicitly gave them the issue. Do not duplicate.
+- #1324 (policy-denied tool outcome contract) remains open. The maintainer approved the proposed Agentest-owned `agentest.tool.call.outcome` enum conceptually, but said the convention must be reviewed for schema/docs before it is wired into check semantics. Do not implement semantics ahead of that agreement.
+- #1338's issue body still contains stale T7-003 acceptance details despite the maintainer's explicit correction to T7-002. Follow the maintainer's comment and request/allow issue text correction before treating the stale checklist as authoritative.
+
+### IndicVoiceBench contributor coordination
+- Issue #44: contributor faizmd26 asked whether a documentation-only recognition policy is acceptable. The user replied yes and scoped a concise companion document covering accurate credit, opt-in/correction of attribution, sample changelog wording, separation of recognition from merge decisions/access, no guaranteed badges or outcomes, and research co-authorship criteria. Await the contributor's focused PR; no duplicate work.
+- Issue #28: contributor PiyushNile1509 proposed a dependency-free `RecordIdTracker.check(record_id, line_number)`. The user approved the API and scope: deterministic first-seen/current-line ValueError, one tracker per stream, no JSONL reader/CLI duplication, keep `validate_record()` unchanged, and tests for unique/adjacent/distant IDs, independent instances, diagnostics and lazy use. Await their PR; do not implement the same work.
+- IndicVoiceBench #46's citation verification remains a manual review task; the bot's "needs a closer look" was not a substantive code defect finding.
+
+### LangChain watch item
+- Issue [langchain-ai/langchain#42604](https://github.com/langchain-ai/langchain/issues/42604) remains open and unassigned with no matching open PR found. The user already expressed interest and explicitly avoided duplication because another contributor had also expressed interest. New discussion emphasizes that approval must bind the resolved tool identity and exact arguments, not only the model-visible tool name; aliases or runtime tool swaps must not bypass approval. This is high-signal but not a clean unclaimed task: multiple contributors are engaged and no maintainer assigned a separate slice. Continue monitoring; do not open a duplicate PR without maintainer coordination.
+
+### Maintainer invitation
+- The Agentest co-maintainer invitation remains unanswered after the user's scoped-trial reply at https://github.com/srpadmanabhuni/agentest/pull/1330#issuecomment-8067975456. No collaborator invite or permission change was found. Keep the proposed trial limited to triage/onboarding and do not accept broad write/admin access without explicit scope agreement.
+
+### Notification coverage and limitations
+- Searched Gmail GitHub notifications for 2026-12-25 through 2026-12-26 and read the new relevant threads: SGLang #61094; IndicVoiceBench #44, #28, #46 and #45; Agentest #1338, #1358 and #1395; CrewAI #11442; and LangChain #42604. No newer maintainer response to the co-maintainer trial reply was found.
+- The connected GitHub app still exposes no notification-inbox listing action. Gmail notification mail and tracked GitHub timelines were checked, but the live GitHub inbox cannot be certified as fully enumerated.
+- No comments, claims, PRs, patches, closures or permission changes were made during this reconciliation.
