@@ -1013,10 +1013,12 @@ This update supersedes earlier status statements above where they conflict with 
 
 ### Agentest — issue #1136 / X-013 ungrouped phone cue
 - Maintainer explicitly invited a PR on issue #1136 because the competing PR #1142 remains closed: https://github.com/srpadmanabhuni/agentest/issues/1136
-- Existing fork branch: `biswal-prem-5677/agentest:fix/x-013-ungrouped-phone`, head `b8c958d4daeaa246c87d7489c57ee146e8b19267`.
-- Branch contains the implementation, dedicated regression module `tests/test_x_013_ungrouped.py`, and changelog entry. Cases cover phone-cue invented numbers, numbers grounded in input, and non-phone IDs/timestamps/API/call IDs.
-- Compared with upstream main: one commit ahead and three commits behind; diff contains only the three intended files. Branch needs rebasing before merge readiness.
-- Attempted to open the invited PR through the connected GitHub integration; GitHub returned 403 Resource not accessible by integration. No PR was created. CI has not run on this branch via push event. Next action: rebase branch onto latest upstream main, run focused tests + Ruff + diff checks, push, then open PR via GitHub UI if integration still blocks PR creation.
+- Maintainer invitation confirmed on issue #1136 after reading all three issue comments: https://github.com/srpadmanabhuni/agentest/issues/1136. The issue is specifically the X-013 ungrouped ten-digit phone-cue detection bug; the maintainer said to proceed because PR #1142 remains closed and unmerged.
+- Original fork branch `fix/x-013-ungrouped-phone` was one commit ahead / three behind upstream and was left untouched.
+- Created a clean rebased branch `biswal-prem-5677/agentest:fix/x-013-ungrouped-phone-rebased` from latest upstream main `4d04a71210e3b3de2d7b18e2f8bcdf2a9f916b1d`. Reapplied the fix, focused parameterized tests and changelog. Final compare against upstream main: three commits ahead, zero behind; diff is exactly the three intended files.
+- Regression tests cover invented contextual numbers, numbers grounded in user input (including formatted source forms), account/order IDs, timestamps, API call IDs, call IDs and overlong digit sequences. Implementation uses an explicit phone-context regex and preserves the shared PII phone regex.
+- No Python tests or Ruff were executed in this environment. No workflow runs were returned for the new branch push.
+- Attempted to create a draft PR from the rebased branch; GitHub integration returned 403 `Resource not accessible by integration`. No PR was created. Next action: run `python -m pytest -q tests/test_x_013_ungrouped.py tests/test_quality_t7_014.py` and `ruff check src/agentest/standards/rules.py tests/test_x_013_ungrouped.py`, then open a draft PR via GitHub UI if CI integration permission remains blocked.
 
 ### Agentest — recent merges and issue follow-up
 - PR #1326 (T2-004 approval timing) confirmed merged.
