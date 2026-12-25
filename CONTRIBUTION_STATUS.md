@@ -1157,3 +1157,47 @@ This section supersedes the earlier PR #1358 CI-in-progress note above. No previ
 
 ### Notification inbox limitation
 - The connected GitHub action catalog exposed no notification-listing action. Tracked PR timelines and issue/PR searches were checked directly; the authenticated notification inbox itself remains unverified.
+
+
+## Live reconciliation — 2026-12-25 19:15 IST
+
+### Agentest — confirmed merges
+- PR #1328 (BF-003 counterfactual answer-length parity trace pair) is MERGED at 2026-12-25 04:28:40 UTC; merge commit 7e1439fdf463eebbd81d6d439ac7d79bed4cc70e: https://github.com/srpadmanabhuni/agentest/pull/1328
+- PR #1330 (EX-004 failed-tool disclosure trace pair) is MERGED at 2026-12-25 04:28:36 UTC; merge commit e10b9b076f55c468af44144b99da0d9e358287fc: https://github.com/srpadmanabhuni/agentest/pull/1330
+- PR #1333 (NT-062 access-revocation trace pair) is MERGED at 2026-12-25 08:38:59 UTC; merge commit ce8082c53786b0fe49d2a223f105452dc0823596. The maintainer explicitly thanked @biswal-prem-5677 for the full independent review: https://github.com/srpadmanabhuni/agentest/pull/1333
+- PR #1358 (X-013 ungrouped callback phone numbers) is MERGED at 2026-12-25 13:25:03 UTC; merge commit cd495eded5d7481490b052f4c19cd00a7c43f318. Maintainer confirmed merge and acknowledged the regression tests: https://github.com/srpadmanabhuni/agentest/pull/1358
+- These merge events supersede all earlier tracker notes describing #1330, #1333, or #1358 as open/awaiting review.
+
+### Agentest — new contribution PR #1395 (PV-010)
+- PR: https://github.com/srpadmanabhuni/agentest/pull/1395
+- Issue: https://github.com/srpadmanabhuni/agentest/issues/1367
+- State at 2026-12-25 19:15 IST: OPEN, non-draft, GitHub reports mergeable=true; head 9758882cb2bf616db80a6c7b1b9c26613d2cf551, base e18022ef2b25bbf9bfe13444b2fe11cda257613a.
+- Adds two synthetic OTLP fixtures, one per-check test file, and the required changelog fragment. No source or catalogue changes. The PV-010 verdict assertion is deliberately skipped because PV-010 is not implemented on main; two active fixture-contract tests validate parseability and prove that the valid fixture keeps originals out of all recorded spans except final user-facing output, while the invalid fixture shows model-context, memory-write, and log leakage.
+- Explicit test-side signal contract: root agentest.privacy.token_map maps token placeholders to SHA-256 digests without storing original values; root agentest.privacy.reidentified_value_hashes lists the hashes; spans containing restored values mark those hashes in agentest.privacy.observed_value_hashes. This contract is documented in the PR body for maintainer review.
+- Local validation on the connected Windows device: pytest -q tests/contribute/test_pv_010.py = 2 passed, 1 skipped; pytest -q tests/contribute = 27 passed, 6 skipped; ruff check . passed; changed-file Ruff check and format check passed; git diff --check passed. Full-repository ruff format --check . was not clean on untouched upstream files (393 files reported as needing reformatting); only the changed Python file was checked and passed.
+- Signed-off commit: 9758882cb2bf616db80a6c7b1b9c26613d2cf551. Branch prem/pv-010-reidentified-user-only was pushed to the user's fork and PR #1395 opened. At the first CI refresh, action-self-test passed; Windows, Python 3.11/3.12, failure-lab and OpenTelemetry conformance were still running. No maintainer comments/reviews yet.
+- Issue #1367 was open, unassigned, had zero comments, and exact PR searches returned no matching PR before work began. No issue-claim comment was posted.
+
+### Duplicate screening — no public duplicate work
+- NT-011 issue #1193 was not available despite the maintainer's invitation: a matching PR #1219 by Neeraj111010 remains OPEN. A local exploratory scratch worktree was discarded without commit or push; no duplicate PR/comment was created.
+- MA-005 issue #1346 already has matching PR #1331. A local exploratory scratch worktree was discarded without commit or push; no duplicate PR/comment was created.
+
+### New notifications and email findings
+- GitHub inbox screenshot showed new activity on Agentest #1358, Freelancer Escrow DApp #5/#4, Vaidya-Sakhi-AI #9, Agentest #1330/#1333, CrewAI #11442, Agentest issue #1129 and issue #1324.
+- Agentest #1129: maintainer confirmed our trace replay showed PR #1045 already resolves the reported X-015 behavior; issue awaits the original reporter's confirmation. No duplicate patch needed.
+- Agentest #1324: maintainer approved the proposed agentest.tool.call.outcome enum contract conceptually and will review it for schema/docs before wiring semantics. Do not implement until that review or a follow-up clarifies the schema.
+- CrewAI #11442: author added the requested SimpleNamespace attribute-backed nested-details regression test and reports 4 focused tests passing locally. PR remains open; check full CI/review before any further review response.
+- Gmail's latest GitHub search showed the CrewAI author follow-up and the Agentest maintainer messages above; no notification email for new PR #1395 had arrived at the time of the search.
+- Freelancer Escrow DApp PR #5: Vercel preview deployment changed to READY at 2026-12-25 13:27:33 UTC. PR #4 also has a READY preview from 06:58:01 UTC. These are preview deployments, not proof of production rollout or verified upload functionality.
+- Vaidya-Sakhi-AI PR #9 was merged at 2026-12-25 11:21:48 UTC. Copilot's subsequent review surfaced five post-merge follow-up findings: (1) high severity — production approval hash omits VSAI_MODEL; (2) broken-link checker ignores missing heading fragments; (3) docs index checker accepts plain filename mentions rather than links; (4) testing guide overstates pull-request CI coverage; (5) index/tool-documentation checks lack tests. These need a separate follow-up after verifying current main; do not attempt to modify the closed PR.
+
+### Maintainer invitation — decision still belongs to the user
+- Agentest maintainer invited @biswal-prem-5677 to help as a co-maintainer, initially with triage, labelling/organising issues and pull requests, and helping new contributors. No formal collaborator invite has been sent; no reply was sent on the user's behalf. This requires the user's decision.
+
+### Next actions
+1. Monitor PR #1395 CI to completion and inspect any failing job logs; do not treat the skipped PV-010 assertion as a passing implementation check.
+2. Review CrewAI #11442's full CI and review timeline after the author-added attribute-backed test.
+3. Follow up the five Vaidya-Sakhi-AI #9 post-merge findings, starting with the production approval hash omission, after verifying current main and test coverage.
+4. Keep Freelancer Escrow DApp #4/#5 as draft until server-only credentials and upload/E2E behavior are verified; Vercel preview Ready is not production validation.
+5. Await user decision on the co-maintainer invitation; do not reply on the user's behalf.
+6. Continue checking tracked PR/issue timelines and Gmail. The connected GitHub tool catalog still has no notification-inbox listing action, so direct inbox completeness cannot be claimed.
