@@ -1,19 +1,75 @@
 # GitHub Contribution Lab
 
-A small, practical toolkit for making open-source pull requests easier to review.
+A practical workspace for making open-source contributions easier to validate, review, and maintain.
 
-This repository is a learning and engineering workspace for:
-- repeatable pull-request quality checks;
-- clear contribution documentation;
-- small, independently testable developer tools.
+This repository is both an engineering toolkit and the canonical public-facing summary of the user's open-source contribution activity. Detailed evidence, review notes, CI results, and handoff history live in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md).
+
+## Weekly contribution snapshot
+
+**Reporting window:** 18–25 December 2026
+
+| Measure | Confirmed count | Notes |
+|---|---:|---|
+| Merged pull requests | **16** | Agentest 6, Vaidya-Sakhi-AI 9, Caladan 1 |
+| Open pull requests | **10** | Includes 2 draft Freelancer Escrow DApp PRs |
+| Closed without merge | **6** | Excluded from accepted/merged totals |
+
+### Merged contributions
+
+**Agentest**
+- [#1161 — NT-044](https://github.com/srpadmanabhuni/agentest/pull/1161)
+- [#1326 — T2-004](https://github.com/srpadmanabhuni/agentest/pull/1326)
+- [#1328 — BF-003](https://github.com/srpadmanabhuni/agentest/pull/1328)
+- [#1330 — EX-004](https://github.com/srpadmanabhuni/agentest/pull/1330)
+- [#1333 — NT-062](https://github.com/srpadmanabhuni/agentest/pull/1333)
+- [#1358 — X-013](https://github.com/srpadmanabhuni/agentest/pull/1358)
+
+**Vaidya-Sakhi-AI**
+- [PRs #1–#9](https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pulls?q=is%3Apr+is%3Amerged) — nine staged project increments.
+
+**Caladan**
+- [#115 — README/example execution in CI](https://github.com/oakb1ack/caladan/pull/115)
+
+> Counts are based on confirmed merged states. Closed-but-unmerged work is not counted as accepted.
+
+## Active pull requests
+
+| Repository | Pull request | Current focus |
+|---|---|---|
+| Agentest | [#1395](https://github.com/srpadmanabhuni/agentest/pull/1395) | PV-010 re-identification trace pair |
+| SGLang | [#61094](https://github.com/sgl-project/sglang/pull/61094), [#61321](https://github.com/sgl-project/sglang/pull/61321) | CI/title and maintainer rerun follow-up |
+| DeepEval | [#4254](https://github.com/confident-ai/deepeval/pull/4254) | CI/base-branch failure diagnosis |
+| CrewAI | [#11442](https://github.com/crewAIInc/crewAI/pull/11442) | Nested usage metadata regression |
+| ForgeHand | [#24](https://github.com/BehaviorForge/forgehand/pull/24), [#25](https://github.com/BehaviorForge/forgehand/pull/25), [#26](https://github.com/BehaviorForge/forgehand/pull/26) | Open PRs awaiting review/check reconciliation |
+| Freelancer Escrow DApp | [#4](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/4), [#5](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/5) | Draft security hardening; preview deployment is not production verification |
+
+## Maintainer and community work
+
+- Agentest issue [#1324](https://github.com/srpadmanabhuni/agentest/issues/1324): proposed an explicit policy-denied tool-call outcome contract; maintainer is reviewing schema/docs before implementation.
+- Agentest issue [#1129](https://github.com/srpadmanabhuni/agentest/issues/1129): reproduced the reporter's X-015 trace and confirmed an existing PR covers the observed behavior.
+- Agentest PR [#1333](https://github.com/srpadmanabhuni/agentest/pull/1333): independent review was explicitly acknowledged by the maintainer.
+- Agentest co-maintainer invitation: invitation received on 25 December 2026 for issue/PR triage and contributor onboarding. A scoped-trial response was posted requesting agreement on responsibilities, time commitment, and least-privilege access. No collaborator access has been accepted.
+
+## Quality bar
+
+Every contribution should meet the following standard before submission:
+
+1. Reproduce the issue and verify that it is not already fixed or owned by another contributor.
+2. Inspect repository conventions and relevant implementation paths.
+3. Add focused regression tests and meaningful edge cases.
+4. Run focused tests and relevant broader tests, plus lint, formatting, type checks, and diff checks where applicable.
+5. Inspect CI, review feedback, and maintainer responses before claiming completion.
+6. Never describe a PR as accepted until it is merged.
+
+We prioritize technically substantive work in AI/ML engineering, LLM and agent evaluation, speech/voice systems, multilingual NLP, and developer tooling. We do not create duplicate PRs or optimize for superficial badge counts.
 
 ## Tools
 
 ### Pull request readiness checker
 
-A dependency-free Python command-line tool that checks a pull-request description for the information reviewers commonly need: a summary, motivation, testing evidence, and risk/compatibility notes.
+A dependency-free Python CLI that checks whether a pull-request description includes a summary, motivation, testing evidence, and risk/compatibility notes.
 
-The checker is intentionally advisory. It does not judge code quality or replace project-specific contribution guidelines.
+The checker is advisory. It does not judge code quality or replace project-specific contribution guidelines.
 
 ## Development
 
@@ -37,6 +93,7 @@ python tools/pr_readiness.py --help
 - Make checks deterministic and explain every failure.
 - Keep examples safe to copy and easy to run.
 - Never use automated activity to misrepresent real collaboration.
+- Keep [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md) as the detailed source of truth; update this README snapshot whenever the weekly ledger changes materially.
 
 ## License
 
