@@ -805,3 +805,26 @@ This reconciliation supersedes prior live status snapshots where they conflict.
 2. Await maintainer authorization for SGLang #61321 CI; do not repeat blocked rerun commands.
 3. Continue monitoring Agentest #1328/#1330 and existing tracked PRs; do not post duplicate pings.
 4. Select the next fresh, unclaimed issue only after full thread and duplicate-PR checks.
+
+
+## Live reconciliation — 2026-12-25 06:49 IST (supersedes earlier status notes)
+
+### Confirmed status corrections
+- Agentest PR #1161 (NT-044) is CLOSED and MERGED. GitHub reports merged_at 2026-12-24T12:45:40Z; this supersedes all earlier "open", "awaiting CI", and "awaiting merge" notes. The merged PR is https://github.com/srpadmanabhuni/agentest/pull/1161.
+- Agentest issue #1294 (MA-010) is completed by another contributor's open PR #1323. It is not a candidate for duplicate implementation.
+- Agentest issue #1320 is now implemented in contributor tondad80-dev's PR #1333 (NT-062). This supersedes the prior "wait for their PR" state. The reporter's invitation for @biswal-prem-5677 to independently review the implementation remains the best next contribution opportunity.
+- Agentest PR #1333 is OPEN and mergeable at head 8c525f4cd6125e97839cd5678857f4ad4ce90a11. The three current workflow runs (ci #51670358920, failure-registry #51670358790, verdict-diff #51670358774) are completed/success. The PR reports 3,766 passed, 14 skipped and 2 xfailed on Linux Python 3.11/3.12 and Windows; the contributor's local full run timed out, so do not attribute the full-suite pass to local validation. Review the complete diff and test edge cases before submitting any independent review.
+- Agentest PR #1328 (BF-003) remains OPEN and mergeable at head 91558653764fd491dac1d6122bc255e6296fe5a4; Copilot recommended approval, but no human maintainer review or merge was found. Requested reviewer remains srpadmanabhuni.
+- Agentest PR #1330 (EX-004) remains OPEN and mergeable at head f2f2a3d0657b79ecd32ee5de8f347706aedaba09; Copilot issued two approval recommendations, followed by a quota failure. No human maintainer review or merge was found. Requested reviewer remains srpadmanabhuni.
+- Agentest issue #1324 remains OPEN. Maintainer srpadmanabhuni endorsed an Agentest-owned extensible outcome enum and separate cancellation semantics, and asked to finalize exact attribute/value contract before reader implementation. Our proposed contract comment is the latest user comment; no maintainer confirmation after it was found. Do not implement until confirmed.
+- SGLang PR #61321 remains OPEN and mergeable=false at head 61981337bc4174fe6ccf093fecd2c27064dd76dd. The title check and pr-gate succeeded, but actual PR test workflows remain action_required; no focused CPU test has been run. Await maintainer CI authorization; do not repeat rejected rerun commands.
+- Pipecat PR #7605 remains OPEN and mergeable=false; no new human review/merge found in the live snapshot. Preserve the recorded reviewer LGTM and 168-pass report as prior evidence only.
+- DeepEval PR #4254 remains OPEN and mergeable=true; no new human maintainer review/merge found.
+- vLLM PR #77284 remains OPEN and mergeable=true; requested reviewers are listed. Continue waiting on dependency PR #73918; do not duplicate its scope.
+- GitHub notification inbox remains unavailable: no notification-list endpoint is exposed by the connected GitHub integration. Tracked PR and issue timelines were checked directly; this is not a claim that the inbox was read.
+
+### Opportunity re-screen
+- LangChain issue #42636 is open and unassigned, but three contributors have already expressed interest or posted an implementation branch/approach; do not compete.
+- LangChain issue #42622 is open and unassigned, but the reporter explicitly says a fix and tests are ready and asks for assignment; do not duplicate.
+- Agentest's newest issue queue is heavily covered by open PRs (including #1323, #1310, #1314, #1331 and #1333); no new implementation issue passed the unclaimed/no-matching-PR screen in this pass.
+- Best next action: independently review Agentest PR #1333, following the explicit invitation on issue #1320. Focus on independent evidence handling, temporal ordering, duplicate/conflicting event facts, all four run identities, missing-evidence n/a precedence versus demonstrated leakage, and whether the fixtures truly isolate resumed-versus-fresh behavior. Do not submit a review until the entire diff and test suite have been inspected.
