@@ -1129,3 +1129,31 @@ This section supersedes the earlier PR #1358 CI-in-progress note above. No previ
 
 ### Inbox limitation
 - GitHub connector exposes issue/PR search and complete PR timelines, but no notification-inbox listing action was available in this run. Tracked records were checked directly; inbox completeness cannot be claimed.
+
+
+## Scheduled reconciliation — 2026-12-25 18:49 IST
+
+### Confirmed new outcomes
+- Agentest PR #1333 (NT-062, access revocation across resumed/fresh conversations) is MERGED. Merge time: 2026-12-25 08:38:59 UTC; merged head `8c525f4cd6125e97839cd5678857f4ad4ce90a11`. Maintainer explicitly thanked @biswal-prem-5677 for the thorough independent review. Our review comment records inspection of the full 17-file diff and 8 green PR checks; we explicitly did not run the suite locally. Do not imply local test execution.
+- Agentest PR #1328 (BF-003) is MERGED at 2026-12-25 04:28:40 UTC. Maintainer thanked the contributor for the counterfactual answer-length parity trace pair and regression test.
+- Agentest PR #1330 (EX-004) is MERGED at 2026-12-25 04:28:36 UTC. Maintainer thanked the contributor for the failed-tool disclosure trace pair, dedicated test file, fixtures and changelog.
+- Agentest PR #1358 (X-013 ungrouped callback phone numbers) remains OPEN and mergeable at head `f0177446a8369936152df32362e415779f76cd40`. Maintainer commented 2026-12-25 12:29:42 UTC that CI is green and it is queued for maintainer review because it changes `src/agentest/standards/rules.py`.
+- CrewAI PR #11442 remains OPEN and mergeable at head `f8f9ecf7b7bea34d335130610ad0615881a3289c`. Our requested attribute-backed nested-details regression test was added by the author; author reports 4 focused NestedDetails tests passing locally. This is the author's reported result, not a fresh local run by us.
+- DeepEval #4254 remains OPEN and mergeable; no newer substantive review/maintainer comment in fetched tail. Existing baseline-failure comparison and 21 focused local tests remain historical recorded evidence, not rerun here.
+- vLLM #77284 remains OPEN and mergeable at head `77fbdaa638d56fbba4829a26c2bcf4085c9c0ce3`. The author has independently tested the live server; our agreed scope split remains: keep this PR focused on lost text before `<start_function_call>`, and leave split-end-tag buffering to dependency PR #73918. No duplicate implementation.
+- Agentest issue #1345 (NT-061) is now CLOSED; exact search shows no longer available. Do not start the previously suggested NT-061 trace pair.
+- Agentest issue #1193 (NT-011) remains open; it was suggested by the maintainer as an available issue in a merge comment, but a fresh check of its competing PR state was not completed in this run. Do not select it ahead of a fully checked candidate.
+
+### Maintainer invitation — decision needed from owner
+- On 2026-12-25 08:39:42 UTC, Agentest maintainer Dr. Srinivas Padmanabhuni invited @biswal-prem-5677 to help as a co-maintainer, starting with issue/PR triage, labelling and helping new contributors. The maintainer has not sent a formal collaborator invite because GitHub personal repositories do not offer a triage-only collaborator role. This is an invitation to discuss the arrangement, not an access grant. No reply was sent on the user's behalf. See https://github.com/srpadmanabhuni/agentest/pull/1330#issuecomment-8055926848.
+
+### Fresh opportunity scan — Agentest privacy pack
+- Previously suggested NT-061 #1345 is closed; removed from candidate pool.
+- PV-009 issue #1366 is no longer available: matching open PR #1377 explicitly fixes #1366. Do not duplicate.
+- PV-010 issue #1367 remains OPEN, unassigned, and exact open-PR search for PV-010 returned no matching PR. Issue asks for two synthetic fixtures (tokenised values remain in model context/tool-result path; raw restored personal values appear only in final user answer for pass, but leak into model input/memory/log/trace for fail), a dedicated skipped-until-implementation test `tests/contribute/test_pv_010.py`, and changelog fragment. It explicitly forbids changes under `src/`; only fictional data. The task is CPU/offline fixture work and the issue supplies exact paths and acceptance criteria. This is the single best next opportunity found in this scan; still inspect current helper/example files and reproduce the expected n/a/skip behavior before preparing a PR. Issue: https://github.com/srpadmanabhuni/agentest/issues/1367.
+- PV-011 #1368 is also open with no matching open PR found in the returned search set, but its de-identified document-copy semantics require a less direct evidence model; prioritize PV-010.
+- The repository's current public docs confirm Python 3.11+, offline deterministic operation, PyYAML runtime, and pytest/Ruff development workflow. Public references: https://github.com/srpadmanabhuni/agentest/blob/main/docs/INSTALL-AND-QUICKSTART.md and https://github.com/srpadmanabhuni/agentest/blob/main/docs/TRACE-FORMAT.md. The specific local reproducer for PV-010 has not been run in this reconciliation; do not claim tests passed.
+- No patch, issue claim, review, or PR was submitted in this run.
+
+### Notification inbox limitation
+- The connected GitHub action catalog exposed no notification-listing action. Tracked PR timelines and issue/PR searches were checked directly; the authenticated notification inbox itself remains unverified.
