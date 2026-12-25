@@ -1192,14 +1192,14 @@ This section supersedes the earlier PR #1358 CI-in-progress note above. No previ
 - Vaidya-Sakhi-AI PR #9 was merged at 2026-12-25 11:21:48 UTC. Copilot's subsequent review surfaced five post-merge follow-up findings: (1) high severity — production approval hash omits VSAI_MODEL; (2) broken-link checker ignores missing heading fragments; (3) docs index checker accepts plain filename mentions rather than links; (4) testing guide overstates pull-request CI coverage; (5) index/tool-documentation checks lack tests. These need a separate follow-up after verifying current main; do not attempt to modify the closed PR.
 
 ### Maintainer invitation — decision still belongs to the user
-- Agentest maintainer invited @biswal-prem-5677 to help as a co-maintainer, initially with triage, labelling/organising issues and pull requests, and helping new contributors. No formal collaborator invite has been sent; no reply was sent on the user's behalf. This requires the user's decision.
+- Agentest maintainer invited @biswal-prem-5677 to help as a co-maintainer, initially with triage, labelling/organising issues and pull requests, and helping new contributors. No formal collaborator invite has been sent. A scoped-trial response was subsequently posted on the user's behalf; see the later 'Co-maintainer invitation — reply sent' entry.
 
 ### Next actions
 1. Monitor PR #1395 CI to completion and inspect any failing job logs; do not treat the skipped PV-010 assertion as a passing implementation check.
 2. Review CrewAI #11442's full CI and review timeline after the author-added attribute-backed test.
 3. Follow up the five Vaidya-Sakhi-AI #9 post-merge findings, starting with the production approval hash omission, after verifying current main and test coverage.
 4. Keep Freelancer Escrow DApp #4/#5 as draft until server-only credentials and upload/E2E behavior are verified; Vercel preview Ready is not production validation.
-5. Await user decision on the co-maintainer invitation; do not reply on the user's behalf.
+5. Await the maintainer's response to the scoped-trial proposal; review any requested permission before accepting.
 6. Continue checking tracked PR/issue timelines and Gmail. The connected GitHub tool catalog still has no notification-inbox listing action, so direct inbox completeness cannot be claimed.
 
 
