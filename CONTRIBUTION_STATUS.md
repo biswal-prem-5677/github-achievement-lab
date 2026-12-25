@@ -1205,19 +1205,19 @@ This section supersedes the earlier PR #1358 CI-in-progress note above. No previ
 
 ## Weekly contribution ledger — 2026-12-18 through 2026-12-25 (reconciled)
 
-### Merged pull requests — 16 confirmed
-- Agentest: #1161 (NT-044), #1326 (T2-004), #1328 (BF-003), #1330 (EX-004), #1333 (NT-062), #1358 (X-013).
-- Caladan: oakb1ack/caladan #115 (README and example execution in CI).
-- Vaidya-Sakhi-AI: #1 through #9 (nine staged project increments, all merged; #9 is the latest docs/repository polish merge).
-- Total: 16 confirmed merged PRs across three repositories. Do not conflate closed-but-unmerged PRs with accepted work.
+### Merged pull requests — 17 confirmed for 2026-12-18 through 2026-12-25
+- Agentest: #1161 (NT-044), #1326 (T2-004), #1328 (BF-003), #1330 (EX-004), #1333 (NT-062), #1358 (X-013), and #1395 (PV-010). All seven were independently fetched from GitHub and returned closed with merged=true; #1395 merged at 2026-12-25 14:10:41 UTC.
+- Caladan: oakb1ack/caladan #115 (README and example execution in CI), merged 2026-12-22 15:53:46 UTC.
+- Vaidya-Sakhi-AI: #1 through #9 (nine staged project increments), all independently fetched and returned closed with merged=true; #9 merged 2026-12-25 11:21:48 UTC.
+- Total: 17 verified merges this week across three repositories. SentinelAI #1 is also a verified historical merge (2026-08-18), but is outside this week's reporting window.
 
-### Still open — 10 PRs at this reconciliation
-- Agentest #1395 — PV-010 trace-pair contribution.
+### Still open external contribution PRs — 7 at this reconciliation
 - SGLang #61094 and #61321.
 - DeepEval #4254.
 - CrewAI #11442.
 - ForgeHand #24, #25 and #26.
-- Freelancer Escrow DApp #4 and #5 (both remain draft; preview deployments are not production validation).
+- Agentest #1395 is NOT open; it merged 2026-12-25 and must not be counted in active PRs.
+- Freelancer Escrow DApp #4 and #5 are own-repository draft PRs, not external open-source contributions; track them separately from the external contribution total.
 
 ### Closed without merge — do not count as accepted
 - Hugging Face Transformers #52320; Google ADK #8847; LangChain #42601; Pipecat #7605; TokenScope #98; personal agent-bridge #1. These are closed but the API reports merged=false. Preserve their issue/PR history; do not count them toward merged contribution totals.
@@ -1249,3 +1249,30 @@ This section supersedes the earlier PR #1358 CI-in-progress note above. No previ
 3. Resolve SGLang title/check requirements and diagnose CI before touching code.
 4. Verify the five Vaidya-Sakhi-AI post-merge findings independently; highest priority is approval-hash coverage for VSAI_MODEL.
 5. Keep the contribution mix diversified; prioritize fresh unclaimed, technically substantive AI/ML/agent/speech issues over repeated easy fixture-only contributions.
+
+
+## Audit correction — GitHub merge-state verification (2026-12-25)
+This section supersedes earlier weekly totals and open-PR counts in this file and any prior README snapshot.
+
+### Independently verified merge states
+- Agentest #1161 merged 2026-12-24T12:45:40Z.
+- Agentest #1326 merged 2026-12-24T16:42:44Z.
+- Agentest #1328 merged 2026-12-25T04:28:40Z.
+- Agentest #1330 merged 2026-12-25T04:28:36Z.
+- Agentest #1333 merged 2026-12-25T08:38:59Z.
+- Agentest #1358 merged 2026-12-25T13:25:03Z.
+- Agentest #1395 merged 2026-12-25T14:10:41Z.
+- Vaidya-Sakhi-AI #1–#9: all closed with merged=true; merge dates range from 2026-12-21 through 2026-12-25.
+- Caladan #115 merged 2026-12-22T15:53:46Z. The user's supplied screenshot independently shows the GitHub Merged banner and merge into oakb1ack:main.
+- SentinelAI #1 merged 2026-08-18T15:09:56Z; historical, not part of the Dec 18–25 weekly total.
+
+### Corrected totals
+- **17 merged PRs during 2026-12-18–2026-12-25**: Agentest 7 + Vaidya-Sakhi-AI 9 + Caladan 1.
+- **1 additional historical merged PR** in the audited set: SentinelAI #1.
+- **7 open external PRs**: DeepEval #4254; ForgeHand #24/#25/#26; CrewAI #11442; SGLang #61094/#61321.
+- Agentest #1395 was incorrectly retained in an earlier open list; it is merged and removed from active tracking.
+- Pipecat #7605 is closed unmerged (the profile's previous rejected wording was imprecise); it is excluded from active and merged counts.
+- Freelancer Escrow DApp #4/#5 are own-repository draft PRs, not external open-source contribution PRs.
+
+### Verification method and caution
+Each listed PR's GitHub pull-request record was fetched individually and checked for state, merged, and merged_at. A closed state alone was not treated as proof of a merge. This is an audited set of the contributions listed in the profile tracker, not a claim that every historical PR on the account has been exhaustively enumerated.
