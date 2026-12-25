@@ -1,6 +1,6 @@
 # Open-source Contribution Status
 
-Last verified: 2026-12-24 (Asia/Kolkata)
+Last verified: 2026-12-25 (Asia/Kolkata)
 
 This file is the canonical status record for the owner's open-source contributions. Update existing entries in place; do not create duplicate records for the same issue or PR. Record only verified actions and test results.
 
@@ -967,3 +967,43 @@ Scanned fresh issue activity across Pipecat, Haystack, SpeechBrain, Transformers
 5. Re-screen LiteLLM #61584 and sherpa-onnx input-validation reports only after checking for newly opened PRs and confirming a practical test path.
 6. Revisit Pipecat #7670/#7671 and Haystack #14451 only after the reporter/maintainers settle scope; avoid duplicating prepared patches.
 7. Continue prioritizing new, unclaimed, CPU-testable AI/ML, speech, multilingual and agent-evaluation issues. No duplicate PRs and no unverified test claims.
+
+
+## Live reconciliation — 2026-12-25 (late afternoon IST)
+
+This update supersedes earlier status statements above where they conflict with the live GitHub state.
+
+### Agentest — new merges and remaining review
+- PR #1328 (BF-003 counterfactual answer-length trace pair) is **MERGED**. GitHub confirms merged state; its `ci` and `verdict-diff` workflows passed. The maintainer thanked the contributor for the merged fixture/test contribution.
+- PR #1330 (EX-004 failed-tool disclosure trace pair) is **MERGED**. GitHub confirms merged state; its `ci` and `verdict-diff` workflows passed.
+- PR #1333 (NT-062 access revocation across resumed/fresh conversations) remains **OPEN** and GitHub reports mergeable=true, but merge state is `blocked`. All three current workflows (`ci`, `failure-registry`, `verdict-diff`) passed. The maintainer acknowledged the thorough review and said the PR is queued for maintainer review because it changes `src/`, `catalog/`, and `taxonomy/`. The user's formal APPROVE review remains on the PR. No further ping or branch change is needed; wait for maintainer review.
+- PR #1161 remains the earlier confirmed merge; no follow-up action.
+
+### Existing authored PRs — current status
+- SGLang #61094 and #61321 remain OPEN. Their latest visible required workflow runs all conclude `action_required`; no substantive test/lint workflow execution is confirmed. The connected integration still does not expose the maintainer authorization needed to start these jobs. Do not repeat blocked rerun requests or claim CI success.
+- ForgeHand #24, #25 and #26 remain OPEN and GitHub reports mergeable=true, but each has `mergeable_state=blocked`; no check-runs are published for their refreshed heads. No CI or test-pass claim.
+- DeepEval #4254 remains OPEN and mergeable=true, with merge state `unstable`. Py Core Tests and Py Metrics Tests fail; PR title, Confident tests, lint and integration pass. The two failing jobs remain the previously identified baseline/test failures; no new maintainer response was found.
+
+### New-repository contribution — CrewAI review
+- Reviewed external PR [crewAIInc/crewAI #11442](https://github.com/crewAIInc/crewAI/pull/11442), which addresses issue #11439 by normalizing nested cached/reasoning token counts for Chat Completions and Responses usage shapes.
+- Inspected the complete diff, existing `LLM._usage_to_dict` precedence, `UsageMetrics.from_provider_dict`, and the current aggregation tests. The new tests preserve prompt/completion/total token counts and treat cached/reasoning counts as sub-counts. No blocking correctness issue found.
+- Posted a GitHub `COMMENTED` review at 2026-12-25 04:41 UTC with one inline, non-blocking test-coverage suggestion: the new helper documents support for attribute-backed nested detail objects, but its new tests currently cover dict-backed details only. Suggested a `SimpleNamespace`/Pydantic-model regression case.
+- PR #11442's current checks are green: tests, type checks, lint and CodeQL. The PR remains OPEN. This is an external code-review contribution, not an authored PR or approval.
+
+### New-repository opportunity screen — duplicate/ownership checks
+- LiteLLM #61584 remains OPEN and no matching PR was surfaced. The full issue thread and provider implementation were inspected. Bedrock rejects `tool_choice="none"` unless drop-params behavior is active, while orphaned tool-call history requires the Bedrock adapter's modify-params path to inject a dummy tool. The latter currently reads a global setting, so simply adding request kwargs would not safely scope the behavior to the internal final call. Do not submit a speculative patch until maintainers confirm a safe design for the final follow-up call.
+- LiteLLM #61380 is already covered by open PR #61435; do not duplicate.
+- CrewAI #11427, #11428, #11437 and #11438 already have directly matching PRs #11431, #11429, #11440 and #11443 respectively; do not duplicate.
+- LlamaIndex #25121 has PR #25123; #24723 has PRs #24931 and #24940; #23679 has an open PR #23680 plus several prior attempts; #24392 has PR #24393; #25128 has PR #25129. No competing patches opened.
+- LlamaIndex #23326's old PR #23345 is closed as stale, but the full thread contains a direct hand-off from the original volunteer to another named contributor, who was invited to proceed. Do not race that ownership without a fresh confirmation.
+- OpenAI Python #4420 has a contributor request to work on it and active design discussion; #4308 has a contributor's tested branch; #4542 has a detailed existing implementation/verification by another contributor. The repository discussion indicates PRs are limited to collaborators, so these are not selected as external PR targets. #4393 also has an external fork implementation and still needs endpoint-contract confirmation.
+- No new implementation PR was opened in this pass: current fresh candidates either have active PRs, explicit contributor ownership, a collaborator-only submission gate, or unresolved design/contract questions.
+
+### Next actions
+1. Monitor Agentest #1333 for maintainer review/merge; its checks and the user's formal approval review are already complete.
+2. Wait for maintainer authorization/review on SGLang #61094/#61321; do not repeat blocked CI actions.
+3. Monitor ForgeHand #24–#26 for repository checks/review; do not claim checks passed until published.
+4. Monitor DeepEval #4254 for maintainer feedback or a decision on the two known failing jobs.
+5. Monitor CrewAI #11442 for a response to the attribute-backed nested-details coverage suggestion.
+6. Revisit LiteLLM #61584 only after a maintainer clarifies the safe Bedrock final-follow-up strategy.
+7. Continue searching newly active AI/ML, agent, evaluation, speech and developer-tool repositories for unclaimed, CPU-testable issues. Keep duplicate prevention and verified test evidence as the merge bar.
