@@ -927,3 +927,43 @@ This update records the latest verified GitHub state and supersedes older status
 5. Continue DeepEval #4254 monitoring; do not modify baseline failures absent maintainer request.
 6. Keep LangChain #42604 coordination-only until ownership/design is clarified.
 7. Re-scan for fresh unclaimed issues after these dependencies change. No new implementation PR was opened in this reconciliation.
+
+## Live reconciliation — 2026-12-25 (afternoon IST)
+
+### Existing contribution queue: latest verified state
+- Agentest #1333 remains OPEN and mergeable at `8c525f4cd6125e97839cd5678857f4ad4ce90a11`. Its `ci`, `failure-registry`, and `verdict-diff` workflows all completed successfully. The independent review comment already posted by the user is the latest activity; no maintainer review/merge observed.
+- Agentest #1328 remains OPEN; `ci` and `verdict-diff` pass. Agentest #1330 remains OPEN; `ci` and `verdict-diff` pass. No human maintainer review or merge observed for either.
+- SGLang #61094 and #61321 remain OPEN and mergeable, but all relevant PR workflows are `action_required`; no substantive CI jobs executed. Do not repeat blocked reruns.
+- ForgeHand #24/#25/#26 remain OPEN and mergeable on the refreshed branch heads. No workflow runs are published for those heads. No CI success claim.
+- DeepEval #4254 remains OPEN and mergeable with Py Core Tests and Py Metrics Tests failing; PR title, Confident tests, lint, and integration pass. The two failing test jobs remain the known baseline/test failures; no new maintainer feedback.
+- No tracked PR in this check was confirmed merged. The Agentest #1161 merge remains the latest confirmed merge in the contribution ledger.
+
+### New-repository scan and duplicate/ownership screen
+Scanned fresh issue activity across Pipecat, Haystack, SpeechBrain, Transformers, ESPnet, TensorRT-LLM, Xinference, sherpa-onnx, faster-whisper, LiteLLM, SGLang and vLLM.
+
+- Pipecat #7671 (incoming-frame governance filtering) is an API/design proposal with no maintainer answer yet; reporter intends to build a community integration and explicitly asks maintainers whether the core hook is wanted. Do not implement core API until the maintainer resolves the design.
+- Pipecat #7670 (Hindi number/percentage/INR spoken formatting) has no PR yet, but the reporter says a prototype and tests already exist and asks maintainers to confirm scope and attribution. Avoid racing the reporter; wait for the requested design response.
+- Haystack #14451 (Nepali danda sentence splitting) has a local patch from the reporter and asks maintainers to accept the behavior; no PR yet. Avoid duplicating the reporter's patch. #14458 likewise says its reporter already has a small fix and tests ready. #14460, #14453 and #14454 are assigned/covered by existing PRs.
+- SpeechBrain #3161 is covered by external PR #3162. Inspected the complete two-file diff and checked the tensor broadcasting behavior with CPU PyTorch. No blocking issue found; noted that multichannel numerical assertions would strengthen coverage. Attempted to post a formal review, but GitHub returned 403 Resource not accessible by integration; no review/comment was posted. PR workflows are `action_required`.
+- Transformers #50598 is covered by external PR #52380. Inspected the full diff, token-ID mapping flow, and test. Sorting retained assistant token IDs aligns pruned LM-head output order with the assistant-ID order used by the translator. The PR CI workflow passed; documentation workflow is `action_required`. Attempted to post a review-style comment, but GitHub returned 403; no comment/review was posted. The issue thread records maintainer concern that the feature is low-usage, while a researcher has supplied evidence of correctness/quality impact.
+- ESPnet #7252, #7254 and #7250 already have PRs #7253, #7255 and #7251 respectively.
+- TensorRT-LLM #24678, #24676 and #24680 already have PRs #24679, #24677 and #24681 respectively.
+- Xinference #6805/#6807/#6796/#6783/#6790/#6786 already have corresponding PRs #6806/#6808/#6797/#6795/#6791/#6787.
+- sherpa-onnx #4586–#4589 are fresh input-validation/crash reports; no matching PR was surfaced in the initial search. They require C++ changes/build validation and are not selected without an available compatible build/test environment. Other current sherpa speech issues are either hardware/model-dependent or not sufficiently scoped.
+- vLLM #77605 has a contributor explicitly volunteering to investigate the scheduler fix, and the reporter welcomed them. Do not duplicate. vLLM #77377 already has PR #77671 and the reporter explicitly said the submitter should proceed; do not compete. vLLM #77713 was already identified as claimed by another contributor.
+- faster-whisper #1774 is already covered by PR #1775; #1762 has PRs #1761 and #1768.
+- LiteLLM #61565/#61566 are covered by PRs #61567/#61568; #61584 has no PR surfaced but is a medium-scope Bedrock agentic-loop behavior change. Do not patch without first reviewing the full provider-specific path and agreeing on a safe stub-based test strategy.
+
+### Actions and limitations this pass
+- No new implementation PR was opened: every high-quality, narrowly scoped candidate in the fresh scan either had an active PR, an explicit contributor owner/local patch, unresolved maintainer design questions, or required an unavailable C++/GPU validation path.
+- External review/comment writes to SpeechBrain and Transformers returned 403 `Resource not accessible by integration`. The code reviews were read-only; no formal approvals or comments were posted.
+- Existing Agentest contribution activity remains the only confirmed recent authored review-comment contribution in this pass. Do not count external read-only code reviews as submitted GitHub reviews.
+
+### Next actions
+1. Monitor Agentest #1333, #1328 and #1330 for human maintainer review and merge.
+2. Wait for authorized SGLang CI on #61094 and #61321.
+3. Wait for checks/reviews on ForgeHand #24–#26.
+4. Monitor DeepEval #4254 for maintainer response and any requested action on the two failing jobs.
+5. Re-screen LiteLLM #61584 and sherpa-onnx input-validation reports only after checking for newly opened PRs and confirming a practical test path.
+6. Revisit Pipecat #7670/#7671 and Haystack #14451 only after the reporter/maintainers settle scope; avoid duplicating prepared patches.
+7. Continue prioritizing new, unclaimed, CPU-testable AI/ML, speech, multilingual and agent-evaluation issues. No duplicate PRs and no unverified test claims.
