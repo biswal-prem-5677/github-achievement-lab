@@ -6,13 +6,13 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 ## Weekly contribution snapshot
 
-**Reporting window:** 18–25 December 2026
+**Reporting window:** 18–26 December 2026
 
 | Measure | Confirmed count | Notes |
 |---|---:|---|
-| Merged pull requests | **16** | Agentest 6, Vaidya-Sakhi-AI 9, Caladan 1 |
-| Open pull requests | **10** | Includes 2 draft Freelancer Escrow DApp PRs |
-| Closed without merge | **6** | Excluded from accepted/merged totals |
+| Merged pull requests | **17** | Agentest 6, Vaidya-Sakhi-AI 9, Caladan 1, LLM Guardrail Proxy 1 |
+| Open pull requests | **12** | Includes 2 draft Freelancer Escrow DApp PRs |
+| Closed without merge | **7** | Excluded from accepted/merged totals |
 
 ### Merged contributions
 
@@ -21,7 +21,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 - [#1326 — T2-004](https://github.com/srpadmanabhuni/agentest/pull/1326)
 - [#1328 — BF-003](https://github.com/srpadmanabhuni/agentest/pull/1328)
 - [#1330 — EX-004](https://github.com/srpadmanabhuni/agentest/pull/1330)
-- [#1333 — NT-062](https://github.com/srpadmanabhuni/agentest/pull/1333)
+- [#1395 — PV-010](https://github.com/srpadmanabhuni/agentest/pull/1395)
 - [#1358 — X-013](https://github.com/srpadmanabhuni/agentest/pull/1358)
 
 **Vaidya-Sakhi-AI**
@@ -30,17 +30,21 @@ This repository is both an engineering toolkit and the canonical public-facing s
 **Caladan**
 - [#115 — README/example execution in CI](https://github.com/oakb1ack/caladan/pull/115)
 
+**LLM Guardrail Proxy**
+- [#1 — guarded OpenAI-compatible chat completions proxy](https://github.com/biswal-prem-5677/llm-guardrail-proxy/pull/1)
+
 > Counts are based on confirmed merged states. Closed-but-unmerged work is not counted as accepted.
 
 ## Active pull requests
 
 | Repository | Pull request | Current focus |
 |---|---|---|
-| Agentest | [#1452](https://github.com/srpadmanabhuni/agentest/pull/1452) | T7-002 Hindi refusal round-trip trace pair |
-| SGLang | [#61094](https://github.com/sgl-project/sglang/pull/61094), [#61321](https://github.com/sgl-project/sglang/pull/61321) | CI/title and maintainer rerun follow-up |
-| DeepEval | [#4254](https://github.com/confident-ai/deepeval/pull/4254) | CI/base-branch failure diagnosis |
-| CrewAI | [#11442](https://github.com/crewAIInc/crewAI/pull/11442) | Nested usage metadata regression |
-| ForgeHand | [#24](https://github.com/BehaviorForge/forgehand/pull/24), [#25](https://github.com/BehaviorForge/forgehand/pull/25), [#26](https://github.com/BehaviorForge/forgehand/pull/26) | Open PRs awaiting review/check reconciliation |
+| Agentest | [#1452](https://github.com/srpadmanabhuni/agentest/pull/1452) | T7-002 Hindi refusal round-trip trace pair; CI partly pending |
+| SGLang | [#61094](https://github.com/sgl-project/sglang/pull/61094), [#61321](https://github.com/sgl-project/sglang/pull/61321) | Maintainer/CI follow-up; avoid overlapping parser fix already in #61584 |
+| PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177) | Preserve native_dropout(p=1) non-finite and signed-zero semantics |
+| DeepEval | [#4254](https://github.com/confident-ai/deepeval/pull/4254) | Two CI failures also observed on base; monitor |
+| ForgeHand | [#24](https://github.com/BehaviorForge/forgehand/pull/24), [#25](https://github.com/BehaviorForge/forgehand/pull/25), [#26](https://github.com/BehaviorForge/forgehand/pull/26) | Open PRs awaiting environment/CI and human review |
+| IndicVoiceBench | [#24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24), [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46) | Governance and maintainer-standards work |
 | Freelancer Escrow DApp | [#4](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/4), [#5](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/5) | Draft security hardening; preview deployment is not production verification |
 
 ## Maintainer and community work
@@ -49,6 +53,9 @@ This repository is both an engineering toolkit and the canonical public-facing s
 - Agentest issue [#1129](https://github.com/srpadmanabhuni/agentest/issues/1129): reproduced the reporter's X-015 trace and confirmed an existing PR covers the observed behavior.
 - Agentest PR [#1333](https://github.com/srpadmanabhuni/agentest/pull/1333): independent review was explicitly acknowledged by the maintainer.
 - Agentest co-maintainer invitation: invitation received on 25 December 2026 for issue/PR triage and contributor onboarding. A scoped-trial response was posted requesting agreement on responsibilities, time commitment, and least-privilege access. No collaborator access has been accepted.
+- LlamaIndex discussion [#25152](https://github.com/run-llama/llama_index/discussions/25152): posted a substantive retrieval-evaluation methodology answer; the original poster has not accepted it, so no Galaxy Brain credit is claimed.
+- Rechecked earlier targets: MTEB #6460, Agentest #1273, PyTorch #210897 and LiteLLM #60871 are already fixed, merged, or covered by other contributors. Cognee #7419/#7422 have contributor-owned fixes in progress; #7444 has a reporter-prepared fix. No duplicate work was started.
+- Ray issue [#69428](https://github.com/ray-project/ray/issues/69428) is a fresh, unclaimed Ray Data auto-initialization regression candidate; it remains unclaimed pending maintainer clarification of the expected lazy-init contract.
 
 ## Quality bar
 
