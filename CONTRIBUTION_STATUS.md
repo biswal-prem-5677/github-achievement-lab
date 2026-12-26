@@ -1600,6 +1600,7 @@ This section records the latest verified state for the Ray, IndicVoiceBench, and
 - Posted a substantive additional answer in LlamaIndex Q&A discussion #12642: https://github.com/run-llama/llama_index/discussions/12642#discussioncomment-20775894
 - The answer gives a concrete DuckDB registration sketch for cross-sheet Excel queries, distinguishes per-sheet routing from relational joins, and calls out join-key uniqueness/null checks and safe query restrictions.
 - The discussion's answerChosenAt remains null. The original poster has not accepted the answer; no Galaxy Brain credit is claimed.
+- Posted a source-checked answer in Microsoft Agent Framework Q&A discussion #4954: https://github.com/microsoft/agent-framework/discussions/4954#discussioncomment-20776318. It points to the current Foundry sample/API and flags a README/Program.cs mismatch. The sample was inspected but not compiled locally; no acceptance or Galaxy Brain credit is claimed.
 - Earlier LlamaIndex discussion #25152 and Microsoft Agent Framework #10496 also remain unaccepted. Continue to prioritize distinct, technically useful answers rather than repetitive comments.
 - The Ray repository has Discussions disabled, so do not attempt to earn Galaxy Brain there.
 
