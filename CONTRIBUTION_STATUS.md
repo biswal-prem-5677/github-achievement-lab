@@ -1532,3 +1532,32 @@ This section supersedes earlier status statements wherever they conflict with th
 - Global GitHub search currently reports **12 open authored PRs**: Agentest #1452; SGLang #61094 and #61321; PyTorch #211177; DeepEval #4254; ForgeHand #24/#25/#26; IndicVoiceBench #24/#46; Freelancer Escrow DApp #4/#5.
 - Global GitHub search reports **20 merged authored PRs all-time** and **7 closed without merge**. The README's 18–26 December reporting-window snapshot records 17 merged contributions in that window: Agentest 6, Vaidya-Sakhi-AI 9, Caladan 1, LLM Guardrail Proxy 1.
 - Current open PRs are not all equally ready: Agentest #1452 has three CI jobs pending; PyTorch #211177 is awaiting maintainer-gated CI/release-note classification; SGLang #61094/#61321 and ForgeHand #24–26 have maintainer/CI blockers; DeepEval #4254 retains two failures already observed on base; IndicVoiceBench #24/#46 and Freelancer Escrow #4/#5 remain open as previously recorded.
+
+
+## Live follow-up — 2026-12-26 (Agentest review + DeepEval optimization)
+
+### Agentest — PR #1452 review corrections
+- Re-read the full #1452 review thread and issue #1338 discussion. Addressed all three substantive findings in commit `911d0371d8e419c6004f5c0cc6df939ed3777308`.
+- Changelog fragment is a valid single `- ` bullet. Test uses the required shared `assert_trace_pair` helper. Extended its optional `fail_detail` argument compatibly to accept either one string or a tuple of expected substrings; T7-002 now asserts `language:hi-roundtrip`, `differ`, and `export_customer_records`.
+- Re-ran `python -m pytest -q tests/contribute/test_t7_002.py`: **1 passed**; `git diff --check` passed. Existing unrelated `docs/BADGE.md` changes remain uncommitted and excluded.
+- Latest CI snapshot: action-self-test, diff, failure-lab, Python 3.11 and OTEL SDK conformance passed; Python 3.12 and Windows jobs pending. PR remains open and mergeable.
+
+### DeepEval — PR #4370 for issue #4348
+- Opened https://github.com/confident-ai/deepeval/pull/4370 from `biswal-prem-5677/deepeval`, branch `fix/transcription-repeat-scan`; latest head `7cae15f648ccd00f1cd872c1dd7806e8e1e60b08`.
+- Optimizes `_without_repeated_phrases`: returns immediately for fewer than four words or all-unique transcripts; checks the first token before allocating candidate slices. Adds regression coverage for repeated/overlapping phrases and input non-mutation.
+- Differential validation: **20,000 randomized inputs** matched the previous implementation exactly. Synthetic local benchmark, median of three runs: 4,000 distinct words improved from 25.48s to 0.000143s; 1,600 from 1.82s to 0.000073s. These are local synthetic timings, not production latency.
+- Ruff, Black, `py_compile`, and `git diff --check` passed locally. The full focused pytest module could not be collected locally because `opentelemetry.sdk` is missing. No pytest pass is claimed.
+- Initial CI found Black formatting mismatch in the test file; fixed and pushed as `7cae15f`. Current rerun: title check passed; lint, test and integration matrix pending. Previous metrics job had 762 passed and one known base-branch failure in `test_eval_mode_shared.py`; core job failed during Poetry installation with HTTP 503 `Backend.max_conn reached` before tests ran.
+
+### Other repository opportunities rechecked
+- Pipecat #7670 (Hindi spoken formatting): another contributor has an overlapping implementation path and existing PR #7273; do not duplicate their work. Pipecat PR #7605 was closed as superseded by upstream PR #7451.
+- Hugging Face smolagents #3566 and #3614: other contributors have already volunteered/claimed the work; no duplicate patch started.
+- DeepAgents #8471: multiple contributors have already offered to implement the same permission/HITL fix; no duplicate patch started.
+- DeepEval #4335: issue author explicitly offered to implement the circular-exception fix; leave ownership with them unless maintainers ask for help.
+- DeepAgents Discussion #6116 and Google ADK Discussion #8724 already have detailed technical answers; adding another repetitive reply would not help. The earlier Google ADK #4110/#4346 and Microsoft Agent Framework #10496 comments by the user remain unaccepted; no Galaxy Brain credit is confirmed.
+- GitHub Galaxy Brain requires two accepted answers in repository Discussions. We have not earned it yet. Only the discussion author or a maintainer can mark an answer as accepted; do not ask for acceptance or post low-value replies.
+
+### Existing PR status corrections
+- DeepEval #4254 remains open; its previously identified two failing checks also occur on its base commit and do not overlap its changed files.
+- Transformers #52320 is now closed without merge; do not treat it as an active PR.
+- SGLang #61094 remains open with the overlapping follow-up reverted; #61584 already contains the stronger recursive placeholder restoration and nested-quote regression coverage.
