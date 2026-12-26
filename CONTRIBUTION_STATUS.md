@@ -1604,6 +1604,6 @@ This section records the latest verified state for the Ray, IndicVoiceBench, and
 - The Ray repository has Discussions disabled, so do not attempt to earn Galaxy Brain there.
 
 ### Open authored PR count
-- A fresh global GitHub search for author:biswal-prem-5677 is:open returned 15 open authored PRs, including new Ray PR #69434 and GitHub Contribution Lab PR #1. The count excludes external contributor PR #48 and does not count merged external contributor PR #47 as the owner's merged contribution.
-- GitHub Contribution Lab PR #1: https://github.com/biswal-prem-5677/github-achievement-lab/pull/1. Fixes the false negative for the common optional heading Risks by adding the plural alias; local unittest suite passes 7/7. PR is OPEN; no merge is claimed.
+- A fresh global GitHub search for author:biswal-prem-5677 is:open returned 14 open authored PRs, including new Ray PR #69434. GitHub Contribution Lab PR #1 has merged and is no longer counted among open PRs. The count excludes external contributor PR #48 and does not count merged external contributor PR #47 as the owner's merged contribution.
+- GitHub Contribution Lab PR #1: https://github.com/biswal-prem-5677/github-achievement-lab/pull/1. MERGED at 2026-12-26 18:23:51 UTC (merge commit 7147322bbbdbb82209f165df52ce28e2c46c9f52). Fixes the false negative for the common optional heading Risks by adding the plural alias; local unittest suite passes 7/7.
 - No merge is claimed for Ray #69434 or IndicVoiceBench #24/#46. Continue monitoring CI and independent maintainer review.
