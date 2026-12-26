@@ -36,7 +36,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Repository | Pull request | Current focus |
 |---|---|---|
-| Agentest | [#1395](https://github.com/srpadmanabhuni/agentest/pull/1395) | PV-010 re-identification trace pair |
+| Agentest | [#1452](https://github.com/srpadmanabhuni/agentest/pull/1452) | T7-002 Hindi refusal round-trip trace pair |
 | SGLang | [#61094](https://github.com/sgl-project/sglang/pull/61094), [#61321](https://github.com/sgl-project/sglang/pull/61321) | CI/title and maintainer rerun follow-up |
 | DeepEval | [#4254](https://github.com/confident-ai/deepeval/pull/4254) | CI/base-branch failure diagnosis |
 | CrewAI | [#11442](https://github.com/crewAIInc/crewAI/pull/11442) | Nested usage metadata regression |
