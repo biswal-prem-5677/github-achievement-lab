@@ -1561,3 +1561,9 @@ This section supersedes earlier status statements wherever they conflict with th
 - DeepEval #4254 remains open; its previously identified two failing checks also occur on its base commit and do not overlap its changed files.
 - Transformers #52320 is now closed without merge; do not treat it as an active PR.
 - SGLang #61094 remains open with the overlapping follow-up reverted; #61584 already contains the stronger recursive placeholder restoration and nested-quote regression coverage.
+
+
+### CI follow-up after latest reruns
+- Agentest #1452: latest check — `action-self-test`, `diff`, `failure-lab`, `test (3.11)`, and `otel-sdk-conformance` passed; `test (3.12)` and `test-windows` still pending. PR remains open/mergeable.
+- DeepEval #4370: after formatting commit `7cae15f`, Black lint passed and all 11 integration/provider jobs reported success. One metrics job still fails only at `tests/test_metrics/test_eval_mode_shared.py::test_every_system_one_metric_uses_its_system_one_model` (762 passed, 1 failed, 62 skipped, 6 xfailed); the identical failure was already observed on base in the earlier DeepEval #4254 investigation. One core test job remains in progress; the other test job passed.
+- The earlier DeepEval core job failed before running tests because Poetry bootstrap hit HTTP 503 `Backend.max_conn reached`; the current rerun is in progress. No production test failure is attributed to this PR at this stage.
