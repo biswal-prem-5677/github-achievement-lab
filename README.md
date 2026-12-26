@@ -11,7 +11,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 | Measure | Confirmed count | Notes |
 |---|---:|---|
 | Merged pull requests | **17** | Agentest 6, Vaidya-Sakhi-AI 9, Caladan 1, LLM Guardrail Proxy 1 |
-| Open pull requests | **14** | Includes 2 draft Freelancer Escrow DApp PRs |
+| Open pull requests | **15** | Includes 2 draft Freelancer Escrow DApp PRs |
 | Closed without merge | **7** | Excluded from accepted/merged totals |
 
 ### Merged contributions
@@ -46,6 +46,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 | ForgeHand | [#24](https://github.com/BehaviorForge/forgehand/pull/24), [#25](https://github.com/BehaviorForge/forgehand/pull/25), [#26](https://github.com/BehaviorForge/forgehand/pull/26) | Open PRs awaiting environment/CI and human review |
 | IndicVoiceBench | [#24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24), [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46) | Checks green; independent review required |
 | Ray | [#69434](https://github.com/ray-project/ray/pull/69434) | Ray Data auto-init regression; maintainer review and full CI pending |
+| GitHub Contribution Lab | [#1](https://github.com/biswal-prem-5677/github-achievement-lab/pull/1) | Fix plural Risks heading in PR-readiness checker |
 | Freelancer Escrow DApp | [#4](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/4), [#5](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/5) | Draft security hardening; preview deployment is not production verification |
 
 ## Maintainer and community work
