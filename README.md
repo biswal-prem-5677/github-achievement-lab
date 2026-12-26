@@ -39,10 +39,10 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Repository | Pull request | Current focus |
 |---|---|---|
-| Agentest | [#1452](https://github.com/srpadmanabhuni/agentest/pull/1452) | T7-002 Hindi refusal round-trip trace pair; CI partly pending |
+| Agentest | [#1452](https://github.com/srpadmanabhuni/agentest/pull/1452) | T7-002 Hindi refusal pair; review fixes pushed, CI partly pending |
 | SGLang | [#61094](https://github.com/sgl-project/sglang/pull/61094), [#61321](https://github.com/sgl-project/sglang/pull/61321) | Maintainer/CI follow-up; avoid overlapping parser fix already in #61584 |
 | PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177) | Preserve native_dropout(p=1) non-finite and signed-zero semantics |
-| DeepEval | [#4254](https://github.com/confident-ai/deepeval/pull/4254) | Two CI failures also observed on base; monitor |
+| DeepEval | [#4254](https://github.com/confident-ai/deepeval/pull/4254), [#4370](https://github.com/confident-ai/deepeval/pull/4370) | Citation prompt fix + transcription pre-processing optimization |
 | ForgeHand | [#24](https://github.com/BehaviorForge/forgehand/pull/24), [#25](https://github.com/BehaviorForge/forgehand/pull/25), [#26](https://github.com/BehaviorForge/forgehand/pull/26) | Open PRs awaiting environment/CI and human review |
 | IndicVoiceBench | [#24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24), [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46) | Governance and maintainer-standards work |
 | Freelancer Escrow DApp | [#4](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/4), [#5](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/5) | Draft security hardening; preview deployment is not production verification |
