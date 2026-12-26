@@ -1377,3 +1377,25 @@ The global GitHub PR search returned 19 results for the exact author + merged qu
 - Searched Gmail GitHub notifications for 2026-12-25 through 2026-12-26 and read the new relevant threads: SGLang #61094; IndicVoiceBench #44, #28, #46 and #45; Agentest #1338, #1358 and #1395; CrewAI #11442; and LangChain #42604. No newer maintainer response to the co-maintainer trial reply was found.
 - The connected GitHub app still exposes no notification-inbox listing action. Gmail notification mail and tracked GitHub timelines were checked, but the live GitHub inbox cannot be certified as fully enumerated.
 - No new comments, issue claims, PRs, patches, closures or permission changes were made during this reconciliation. The existing T7-002 local WIP was inspected and its focused test/lint were run; the worktree was left unchanged.
+
+
+## Scheduled reconciliation — 2026-12-26 06:49 IST
+
+### Fresh inbox and timeline check
+- Searched Gmail GitHub notification mail after 2026-12-25 and read the matching recent threads. The newest substantive external maintainer response is SGLang PR #61094 by YiboZh at 2026-12-25 18:33:32 UTC. The maintainer ran the implementation against a live LFM2.5-1.2B-Instruct server and CPU tests, confirmed the original hyphenated-name issue is fixed, but found a narrow malformed-quoted-string corruption case: `grep 'x, foo-bar=1' f.txt` became `grep 'x, foo_pyhyphen_bar=1' f.txt`. PR #61094 is now reported `mergeable=false`; no push or closure was made.
+- Competing SGLang PR #61584 is still OPEN and mergeable. Maintainer YiboZh confirmed its follow-up commit `a8adba24` fixes the malformed-quote case, all 295 parser tests pass, 6,000 random LFM2 outputs leave no placeholder residue, and plain-name results match main. Author reports 12/12 stub-harness cases and lint/format/compile checks. The full CPU suite was not run by that author because torch was unavailable; the maintainer did run the 295 parser tests. Do not duplicate #61584. Best action for #61094 is to coordinate with the maintainer and close as superseded if confirmed; no change made in this run.
+- Agentest #1395: maintainer's merge comment at 2026-12-25 14:10:46 UTC confirms PV-010 fixtures and token-map/value-hash checks are on main. It was already counted in the 20-PR merged history; no duplicate count.
+- CrewAI #11442: contributor surlymochan replied 2026-12-25 06:29:33 UTC that the requested `SimpleNamespace` attribute-backed nested-details regression test was added; author reported 4 focused NestedDetails tests passing locally. This is an external contributor's PR, not user-authored. No later review/merge verified in this run.
+- LangChain #42604: latest notification mail on 2026-12-25 20:12:47 UTC shows further discussion about binding approvals to resolved tool identity plus exact-arguments digest. Still not a clean allocated workstream; continue monitoring, do not duplicate.
+- IndicVoiceBench #46/#28/#44 and prior PR notification threads were checked in Gmail. #46 still has Copilot's citation-verification warning; #28/#44 remain contributor-owned scoped work, so wait for their PRs rather than duplicating.
+- GitHub's direct notification inbox endpoint is not exposed by the connected GitHub tool set. Gmail notification mail and tracked GitHub timelines were checked; inbox completeness cannot be certified.
+
+### Authored PR portfolio snapshot
+- Global GitHub search `is:open author:biswal-prem-5677` currently returns: SGLang #61094 and #61321; DeepEval #4254; ForgeHand #24/#25/#26; IndicVoiceBench #24/#46; Freelancer Escrow DApp #4/#5. No newly authored Agentest PR is present.
+- Agentest #1338 is an OPEN, unassigned issue, not a PR (fetch of PR #1338 returned 404). The previously inspected local T7-002 Hindi WIP remains uncommitted/unpushed; its last recorded focused pytest result is 1 passed and Ruff passed. No new test was run in this scheduled reconciliation. Do not claim a PR exists.
+- Agentest #1368 (PV-011) is not available: exact open-PR search found [PR #1408](https://github.com/srpadmanabhuni/agentest/pull/1408), titled "test: add PV-011 de-identified document copy trace pair". Do not duplicate.
+- Agentest #1389 is claimed by AdithyaKotian per prior maintainer coordination; do not duplicate.
+- The newly searched AgentLab issue #296 is old (last updated 2026-07-08) and therefore not a fresh opportunity. Other AgentLab candidates are stale or assigned. No fresh external candidate passed all currentness, ownership, duplicate, reproducibility and available-environment checks in this run.
+
+### Next action
+- Best next work remains the already-prepared Agentest #1338 T7-002 Hindi trace-pair WIP. It has a maintainer invitation and a prior focused 1-pass/Ruff validation, but the issue body still has stale T7-003 wording. Before submitting, reconcile the issue checklist with the maintainer's explicit T7-002/Hindi correction, inspect the complete local diff, ensure the unrelated `docs/BADGE.md` change is excluded, rerun focused tests plus relevant broader checks, and then decide whether to open a PR. No issue comment, patch, PR, review, or PR closure was made in this run.
