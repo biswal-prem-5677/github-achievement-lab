@@ -1608,3 +1608,21 @@ This section records the latest verified state for the Ray, IndicVoiceBench, and
 - A fresh global GitHub search for author:biswal-prem-5677 is:open returned 14 open authored PRs, including new Ray PR #69434. GitHub Contribution Lab PR #1 has merged and is no longer counted among open PRs. The count excludes external contributor PR #48 and does not count merged external contributor PR #47 as the owner's merged contribution.
 - GitHub Contribution Lab PR #1: https://github.com/biswal-prem-5677/github-achievement-lab/pull/1. MERGED at 2026-12-26 18:23:51 UTC (merge commit 7147322bbbdbb82209f165df52ce28e2c46c9f52). Fixes the false negative for the common optional heading Risks by adding the plural alias; local unittest suite passes 7/7.
 - No merge is claimed for Ray #69434 or IndicVoiceBench #24/#46. Continue monitoring CI and independent maintainer review.
+
+## Live follow-up - 2026-12-27 (late session)
+
+### Agentest - X-013 / issue #1136
+- Confirmed the earlier maintainer invitation was already fulfilled by our merged [PR #1358](https://github.com/srpadmanabhuni/agentest/pull/1358), commit `cd495eded5d7481490b052f4c19cd00a7c43f318`.
+- Reconciled against current upstream `main` at `f3e8ed3500294cc0906f959b31311996505d5af3`; the merged implementation and tests are present. Ran `tests/test_x_013_ungrouped.py` and `tests/test_quality_t7_014.py`: **39 passed**.
+- Posted a factual follow-up on [issue #1136](https://github.com/srpadmanabhuni/agentest/issues/1136#issuecomment-8100754089) linking the merged fix and validation. No duplicate PR was opened.
+
+### SGLang - #61094 / #61584 overlap
+- Rechecked the full discussion and both PRs. Our #61094 branch head is `7f8e1e5`, which reverts the overlapping recursive decoded-value restoration follow-up (`fe18d88`); no unverified restoration patch remains in our branch.
+- Competing [PR #61584](https://github.com/sgl-project/sglang/pull/61584) contains the more complete recursive restoration (including nested dict keys, lists/tuples and longest-first placeholder replacement). The issue reporter/maintainer verified the parser suite and a 6,000-output fuzz sample; plain-name results matched main and no placeholders remained.
+- #61094 remains open with our prior note asking maintainers to decide the overlap. Do not add another competing patch or close it unilaterally; await maintainer disposition.
+
+### DeepEval - PR #4370 CI diagnosis
+- Current head: `7cae15f648ccd00f1cd872c1dd7806e8e1e60b08`. Changed files remain limited to transcription phrase-scan utility and its tests.
+- Latest CI failures are in unrelated suites: core `test_storage_failure_is_a_warning_not_an_error` (assertion expects `disk I/O error` contiguous but captured stderr contains a line break between `disk` and `I/O`); metrics `test_every_system_one_metric_uses_its_system_one_model` (expected no unmatched metrics but received AgentResponsivenessMetric, RepromptMetric and VoiceReliabilityMetric).
+- These failures do not touch the PR's changed files. A local base/head reproduction was blocked because the Windows environment lacks `portalocker`; therefore do not claim fresh local base-branch confirmation. No source changes or speculative CI workaround were pushed.
+- Greptile review reports no actionable issues, but explicitly says it did not run tests. PR remains open; keep the unrelated CI failures visible and wait for maintainers/CI context rather than masking them.
