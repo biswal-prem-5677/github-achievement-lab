@@ -11,7 +11,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 | Measure | Confirmed count | Notes |
 |---|---:|---|
 | Merged pull requests | **17** | Agentest 6, Vaidya-Sakhi-AI 9, Caladan 1, LLM Guardrail Proxy 1 |
-| Open pull requests | **12** | Includes 2 draft Freelancer Escrow DApp PRs |
+| Open pull requests | **15** | Includes 2 draft Freelancer Escrow DApp PRs |
 | Closed without merge | **7** | Excluded from accepted/merged totals |
 
 ### Merged contributions
@@ -44,7 +44,9 @@ This repository is both an engineering toolkit and the canonical public-facing s
 | PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177) | Preserve native_dropout(p=1) non-finite and signed-zero semantics |
 | DeepEval | [#4254](https://github.com/confident-ai/deepeval/pull/4254), [#4370](https://github.com/confident-ai/deepeval/pull/4370) | Citation prompt fix + transcription pre-processing optimization |
 | ForgeHand | [#24](https://github.com/BehaviorForge/forgehand/pull/24), [#25](https://github.com/BehaviorForge/forgehand/pull/25), [#26](https://github.com/BehaviorForge/forgehand/pull/26) | Open PRs awaiting environment/CI and human review |
-| IndicVoiceBench | [#24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24), [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46) | Governance and maintainer-standards work |
+| IndicVoiceBench | [#24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24), [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46) | Checks green; independent review required |
+| Ray | [#69434](https://github.com/ray-project/ray/pull/69434) | Ray Data auto-init regression; maintainer review and full CI pending |
+| GitHub Contribution Lab | [#1](https://github.com/biswal-prem-5677/github-achievement-lab/pull/1) | Fix plural Risks heading in PR-readiness checker |
 | Freelancer Escrow DApp | [#4](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/4), [#5](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/5) | Draft security hardening; preview deployment is not production verification |
 
 ## Maintainer and community work
@@ -53,9 +55,11 @@ This repository is both an engineering toolkit and the canonical public-facing s
 - Agentest issue [#1129](https://github.com/srpadmanabhuni/agentest/issues/1129): reproduced the reporter's X-015 trace and confirmed an existing PR covers the observed behavior.
 - Agentest PR [#1333](https://github.com/srpadmanabhuni/agentest/pull/1333): independent review was explicitly acknowledged by the maintainer.
 - Agentest co-maintainer invitation: invitation received on 25 December 2026 for issue/PR triage and contributor onboarding. A scoped-trial response was posted requesting agreement on responsibilities, time commitment, and least-privilege access. No collaborator access has been accepted.
-- LlamaIndex discussion [#25152](https://github.com/run-llama/llama_index/discussions/25152): posted a substantive retrieval-evaluation methodology answer; the original poster has not accepted it, so no Galaxy Brain credit is claimed.
+- LlamaIndex discussion [#25152](https://github.com/run-llama/llama_index/discussions/25152): posted a substantive retrieval-evaluation methodology answer; not accepted.
+- LlamaIndex discussion [#12642](https://github.com/run-llama/llama_index/discussions/12642): added a DuckDB cross-sheet query example and safety/join-integrity guidance; not accepted yet. No Galaxy Brain credit is claimed.
+- IndicVoiceBench PR [#47](https://github.com/biswal-prem-5677/indicvoicebench/pull/47) by an external contributor merged; PR [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48) is under requested changes, and Q&A discussion [#49](https://github.com/biswal-prem-5677/indicvoicebench/discussions/49) is open for code-switching schema feedback.
 - Rechecked earlier targets: MTEB #6460, Agentest #1273, PyTorch #210897 and LiteLLM #60871 are already fixed, merged, or covered by other contributors. Cognee #7419/#7422 have contributor-owned fixes in progress; #7444 has a reporter-prepared fix. No duplicate work was started.
-- Ray issue [#69428](https://github.com/ray-project/ray/issues/69428) is a fresh, unclaimed Ray Data auto-initialization regression candidate; it remains unclaimed pending maintainer clarification of the expected lazy-init contract.
+- Ray issue [#69428](https://github.com/ray-project/ray/issues/69428) now has our open fix PR [#69434](https://github.com/ray-project/ray/pull/69434); the PR is mergeable, DCO passes, and full CI/maintainer review are pending. Ray Discussions are disabled.
 
 ## Quality bar
 

@@ -1567,3 +1567,43 @@ This section supersedes earlier status statements wherever they conflict with th
 - Agentest #1452: latest check — `action-self-test`, `diff`, `failure-lab`, `test (3.11)`, and `otel-sdk-conformance` passed; `test (3.12)` and `test-windows` still pending. PR remains open/mergeable.
 - DeepEval #4370: after formatting commit `7cae15f`, Black lint passed and all 11 integration/provider jobs reported success. One metrics job still fails only at `tests/test_metrics/test_eval_mode_shared.py::test_every_system_one_metric_uses_its_system_one_model` (762 passed, 1 failed, 62 skipped, 6 xfailed); the identical failure was already observed on base in the earlier DeepEval #4254 investigation. One core test job remains in progress; the other test job passed.
 - The earlier DeepEval core job failed before running tests because Poetry bootstrap hit HTTP 503 `Backend.max_conn reached`; the current rerun is in progress. No production test failure is attributed to this PR at this stage.
+
+
+## Live follow-up - 2026-12-26 (late evening IST)
+
+This section records the latest verified state for the Ray, IndicVoiceBench, and GitHub Discussions work. It supersedes the earlier Ray #69428 candidate note and earlier IndicVoiceBench status wherever they conflict.
+
+### Ray - PR #69434 for issue #69428
+- PR: https://github.com/ray-project/ray/pull/69434
+- State: OPEN; GitHub reports mergeable=true. Head: eaa354fc06202e718b4689a527960b705e1e247b. Branch: prem/ray-data-auto-init-block-ref-counter.
+- Reproduced the original missing-CoreWorker AttributeError against the Ray 2.61.0 wheel on Ubuntu 24.04 / Python 3.12.
+- Patch calls Ray's existing auto_init_ray() hook and checks global_worker connectivity before constructing the default BlockRefCounter; actor-only backend remains on NoOpBlockRefCounter.
+- Added two regression tests: lazy Ray Data execution after shutdown, and disabled auto-connect raising the standard RaySystemError.
+- Local focused test file run against the installed runtime with the equivalent change: 7 passed. This was not a full Ray source build.
+- Both configured Ruff pre-commit hooks passed on the two changed files; ruff check and git diff --check passed. The full repository pre-commit suite was not completed because the remaining hook environments did not finish initializing. ruff format --check showed pre-existing base-file formatting differences outside changed lines.
+- DCO check passed. Current PR checks include DCO and disable-automerge passing; Read the Docs build was skipped. No full Ray CI test matrix has run. Ray's contribution guide says a committer adds the go label to trigger full CI.
+- No human maintainer review is present yet. Do not claim the PR is accepted or merged. The PR body discloses AI assistance and explicitly requires human review of every changed line before the contribution is treated as ready.
+- Ray repository Discussions are disabled (hasDiscussionsEnabled=false); there is no Ray Discussions Q&A route for a Galaxy Brain answer. The issue #69428 and PR #69434 remain the relevant contribution path.
+
+### IndicVoiceBench - own repository and contributor activity
+- Repository: https://github.com/biswal-prem-5677/indicvoicebench
+- PR #47 by external contributor PiyushNile1509 is MERGED: https://github.com/biswal-prem-5677/indicvoicebench/pull/47. It adds RecordIdTracker and focused duplicate-ID tests. The branch's recorded local validation was 15 tests passed, Ruff lint/format passed, and GitHub CI passed on Python 3.10-3.13.
+- Own PR #24 (governance/security) remains OPEN. All seven checks passed, including Python 3.10-3.13, Analyze Python, CodeQL, and GitGuardian. Merge is BLOCKED only by the required review gate.
+- Own PR #46 (maintainer standards/research positioning) remains OPEN. All five checks passed, including Python 3.10-3.13 and GitGuardian. Merge is BLOCKED by the required review gate.
+- Main branch protection was verified: strict required checks for Python 3.10, 3.11, 3.12, and 3.13; one approving review required; code-owner review required; admin enforcement enabled; force pushes and branch deletion disabled. Do not bypass these protections. PRs #24 and #46 need an independent reviewer.
+- External contributor PR #48 (Bengali-English synthetic fixture) remains OPEN with CHANGES_REQUESTED. The initial CI failure was Ruff I001 import ordering in tests/test_bn_en_fixture.py across all four Python versions. The review also identified schema-invalid top-level fixture fields, bn+en not being a BCP 47 tag, and the need for Bengali-fluent linguistic review or an explicit pending-review note.
+- Updated PR #48's branch against the latest main after #47 merged. The new CI run 51988045197 was inspected and approved because .github/workflows/ci.yml only checks out the repository, installs the project, runs pytest, and runs Ruff lint/format; it requests contents: read only. The run is queued after approval; no new test result is claimed yet.
+- Added maintainer scope comments to issues #21 and #23. No contributor follow-up is confirmed yet.
+- Created Q&A discussion #49 asking for evidence-based feedback on representing code-switching alongside BCP 47 tags: https://github.com/biswal-prem-5677/indicvoicebench/discussions/49. It currently has no replies.
+
+### GitHub Discussions / Galaxy Brain follow-up
+- Posted a substantive additional answer in LlamaIndex Q&A discussion #12642: https://github.com/run-llama/llama_index/discussions/12642#discussioncomment-20775894
+- The answer gives a concrete DuckDB registration sketch for cross-sheet Excel queries, distinguishes per-sheet routing from relational joins, and calls out join-key uniqueness/null checks and safe query restrictions.
+- The discussion's answerChosenAt remains null. The original poster has not accepted the answer; no Galaxy Brain credit is claimed.
+- Earlier LlamaIndex discussion #25152 and Microsoft Agent Framework #10496 also remain unaccepted. Continue to prioritize distinct, technically useful answers rather than repetitive comments.
+- The Ray repository has Discussions disabled, so do not attempt to earn Galaxy Brain there.
+
+### Open authored PR count
+- A fresh global GitHub search for author:biswal-prem-5677 is:open returned 15 open authored PRs, including new Ray PR #69434 and GitHub Contribution Lab PR #1. The count excludes external contributor PR #48 and does not count merged external contributor PR #47 as the owner's merged contribution.
+- GitHub Contribution Lab PR #1: https://github.com/biswal-prem-5677/github-achievement-lab/pull/1. Fixes the false negative for the common optional heading Risks by adding the plural alias; local unittest suite passes 7/7. PR is OPEN; no merge is claimed.
+- No merge is claimed for Ray #69434 or IndicVoiceBench #24/#46. Continue monitoring CI and independent maintainer review.

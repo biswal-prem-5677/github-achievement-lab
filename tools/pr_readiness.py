@@ -17,7 +17,7 @@ REQUIRED = {
     "testing": ("testing", "tests", "verification", "how tested"),
 }
 OPTIONAL = {
-    "risk": ("risk", "compatibility", "breaking changes", "limitations"),
+    "risk": ("risk", "risks", "compatibility", "breaking changes", "limitations"),
 }
 
 
