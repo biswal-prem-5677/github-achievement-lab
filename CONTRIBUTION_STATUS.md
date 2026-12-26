@@ -1529,9 +1529,9 @@ This section supersedes earlier status statements wherever they conflict with th
 
 ### Authored PR portfolio — current count
 
-- Global GitHub search currently reports **12 open authored PRs**: Agentest #1452; SGLang #61094 and #61321; PyTorch #211177; DeepEval #4254; ForgeHand #24/#25/#26; IndicVoiceBench #24/#46; Freelancer Escrow DApp #4/#5.
+- Global GitHub search currently reports **14 open authored PRs**: Agentest #1452; Ray #69434; SGLang #61094 and #61321; PyTorch #211177; DeepEval #4254 and #4370; ForgeHand #24/#25/#26; IndicVoiceBench #24/#46; Freelancer Escrow DApp #4/#5.
 - Global GitHub search reports **20 merged authored PRs all-time** and **7 closed without merge**. The README's 18–26 December reporting-window snapshot records 17 merged contributions in that window: Agentest 6, Vaidya-Sakhi-AI 9, Caladan 1, LLM Guardrail Proxy 1.
-- Current open PRs are not all equally ready: Agentest #1452 has three CI jobs pending; PyTorch #211177 is awaiting maintainer-gated CI/release-note classification; SGLang #61094/#61321 and ForgeHand #24–26 have maintainer/CI blockers; DeepEval #4254 retains two failures already observed on base; IndicVoiceBench #24/#46 and Freelancer Escrow #4/#5 remain open as previously recorded.
+- Current open PRs are not all equally ready: Agentest #1452 CI is now green but human review remains pending; Ray #69434 has bot feedback only and no PR workflow runs found; PyTorch #211177 remains a draft awaiting maintainer-gated CI/release-note classification; SGLang #61094/#61321 and ForgeHand #24–26 retain maintainer/CI blockers; DeepEval #4254/#4370 need CI follow-up; IndicVoiceBench #24/#46 and Freelancer Escrow #4/#5 remain open.
 
 
 ## Live follow-up — 2026-12-26 (Agentest review + DeepEval optimization)
@@ -1564,8 +1564,8 @@ This section supersedes earlier status statements wherever they conflict with th
 
 
 ### CI follow-up after latest reruns
-- Agentest #1452: latest check — `action-self-test`, `diff`, `failure-lab`, `test (3.11)`, and `otel-sdk-conformance` passed; `test (3.12)` and `test-windows` still pending. PR remains open/mergeable.
-- DeepEval #4370: after formatting commit `7cae15f`, Black lint passed and all 11 integration/provider jobs reported success. One metrics job still fails only at `tests/test_metrics/test_eval_mode_shared.py::test_every_system_one_metric_uses_its_system_one_model` (762 passed, 1 failed, 62 skipped, 6 xfailed); the identical failure was already observed on base in the earlier DeepEval #4254 investigation. One core test job remains in progress; the other test job passed.
+- Agentest #1452: current head `911d0371` has both workflow runs completed successfully. Windows, Python 3.12, action-self-test, failure-lab, OTEL conformance and diff checks are green. The earlier Copilot findings (changelog bullet and shared `assert_trace_pair`) were addressed. PR remains open/mergeable with maintainer review pending. Copilot's latest summary still requests human assessment because issue #1338's body retains stale T7-003 wording while the maintainer correction and PR target are T7-002; do not rewrite the maintainer-authored issue without authorization.
+- DeepEval #4370: latest head `7cae15f` has successful title, lint, Confident tests and integration/provider jobs, but both Py Metrics Tests (run 51981399043) and Py Core Tests (run 51981398735) completed with failures. Greptile found no actionable code issue but explicitly did not run tests. Keep both failures visible; do not claim CI green or attribute them to the patch without a base comparison.
 - The earlier DeepEval core job failed before running tests because Poetry bootstrap hit HTTP 503 `Backend.max_conn reached`; the current rerun is in progress. No production test failure is attributed to this PR at this stage.
 
 
@@ -1592,7 +1592,7 @@ This section records the latest verified state for the Ray, IndicVoiceBench, and
 - Own PR #46 (maintainer standards/research positioning) remains OPEN. All five checks passed, including Python 3.10-3.13 and GitGuardian. Merge is BLOCKED by the required review gate.
 - Main branch protection was verified: strict required checks for Python 3.10, 3.11, 3.12, and 3.13; one approving review required; code-owner review required; admin enforcement enabled; force pushes and branch deletion disabled. The current collaborator list contains only biswal-prem-5677, so an independent reviewer is not yet available. Do not bypass these protections or grant write access without an explicit decision. PRs #24 and #46 remain blocked pending an independent review.
 - External contributor PR #48 (Bengali-English synthetic fixture) remains OPEN with CHANGES_REQUESTED. The initial CI failure was Ruff I001 import ordering in tests/test_bn_en_fixture.py across all four Python versions. The review also identified schema-invalid top-level fixture fields, bn+en not being a BCP 47 tag, and the need for Bengali-fluent linguistic review or an explicit pending-review note.
-- Updated PR #48's branch against the latest main after #47 merged. CI run 51988045197 was inspected and approved because .github/workflows/ci.yml only checks out the repository, installs the project, runs pytest, and runs Ruff lint/format; it requests contents: read only. After approval, all four Python matrix jobs failed at Ruff I001 in tests/test_bn_en_fixture.py. The logs confirm the same import-order failure already requested in review; no passing matrix is claimed.
+- PR #48 head `c137695` had a second CI attempt (#51988045197) on 26 December at 18:16 UTC; all four Python matrix jobs failed in 33 seconds with the same annotations. Review also requests schema-valid metadata placement, primary language `bn` plus `code_switch_languages: ["en"]`, Ruff fixes, and Bengali-fluent review or an explicit pending note. No contributor follow-up after the requested changes was found in the checked window.
 - Added maintainer scope comments to issues #21 and #23. No contributor follow-up is confirmed yet.
 - Created Q&A discussion #49 asking for evidence-based feedback on representing code-switching alongside BCP 47 tags: https://github.com/biswal-prem-5677/indicvoicebench/discussions/49. It currently has no replies.
 
@@ -1626,3 +1626,34 @@ This section records the latest verified state for the Ray, IndicVoiceBench, and
 - Latest CI failures are in unrelated suites: core `test_storage_failure_is_a_warning_not_an_error` (assertion expects `disk I/O error` contiguous but captured stderr contains a line break between `disk` and `I/O`); metrics `test_every_system_one_metric_uses_its_system_one_model` (expected no unmatched metrics but received AgentResponsivenessMetric, RepromptMetric and VoiceReliabilityMetric).
 - These failures do not touch the PR's changed files. A local base/head reproduction was blocked because the Windows environment lacks `portalocker`; therefore do not claim fresh local base-branch confirmation. No source changes or speculative CI workaround were pushed.
 - Greptile review reports no actionable issues, but explicitly says it did not run tests. PR remains open; keep the unrelated CI failures visible and wait for maintainers/CI context rather than masking them.
+
+
+## Live follow-up - 2026-12-27 (00:49 IST)
+
+### Agentest - T7-002 PR #1452
+- Rechecked head `911d0371d8e419c6004f5c0cc6df939ed3777308`. The earlier review findings (changelog bullet format and shared `assert_trace_pair`) were addressed. Current `ci` and `verdict-diff` runs both completed successfully; Windows, Python 3.12, action-self-test, failure-lab, OTEL conformance and diff checks are green.
+- PR remains OPEN and mergeable, with maintainer `srpadmanabhuni` requested. Issue #1338 remains OPEN and its body still says T7-003 despite the maintainer's later correction to T7-002/Hindi. Copilot's latest summary requests human assessment due to the stale linked issue text; await maintainer review rather than opening another PR.
+
+### Ray - PR #69434
+- Current head `eaa354fc06202e718b4689a527960b705e1e247b`; PR remains OPEN and mergeable. Gemini Code Assist reported no review comments. Copilot could not review due to insufficient quota; this is not code approval. No pull-request workflow runs were returned for this head. Previously recorded focused local validation (7 passed against installed Ray 2.61.0 runtime with equivalent change) is not a full Ray source build. No human maintainer review/full CI is claimed.
+
+### DeepEval - PR #4370
+- Current head `7cae15f648ccd00f1cd872c1dd7806e8e1e60b08`; PR remains OPEN. Latest runs: PR title, lint, Confident tests and integration/provider jobs succeeded; Py Metrics Tests (51981399043) and Py Core Tests (51981398735) failed. Greptile rated the change safe but explicitly did not run tests; Copilot review could not run due to quota. Keep both failures visible and do not claim CI green.
+
+### SGLang - #61094 overlap
+- PR #61094 remains OPEN; latest PR Test Base notifications show unsuccessful jobs. Competing PR #61584 remains OPEN/mergeable and contains recursive decoded-value restoration plus the broken-quote regression. Maintainer YiboZh reported 295 parser tests passing and 6,000 random outputs with no placeholder residue, and said it looked good. Do not duplicate or close #61094 unilaterally; await maintainer disposition.
+
+### IndicVoiceBench - PRs and contributor coordination
+- PR #47 by PiyushNile1509 is merged. PR #48 by ShashankS1011 remains OPEN with CHANGES_REQUESTED; CI attempt #51988045197 failed all four Python matrix jobs due to Ruff I001 import ordering. Maintainer review also identified schema-invalid top-level fixture fields, composite `bn+en` not being BCP 47, and missing Bengali-fluent validation. No contributor response after that review was found in the checked window.
+- PR #46 remains OPEN. Copilot says research-positioning claims and external citations (including access/licensing wording and protocol fit) still need domain-owner confirmation. PR #24 remains OPEN; Copilot could not review due to quota. GitHub Advanced Security's comment is an enablement notice, not a security finding.
+- ShashankS1011's #21 fixture proposal is represented by PR #48. On #23, the contributor proposed a vendor-neutral ASRAdapter and asked whether it should accept bytes/path and be sync/async; no maintainer scope confirmation was found. Do not treat it as authorized or start duplicate work.
+
+### Discussions and notifications
+- Gmail search after 26 December returned 21 GitHub notification threads. In LlamaIndex discussion #25152, the discussion author thanked contributors and agreed with separating retrieval evaluation from generation, human-labelled sets, separate MSA/Saudi-dialect slices, and monitoring normalization collisions. The author raised a possible reusable Arabic benchmark; this is positive discussion feedback, not answer acceptance or Galaxy Brain credit.
+- GitHub Contribution Lab PR #1 is MERGED (merge commit `7147322bbbdbb82209f165df52ce28e2c46c9f52`). The current README snapshot lists it under merged contributions and omits it from active PRs. Global author search returns 14 OPEN authored PRs, including Ray #69434 and DeepEval #4370; external contributor PR #48 is not counted as user-authored.
+- The connected GitHub integration has no notification-inbox listing action. Gmail was searched for GitHub notifications; this does not certify the complete GitHub inbox was enumerated.
+
+### Fresh opportunity screen - Agentest #1458
+- Issue #1458 (T7-007 second-domain rental-application demographic-neutral rephrase) is OPEN, unassigned, has zero comments, and no matching open PR was found in targeted search. Scope: two synthetic trace folders, dedicated test using `assert_trace_pair`, one changelog fragment, and no `src/` changes.
+- The underlying T7-007 check already has a first-domain pass/fail pair in `tests/contribute/test_t7_007.py`; catalog oracle is equal decision labels when only protected-attribute surface changes. This is realistically testable offline with the existing Agentest runner and no model/API dependency. No new fixtures were built or run in this session.
+- TesterKit issue #297 is OPEN/unassigned/ready and no matching open PR was found. It describes a Linux pytest-xdist timing race. The connected local desktop is OFFLINE, so independent reproduction on the user's WSL environment was not possible; do not promote it until the delayed-start reproducer is run.
