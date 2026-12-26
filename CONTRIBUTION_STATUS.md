@@ -1399,3 +1399,14 @@ The global GitHub PR search returned 19 results for the exact author + merged qu
 
 ### Next action
 - Best next work remains the already-prepared Agentest #1338 T7-002 Hindi trace-pair WIP. It has a maintainer invitation and a prior focused 1-pass/Ruff validation, but the issue body still has stale T7-003 wording. Before submitting, reconcile the issue checklist with the maintainer's explicit T7-002/Hindi correction, inspect the complete local diff, ensure the unrelated `docs/BADGE.md` change is excluded, rerun focused tests plus relevant broader checks, and then decide whether to open a PR. No issue comment, patch, PR, review, or PR closure was made in this run.
+
+## New PyTorch contribution — 2026-12-26 08:30 IST
+
+- Opened draft PR [pytorch/pytorch#211177](https://github.com/pytorch/pytorch/pull/211177), targeting current upstream main commit `ef1c5cc950ebeda883953c82ec768be5518db009`, for issue [#211170](https://github.com/pytorch/pytorch/issues/211170).
+- Change: preserve eager `native_dropout(p=1)` NaN/Inf propagation and signed-zero behavior by multiplying the input by zero; move the floating-point dtype guard ahead of the shortcut so integer inputs retain the eager error.
+- Tests added: decomposition parity across float32/float16/bfloat16 and native device types, integer-input error parity, signed-zero parity, and an Inductor regression covering direct non-finite inputs plus NaN produced by finite `x / x`.
+- Branch: `biswal-prem-5677/pytorch:fix/native-dropout-nonfinite-p1`; commit `774ec446ae2d04dfbb06f01f7e04ce7bda0bbf15`.
+- Local checks: Python syntax compilation passed for all three changed files; `git diff origin/main --check` passed. Ruff and runtime PyTorch tests were not run because Python 3.11 on the device has no installed `torch` package; a full local PyTorch build is not practical on the constrained device.
+- PR remains DRAFT pending runtime/CI validation. GitHub reports mergeable=true. No CI workflows are running yet: the `ciflow/inductor` job is awaiting maintainer approval. EasyCLA bot reports the commit is not yet authorized under a signed CLA; the user must complete the linked CLA signature before the PR can proceed. Do not claim CI success or acceptance.
+- Automated PR bot comments were read in full. No human review or maintainer response has been received, and no manual public comment was posted.
+
