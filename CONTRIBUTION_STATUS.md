@@ -1486,7 +1486,7 @@ Proceed with **Agentest #1423** only after a fresh final duplicate check immedia
 - PR is OPEN and mergeable. At last check, diff and failure-lab jobs plus Python 3.11/3.12 and Windows tests were pending; action-self-test and OTEL SDK conformance passed. Await CI completion and maintainer review.
 
 ### SGLang — PR #61094 follow-up
-- Updated https://github.com/sgl-project/sglang/pull/61094 with commit fe18d88df7bdb5080f08aecc361dc5c970efa147.
-- Added recursive restoration of the private hyphen marker in decoded argument values and a nested-quote regression test for the maintainer-reported run_shell case.
-- py_compile passed for both modified files; git diff --check passed. Focused pytest collection remains blocked on Windows by the repository's import of Unix-only resource; no local pytest cases ran.
+- Reviewed competing SGLang PR #61584 and confirmed it already contains a more complete fix for the same nested-quote placeholder-restoration edge case. Reverted the overlapping follow-up commit `fe18d88` from #61094 with commit `7f8e1e5`; the original #61094 implementation remains unchanged.
+- No duplicate recursive-restoration patch or regression test remains in #61094. Posted a correction in the PR discussion explaining the overlap with #61584 and leaving the disposition to maintainers.
+- A temporary overlapping follow-up passed `py_compile` and `git diff --check`, but was reverted after the competing #61584 patch was rechecked. Focused pytest collection remains blocked on Windows by the repository's import of Unix-only `resource`; no local pytest cases ran.
 - PR is OPEN and GitHub currently reports mergeable=true. The latest PR checks still show substantive jobs skipped/maintainer-gated and pr-test-finish failed; no CI test pass is claimed. A follow-up comment records the fix and validation limitation.
