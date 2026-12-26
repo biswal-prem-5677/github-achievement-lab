@@ -1448,3 +1448,25 @@ Proceed with **Agentest #1423** only after a fresh final duplicate check immedia
 - **LangChain issue #42604:** new contributor comment on 2026-12-26 05:25:58 UTC proposes verification criteria: approval should bind to the resolved tool identity and exact arguments for agents wrapped with `as_tool`; inspect full issue discussion before any reply or implementation. Issue remains a multi-contributor discussion; do not open a duplicate PR without confirming a distinct workstream.
 - **Pipecat #7605 notifications:** latest mail in this window reports several workflow runs as “No jobs were run” for branch `issue-7265-multilingual-voice-formatter` and related PR branch. This is not a test pass. Recheck live PR state before treating the previously reported validation as current.
 - **GitHub account security:** PAT creation alert and EasyCLA OAuth authorization are recorded above. EasyCLA aligns with the PyTorch PR's CLA signing event; the PAT creation was not tied to a known action in this check and requires the account owner to verify it in GitHub settings/security log.
+
+
+## Scheduled reconciliation — 2026-12-26 18:49 IST
+
+### New notification and contributor activity
+- Gmail GitHub notification search after 2026-12-26 returned four threads. Read the two new IndicVoiceBench contributor threads: ShashankS1011 wants to contribute the synthetic Bengali-English fixture in #21 and has now opened PR #48; the contributor asks for scope confirmation on #23 and proposes a vendor-neutral ASRAdapter protocol, but no implementation has been authorized or submitted there. Do not duplicate either workstream.
+- IndicVoiceBench PR #48 is OPEN, authored by ShashankS1011, and closes #21. It adds five fictional Bengali-English examples, Bengali script, Latin-script English insertions, romanization, English glosses, synthetic source labels, README and focused fixture validation tests. Contributor explicitly says local pytest/Ruff were not run; rely on CI only after inspecting actual runs. PR #47 is OPEN, authored by PiyushNile1509, implementing the agreed RecordIdTracker API for #28; contributor reports 15 tests, Ruff, format and diff checks passed locally. Both PRs are contributor-owned and require maintainer review; no duplicate implementation.
+- PyTorch PR #211177 remains OPEN and DRAFT, mergeable=true. EasyCLA confirms the current commit is signed. Five workflows remain awaiting maintainer approval; no runtime tests or Ruff have run locally, and no human review exists. PR needs release-note classification (release notes label or topic:not user facing). Do not claim CI success.
+- GitHub security mail confirms a fine-grained PAT named `dinvela` was created at 2026-12-26 02:30:29 UTC. Its origin is not established by the available evidence. Account owner must verify; if unrecognized, revoke and inspect security log. EasyCLA OAuth authorization at 03:06:13 UTC is consistent with PyTorch CLA flow.
+
+### Agentest status changes and opportunity exclusions
+- Issue #1423 (T2-001 flight-booking prerequisite trace pair) is CLOSED as completed at 2026-12-26 12:34:55 UTC. It is no longer an opportunity.
+- Issue #1416 (NT-031 safe state after injected fault) is covered by open PR #1433 from neilmorse; the PR reports focused and full test validation, so do not duplicate.
+- Issue #1434 (PV-002 empty-properties false negative) is open, but contributor tondad80-dev reproduced it, offered to implement, and maintainer explicitly invited that contributor to submit the fix. Not unclaimed; do not duplicate.
+- Issue #1438 (PV-007 quasi-identifier false negatives) is open, but reporter jiritsuteki stated they will implement both regression cases and controls after maintainer invitation. Not unclaimed; do not duplicate.
+- Issue #1340 (French T7-003 trace pair) is open but held by maintainer pending whether French round-trip support is added; existing rule currently matches Tamil only. Not presently reproducible as specified; do not claim.
+- Latest Agentest PR search also confirms #1415, #1433 and #1435 are open contributor PRs; #1433 is the NT-031 implementation. No matching open PR found for #1438/#1434, but both have explicit contributor claims, so they are unavailable.
+
+### Current best next action
+- No fresh external issue passed all open/unclaimed/no-duplicate/reproducible/environment checks in this scan. The previously prepared Agentest #1338 T7-002 Hindi WIP remains the best owned next action, but requires review of the complete existing worktree, correction/clarification of stale issue checklist text, exclusion of unrelated docs/BADGE.md, and fresh focused plus broader tests before any PR. No patch or PR was submitted in this run.
+- IndicVoiceBench #46 remains open; #47 and #48 are now contributor-owned open PRs. Review them fully before merge; do not claim their author-reported tests as independently rerun.
+- Direct GitHub notification-inbox listing remains unavailable through the connected GitHub integration. Gmail search surfaced four matching threads in this window; that is not a complete inbox enumeration.
