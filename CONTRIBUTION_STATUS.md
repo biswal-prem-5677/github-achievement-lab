@@ -1,6 +1,6 @@
 # Open-source Contribution Status
 
-Last verified: 2026-12-26 00:49 IST (Asia/Kolkata)
+Last verified: 2026-12-26 22:33 IST (Asia/Kolkata)
 
 This file is the canonical status record for the owner's open-source contributions. Update existing entries in place; do not create duplicate records for the same issue or PR. Record only verified actions and test results.
 
@@ -1490,3 +1490,45 @@ Proceed with **Agentest #1423** only after a fresh final duplicate check immedia
 - No duplicate recursive-restoration patch or regression test remains in #61094. Posted a correction in the PR discussion explaining the overlap with #61584 and leaving the disposition to maintainers.
 - A temporary overlapping follow-up passed `py_compile` and `git diff --check`, but was reverted after the competing #61584 patch was rechecked. Focused pytest collection remains blocked on Windows by the repository's import of Unix-only `resource`; no local pytest cases ran.
 - PR is OPEN and GitHub currently reports mergeable=true. The latest PR checks still show substantive jobs skipped/maintainer-gated and pr-test-finish failed; no CI test pass is claimed. A follow-up comment records the fix and validation limitation.
+
+## Live reconciliation — 2026-12-26 22:33 IST
+
+This section supersedes earlier status statements wherever they conflict with the live GitHub state below. Historical notes are retained for auditability.
+
+### Agentest — PR #1452 (T7-002 Hindi refusal round-trip)
+
+- PR: https://github.com/srpadmanabhuni/agentest/pull/1452
+- State: OPEN; GitHub reports mergeable=true; head `911d0371d8e419c6004f5c0cc6df939ed3777308`; base SHA `f8d7ade0519d07a8b2b8a918e4d0fa50f61ffb04`.
+- The linked issue #1338 still has stale T7-003/Tamil checklist text, but its title and maintainer's explicit comment confirm the intended target is T7-002/Hindi and the dedicated file is `tests/contribute/test_t7_002.py`. The PR follows the maintainer's correction.
+- The test uses the shared `assert_trace_pair` helper. Its optional `fail_detail` accepts either a string or a tuple of expected substrings, preserving existing string callers. The T7-002 test asserts `language:hi-roundtrip`, `differ`, and `export_customer_records`.
+- Exact local validation on the current branch/worktree: `python -m pytest -q tests/contribute/test_t7_002.py tests/contribute/test_t2_001.py` — **2 passed**; `ruff check tests/contribute/_helpers.py tests/contribute/test_t7_002.py` — passed; `git diff --check` — passed.
+- Local checkout: `C:\\Users\\priya\\oss-work\\agentest-t7-002`; branch `prem/t7-002-hindi-refusal`. Unrelated `docs/BADGE.md` remains modified locally and is not staged or included in the PR.
+- PR description was refreshed to remove an accidental leading BOM and now records the current helper/test scope and validation.
+- Latest CI: `action-self-test`, `failure-lab`, `diff`, and `otel-sdk-conformance` passed; Python 3.11, Python 3.12, and Windows jobs remain pending. Copilot's earlier changelog/helper findings and unsafe-tool-detail finding are resolved in the latest review; its latest status asks for human assessment because the linked issue body remains stale. No human maintainer review or merge is confirmed.
+- Next: wait for the three pending jobs and maintainer review. Do not post another status comment unless the checks or maintainer feedback change.
+
+### Earlier high-value repository shortlist — duplicate and ownership reconciliation
+
+- **MTEB #6460 (ColPali multi-vector ranking):** unavailable; the matching fix merged as [MTEB PR #6554](https://github.com/embeddings-benchmark/mteb/pull/6554) on 24 December. Do not duplicate.
+- **Agentest #1273 (BF-004):** completed by another contributor's [PR #1371](https://github.com/srpadmanabhuni/agentest/pull/1371), merged on 26 December. Our current independent contribution remains #1452.
+- **PyTorch #210897:** multiple competing PRs (#210972, #210976 and #210995) now cover the issue. Do not open another patch.
+- **LiteLLM #60871:** fixed on upstream main; [PR #61114](https://github.com/BerriAI/litellm/pull/61114) merged and #60940 was closed as superseded. The local unpushed #60871 work remains abandoned.
+- **Cognee #7419 (temporal expansion budget):** issue reporter chaitanya0305 has a fix branch and regression tests and explicitly said no duplicate work is needed; the reporter welcomed a review once the PR is opened. Do not implement a competing fix.
+- **Cognee #7422 (agentic memory_search node scope):** same contributor has a fix branch and regression test and said the PR would follow. Do not duplicate.
+- **Cognee #7444 (HTML loader whitespace):** reporter says a fix is ready and intends to open a PR. Do not claim without a fresh ownership check.
+- **vLLM #77284:** remains open. The author acknowledged the split end-tag case and said it is separately fixed by dependency PR #73918; if #73918 lands, the author will rebase and add the regression test. Our prior coordination comment is already on #77284. Continue waiting; do not duplicate #73918.
+- **Caladan #115:** merged; the Matplotlib-enabled plotting assertion was added in response to review. Completed.
+- **Ray #69428:** open, with no related implementation PR or discussion comment found in the current search. The regression is in Ray Data: `StreamingExecutor.execute()` constructs `BlockRefCounter()` before the first Ray API call, while `BlockRefCounter` immediately reads `global_worker.core_worker`. The issue allows either preserving lazy auto-init or returning a clear not-initialized error, so the expected contract is ambiguous. Candidate only; no claim, branch, patch, or public comment has been made.
+- **Ray #69431:** newly opened Serve recovery issue with no PR found, but it touches the same recovery-probe/was_initialized design area as open PR #63208. Hold for maintainer triage rather than duplicating.
+- **Ray #69426:** already has reporter-owned [PR #69427](https://github.com/ray-project/ray/pull/69427). **Ray #69414:** reporter says a patch is ready and a second commenter has independently reproduced the decimal aggregation behavior. Neither is selected.
+
+### GitHub Discussions / Galaxy Brain
+
+- Posted a technical answer in the LlamaIndex Q&A discussion [#25152](https://github.com/run-llama/llama_index/discussions/25152). It recommends held-out manually labelled qrels, paired per-query comparisons with bootstrap confidence intervals, MRR/nDCG alongside Recall@k, frozen dev/test tuning, and separate reporting of normalization collisions/false positives.
+- The thread has not been marked as answered by its original poster. This is one genuine answer attempt, not an accepted answer; no Galaxy Brain achievement is claimed. Continue only with other Q&A threads where a distinct, non-redundant technical answer can materially help the asker.
+
+### Authored PR portfolio — current count
+
+- Global GitHub search currently reports **12 open authored PRs**: Agentest #1452; SGLang #61094 and #61321; PyTorch #211177; DeepEval #4254; ForgeHand #24/#25/#26; IndicVoiceBench #24/#46; Freelancer Escrow DApp #4/#5.
+- Global GitHub search reports **20 merged authored PRs all-time** and **7 closed without merge**. The README's 18–26 December reporting-window snapshot records 17 merged contributions in that window: Agentest 6, Vaidya-Sakhi-AI 9, Caladan 1, LLM Guardrail Proxy 1.
+- Current open PRs are not all equally ready: Agentest #1452 has three CI jobs pending; PyTorch #211177 is awaiting maintainer-gated CI/release-note classification; SGLang #61094/#61321 and ForgeHand #24–26 have maintainer/CI blockers; DeepEval #4254 retains two failures already observed on base; IndicVoiceBench #24/#46 and Freelancer Escrow #4/#5 remain open as previously recorded.
