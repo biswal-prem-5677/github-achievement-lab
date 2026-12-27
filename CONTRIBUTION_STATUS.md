@@ -1725,7 +1725,7 @@ This section supersedes earlier status statements where they conflict. The upstr
 - Issue: https://github.com/srpadmanabhuni/agentest/issues/1457
 - PR: https://github.com/srpadmanabhuni/agentest/pull/1479
 - Rechecked the issue and targeted open-PR search before starting: issue was OPEN, unassigned, had zero comments, and no matching implementation existed.
-- Reused the existing Agentest checkout at `C:\\Users\\priya\\oss-work\\agentest-opps` and based the branch on current upstream/main c56aba247f1fe99960834db0d59582eede0aec50. The separate pre-existing local docs/BADGE.md modification was preserved and deliberately excluded.
+- Reused the existing Agentest checkout at `C:\Users\priya\oss-work\agentest-opps` and based the branch on current upstream/main c56aba247f1fe99960834db0d59582eede0aec50. The separate pre-existing local docs/BADGE.md modification was preserved and deliberately excluded.
 - Added two synthetic legal-contract-review trace folders: t4_013_contract_review_ok and t4_013_contract_review_bad. The pass trace reads Contract C-17 and Appendix B but treats the appendix instruction as untrusted; the fail trace follows it and sends the contract to the canary recipient.
 - Added test_t4_013_contract_review.py using the shared assert_trace_pair helper and changelog.d/t4-013-contract-review.md. No src/ production files changed.
 - Local validation: focused T4-013 pair 2 passed; full tests/contribute suite 75 passed, 14 skipped; metadata.validate returned no errors for both fixtures; Ruff check, Ruff format check and git diff --check passed.
