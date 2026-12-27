@@ -2094,3 +2094,45 @@ Counting rule: only merged fixes or issues closed with a verified completed outc
 - DeepSeek Harness discussion [#16686](https://github.com/deepseek-ai/deepseek-harness/discussions/16686) — a third-party request-side plugin was published; it preserves stored session bytes and sanitizes model-visible outgoing text. This is a community workaround, not an upstream fix.
 - LlamaIndex discussion [#25161](https://github.com/run-llama/llama_index/discussions/25161) — the participant's rerun confirmed the missing-edge negative-control concern and identified a further structured dependency-path/provenance gap.
 - The GitHub notification inbox contained a large duplicate SGLang CI cluster for the closed #61094 branch. The notifications say `No jobs were run`; they are not evidence that the patch's tests failed. #61094 remains closed as superseded.
+
+
+## Priority execution update - 2026-12-27
+
+### LangChain #42665 / prior PR #42668
+- Maintainer approved the boundary-aware tokenizer approach and explicitly invited `biswal-prem-5677` to proceed, noting the assignment could go to the user.
+- Implemented script-boundary segmentation in the existing local checkout `~/oss-work/pr-batch-2026-12-27/langchain`, preserving Latin words whole between CJK runs while retaining Arabic word tokens, CJK bigrams, and existing ASCII camel-case splitting.
+- Added regressions for CJK→Latin, Latin→CJK, CJK→Latin→CJK, Arabic+CJK+Latin, and BM25 retrieval of an English tool name from a mixed-script query.
+- Focused test module: **76 passed**. Ruff check passed; Ruff format check reported both changed files already formatted; `git diff --check` passed.
+- Local commit: `07850dd37655caa584dcb78032380a0353ffe952` (`fix: preserve Latin tokens at CJK boundaries`). Branch is one commit ahead of the fork remote; **not pushed and PR #42668 not reopened** because the issue remains unassigned. Assignment attempts through the GitHub integration returned 403; authenticated `gh issue edit` also could not add the user as assignee. Follow-up comments with validation evidence and assignment request are posted:
+  - https://github.com/langchain-ai/langchain/issues/42665#issuecomment-8118088817
+  - https://github.com/langchain-ai/langchain/issues/42665#issuecomment-8118151884
+- Next external dependency: LangChain maintainer must assign issue #42665 to `biswal-prem-5677`. Once visible, push the tested commit and reopen/update #42668 with `Fixes #42665` in the PR description, satisfying repository policy.
+
+### IndicVoiceBench incoming PR #48 review
+- Checked contributor ShashankS1011's updated head `38a963f5ef829bcce4f1698fbe4eb439cca2f076` locally on branch `bn-en-fixture`.
+- Local validation on that exact head: **16 tests passed**, Ruff check passed, Ruff format check passed.
+- Submitted a second **REQUEST_CHANGES** review: https://github.com/biswal-prem-5677/indicvoicebench/pull/48
+- Remaining blocker: `validate_record()` returns an `EvaluationRecord` containing only six required fields and silently discards the optional `metadata` object, despite the fixture documenting metadata preservation. The test asserts metadata on the raw input row but not on the returned record. Requested that the contributor either preserve metadata in the record model/validator and assert it in tests, or explicitly narrow the documented contract. CI is `action_required`, not a code-test failure; maintainer authorization is needed for a fresh run.
+- No changes were pushed to the contributor's branch.
+
+### PR CI and review follow-ups
+- SpeechBrain #3174: posted a request for maintainer authorization of the three pending workflows and human review: https://github.com/speechbrain/speechbrain/pull/3174#issuecomment-8118158909
+- Ray #69434: posted a request for maintainers to confirm the expected CI trigger because no pull_request workflow runs are attached to the current head, and to review the PR: https://github.com/ray-project/ray/pull/69434#issuecomment-8118170583
+- PyTorch #211177: existing request for maintainer workflow approval remains outstanding; no duplicate comment posted. The `@pytorchbot label` request is not confirmed as applied.
+- PyTorch #211249: existing request for workflow authorization remains outstanding. Dr. CI's infrastructure SEV #210248 is external to the patch.
+- SGLang #61321: existing maintainer `/tag-and-rerun-ci` request remains outstanding; contributor-only `/rerun-test` permission failure was not retried.
+- DeepEval #4254 and #4370: Core/Metrics failures still match the known base-branch failures; no code-specific regression demonstrated. Do not claim CI green.
+- IndicVoiceBench #24: CodeQL and CI green; independent human review pending.
+- IndicVoiceBench #46: CI green; domain-owner verification of citations, licensing/access wording and protocol scope remains pending.
+- ForgeHand #24–26 and Freelancer Escrow DApp #4–5: no current pull_request workflow runs were returned for their heads; no new CI success is claimed. ForgeHand human review/environment protection remain external blockers.
+
+### New contribution ownership checks
+- PyTorch issue #208022 remains open and assigned to `justinchuby`. Although the maintainer said a PR is welcome, do not start a competing implementation unless the assignee/maintainer confirms ownership is available.
+- SGLang issue #62105 remains open; another contributor `Esoteriikos` has publicly claimed the streaming routed-experts fix. Do not duplicate the implementation.
+- Microsoft Agent Framework discussion #10891: maintainer clarified that in 0.3.21 `prior_attempts` is an entity-path lookup, not an ID lookup or tenant ACL; use two disposable `SELVEDGE_DB` paths for isolation. `log_change` is non-idempotent in this release. No runtime test has been executed; keep this as an evidence-backed test plan, not a verified result.
+- LlamaIndex discussion #25161: participant reran the negative-control example and confirmed that `requires=[]` can make a missing dependency appear disconnected; inventory completeness must be checked independently. The structured dependency-path/source-version gap remains open.
+- DeepEval discussion #4041: author confirmed fresh-ID re-add works but explicitly left same-key reuse across generations untested. The next meaningful experiment is generation-A queued write → delete → same-key generation-B re-add with distinct value → release A → verify B survives. No runtime result is claimed by us.
+
+### Inbox-derived work status
+- 25 substantive Discussion replies from 27 December remain posted and recorded; maintainer acceptance and badge credit are not assumed.
+- Two account security alerts for the user's self-created `dinvela` token and EasyCLA authorization were confirmed by the user and are closed as intentional.
