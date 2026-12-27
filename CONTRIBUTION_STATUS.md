@@ -2060,3 +2060,24 @@ Counting rule: only merged fixes or issues closed with a verified completed outc
 - Do not rerun workflows that require maintainer authorization or repository write permission.
 - Do not describe baseline-failing CI as green; preserve the exact failing test names and base SHA.
 - Do not count bot review confidence, a posted label command, or a pending workflow as maintainer approval.
+
+
+## Inbox reconciliation addendum - 2026-12-27
+
+### Newly confirmed Agentest merges
+- [#1479](https://github.com/srpadmanabhuni/agentest/pull/1479) — merged 2026-12-27 06:17:42 UTC. Eight CI checks were green; maintainer review was approved. This is the eighth confirmed Agentest PR authored by `biswal-prem-5677`.
+- [#1452](https://github.com/srpadmanabhuni/agentest/pull/1452) — merged 2026-12-27 04:30:46 UTC after the changelog and trace-pair helper findings were addressed.
+- [#1333](https://github.com/srpadmanabhuni/agentest/pull/1333) is **not** the user's contribution; its author is `tondad80-dev`. It must not be included in the user's merged count or contribution list.
+
+### New actionable maintainer/community feedback
+- **LangChain issue #42665** — maintainer explicitly invited the user to proceed with the multilingual BM25 tokenizer fix and said the assignment could go to the user. New requirement: keep Latin runs whole when tokenization switches from CJK to non-CJK; regression example `_tokens("查询milestone") == ["查询", "milestone"]`. Maintainer reported 92.2% top-5 needed-tool coverage for the boundary-aware approach vs 92.0% for splitting the entire mixed run into pairs on 500 Chinese requests; prefixed English tool-name queries were 96.2% vs 91.8%. Existing PR #42668 was read but not run; do not duplicate its behavior. Next step is to implement the boundary-aware variant on the existing local LangChain branch, add the mixed-script regression, and run focused tests before opening/updating a PR.
+- **SGLang issue #62105** — a different contributor, `Esoteriikos`, said they will take the streaming `sglext.routed_experts` fix. They plan deterministic 0→1 and 1→0 CPU fixture cases and missing-index-0 payload coverage. Do not duplicate the implementation; monitor the issue/PR and contribute only distinct review/test value.
+- **DeepEval discussion #4041** — the author tried the fresh-ID re-add control and confirmed stale writes were discarded, but same-key reuse across generations remains untested. Suggested test: queue generation-A write, delete, re-add distinct generation-B value, release A, and verify B survives; missing job receipt is inconclusive.
+- **IndicVoiceBench discussion #49** — reviewer identified that `validate_record` currently copies only six required fields and drops `metadata.code_switch_languages`. Add a record-level metadata-preservation regression before considering the code-switching proposal implemented. Suggested convention: absent list means not checked; empty list means checked and no switches; `bn` and `en` remain separate BCP 47 tags.
+- **IndicVoiceBench PR #48** — contributor ShashankS1011 requested review on the synthetic Bengali/English fixture. Its CI email reported all jobs failed; inspect the exact failure and review the PR rather than treating it as a routine green check.
+- **PyTorch issue #208022** — maintainer Justin Chu explicitly invited a PR for the complex-tensor `VerificationInfo.from_tensors` wrong-diff/crash issue. This is a new potential contribution, separate from PR #211249; inspect current upstream state before starting.
+- **Microsoft Agent Framework discussion #10891** — maintainer confirmed the restart/recall distinction and clarified `prior_attempts` is an entity-path lookup in 0.3.21, not an ID lookup or tenant ACL. The test should match event ID/reason/reconsideration condition and use two disposable `SELVEDGE_DB` paths; `log_change` is non-idempotent in this release.
+- **LlamaIndex discussion #25161** — participant reran the dependency-graph/MCP example and said the missing-edge case caught a subtlety; this is useful external validation of the proposed negative control.
+
+### Snapshot correction
+- The prior README update temporarily counted Agentest #1333 as the user's merge. This was corrected after verifying its author. The current total remains **21 merged PRs**, with **8 Agentest merges**; #1479 is included and #1333 is excluded.
