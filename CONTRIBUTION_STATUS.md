@@ -1974,3 +1974,11 @@ No new PR, issue claim, or discussion post was created in this pass. All updates
 - LangChain #40935 has prior competing PRs #40978/#41626 and a contributor awaiting maintainer approval; do not duplicate.
 - SGLang #62107 already has open PR #62108; do not duplicate.
 - SGLang #62106 says it is fixed by PR #39298; do not duplicate.
+
+
+### PyTorch issue #211247 — DCP overwrite guard across metadata layouts
+- Issue: https://github.com/pytorch/pytorch/issues/211247
+- Posted a source-backed technical comment: https://github.com/pytorch/pytorch/issues/211247#issuecomment-8116128879
+- Inspected current `torch/distributed/checkpoint/filesystem.py`: `_metadata_exists()` checks only `.metadata` when `use_collectives=True`, or `__0.metadata` when `use_collectives=False`. Consequently, a completed checkpoint written in the other mode is invisible to the `overwrite=False` guard even though shard names can be reused.
+- Proposed keeping mode-specific read/write metadata selection unchanged while making the no-overwrite guard path-wide across both completed-checkpoint markers before shard writes. Recommended regression tests for both mode transitions, same-mode control, no shard/metadata mutation after refusal, and loading the original tensors afterward.
+- GitHub accepted the comment (ID 8116128879). No PR opened and no issue ownership claimed; wait for maintainer response before implementing.
