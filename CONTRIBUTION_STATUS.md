@@ -2081,3 +2081,16 @@ Counting rule: only merged fixes or issues closed with a verified completed outc
 
 ### Snapshot correction
 - The prior README update temporarily counted Agentest #1333 as the user's merge. This was corrected after verifying its author. The current total remains **21 merged PRs**, with **8 Agentest merges**; #1479 is included and #1333 is excluded.
+
+
+### Additional inbox checks - 2026-12-27
+- GitHub authored-PR search currently returns **14 open PRs**. Dependabot PRs #13, #15 and #18 in Vaidya-Sakhi-AI are bot-authored and are not included in that count; all three current heads have successful `validate` and `e2e` workflows.
+- IndicVoiceBench PR [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48) — contributor ShashankS1011 pushed the requested schema/layout and formatting changes and asked for a second review. Current CI is `action_required` (not a test failure). Manual source inspection confirms `validate_record()` currently constructs an `EvaluationRecord` from only six required fields and discards metadata. The new fixture test checks metadata on the raw input row, not on the returned validated record. This remains a real contract gap to resolve before merge.
+- IndicVoiceBench PR [#24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24) — no substantive review findings; Copilot review requests failed for insufficient quota. Security scan setup notice is informational, not a finding.
+- IndicVoiceBench PR [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46) — manual source links were supplied in the PR conversation. Copilot's latest note still asks for domain-owner confirmation on research-positioning, licensing/access wording and protocol scope; this is not a maintainer approval or a code failure.
+- PyTorch PR [#211249](https://github.com/pytorch/pytorch/pull/211249) — Dr. CI reported active infrastructure SEV [#210248](https://github.com/pytorch/pytorch/issues/210248) for GitHub 429/SSL checkout errors. Treat this as an external CI incident, not a code-specific failure.
+- DeepEval discussion [#4360](https://github.com/confident-ai/deepeval/discussions/4360) — participant asked that the existing Arabic RAG metric-breakdown answer be marked as the answer if it was useful.
+- DeepSeek Harness discussion [#16689](https://github.com/deepseek-ai/deepseek-harness/discussions/16689) — a source-based answer was posted explaining the trailing literal `\\n` bytes in the Desktop profile manifest and asks the reporter to mark it as the answer if resolved. The source inspection was explicitly not a runtime reproduction.
+- DeepSeek Harness discussion [#16686](https://github.com/deepseek-ai/deepseek-harness/discussions/16686) — a third-party request-side plugin was published; it preserves stored session bytes and sanitizes model-visible outgoing text. This is a community workaround, not an upstream fix.
+- LlamaIndex discussion [#25161](https://github.com/run-llama/llama_index/discussions/25161) — the participant's rerun confirmed the missing-edge negative-control concern and identified a further structured dependency-path/provenance gap.
+- The GitHub notification inbox contained a large duplicate SGLang CI cluster for the closed #61094 branch. The notifications say `No jobs were run`; they are not evidence that the patch's tests failed. #61094 remains closed as superseded.
