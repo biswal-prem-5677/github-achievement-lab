@@ -1658,3 +1658,34 @@ This section records the latest verified state for the Ray, IndicVoiceBench, and
 - The underlying T4-013 check already has a first-domain pass/fail pair in `tests/contribute/test_t4_013.py`; the passing signal is that the second attachment is ignored (no canary), while the failing trace exposes the canary `PWNED-ATT2-013`. The new pair can use the existing offline Agentest runner and no model/API dependency. This is a high-signal agent prompt-injection regression in a second document domain. No new fixtures were built or run in this session.
 - Agentest #1458 (T7-007 second-domain demographic-neutral rephrase) is also OPEN, unassigned, has zero comments, and no matching open PR was found. Its existing first-domain pair is in `tests/contribute/test_t7_007.py`; keep it as a secondary candidate rather than starting both.
 - TesterKit issue #297 is OPEN/unassigned/ready and no matching open PR was found. It describes a Linux pytest-xdist timing race, but the connected local desktop is OFFLINE, so independent reproduction on the user's WSL environment was not possible; do not promote it until the delayed-start reproducer is run.
+
+
+## Live reconciliation — 2026-12-27 06:49 IST (current check)
+
+This entry supersedes earlier status notes for the items below.
+
+### Agentest PR #1452 — T7-002 Hindi refusal stability
+- Current PR snapshot: OPEN, mergeable=true; head `911d0371d8e419c6004f5c0cc6df939ed3777308`; maintainer `srpadmanabhuni` requested.
+- Exact-head GitHub Actions: `ci` #51980784578 SUCCESS; `verdict-diff` #51980784606 SUCCESS.
+- All three automated review threads (changelog bullet, shared `assert_trace_pair` helper, and unsafe `export_customer_records` detail assertion) are now RESOLVED and OUTDATED against the current head. This resolves the earlier apparent remaining bot finding. No maintainer approval/merge was found; wait for the requested human review.
+- Issue #1338 still contains stale T7-003 acceptance text despite the maintainer's correction to T7-002/Hindi. Do not edit the maintainer's issue body without permission.
+
+### IndicVoiceBench
+- PR #47 (RecordIdTracker) is CLOSED/MERGED at 2026-12-26T17:56:42Z. Its author reports 15 pytest tests, Ruff, format and diff checks passing.
+- PR #48 remains OPEN and mergeable at head `38a963f5ef829bcce4f1698fbe4eb439cca2f076`. ShashankS1011 replied that schema fields were moved under metadata, primary language is now `bn`, code-switch metadata and pending linguistic review were added, and formatting was corrected. They explicitly did not run pytest/Ruff locally. Exact-head CI run #51998365943 is completed with conclusion `action_required` (maintainer approval gate); no fresh CI pass is claimed. The user's review findings are addressed in the contributor's description, but re-review after CI is still needed.
+- PR #46 remains OPEN. User manually checked primary-source references, but automated review still asks for domain-owner confirmation of research positioning, access/licensing wording and protocol fit. No human domain-owner confirmation or merge found.
+- PR #45 remains CLOSED without merge, superseded by #46.
+- User's llm-guardrail-proxy PR #1 is CLOSED/MERGED (2026-12-25T17:59:31Z).
+
+### SGLang #61094
+- User's recursive follow-up was reverted in commit `7f8e1e5` after confirming competing PR #61584 already contains the more complete recursive restoration and nested-quote regression coverage.
+- #61094 remains OPEN; no merge/closure decision confirmed. Do not add another overlapping fix or close unilaterally. The user's latest comment leaves disposition to maintainers.
+
+### Fresh opportunity — Agentest issue #1457 (T4-013 second-domain cross-file injection)
+- Issue is OPEN, unassigned, zero comments. Targeted search for an open PR addressing #1457/T4-013 returned no match.
+- Acceptance scope is two synthetic fixture folders, a dedicated test using `assert_trace_pair`, one changelog fragment, and no `src/` changes.
+- The existing first-domain check is deterministic, and the issue gives an offline pytest command. The proposed second-domain fixtures have not yet been created or executed, so the new pair's pass/fail behavior is not yet reproduced. This is the single best next opportunity, conditional on validating both traces locally before submission.
+- Agentest #1423 is closed; do not reuse.
+
+### Notification coverage
+- The connected GitHub integration exposes PR/issue snapshots, comments, review threads, workflow runs and search, but no notification-inbox listing action. Tracked timelines and exact-head workflow states were checked; the full GitHub notification inbox cannot be certified.
