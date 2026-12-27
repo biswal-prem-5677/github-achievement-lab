@@ -1982,3 +1982,12 @@ No new PR, issue claim, or discussion post was created in this pass. All updates
 - Inspected current `torch/distributed/checkpoint/filesystem.py`: `_metadata_exists()` checks only `.metadata` when `use_collectives=True`, or `__0.metadata` when `use_collectives=False`. Consequently, a completed checkpoint written in the other mode is invisible to the `overwrite=False` guard even though shard names can be reused.
 - Proposed keeping mode-specific read/write metadata selection unchanged while making the no-overwrite guard path-wide across both completed-checkpoint markers before shard writes. Recommended regression tests for both mode transitions, same-mode control, no shard/metadata mutation after refusal, and loading the original tensors afterward.
 - GitHub accepted the comment (ID 8116128879). No PR opened and no issue ownership claimed; wait for maintainer response before implementing.
+
+
+### Microsoft AutoGen — validated patch, no PR possible
+- Repository: https://github.com/microsoft/autogen (confirmed archived/read-only).
+- Issue #8448 had no competing PR or active claimant. A reference fix was prepared in fork branch https://github.com/biswal-prem-5677/autogen/tree/fix/cache-tool-choice-key (commit `[HEAD]`) to include `tool_choice` in both chat-cache paths and normalize Tool instances to their schemas.
+- Focused cache test module: 29 passed. Ruff check, Ruff format, and `git diff --check` passed.
+- PR creation was rejected because the upstream repository is archived. No PR was created and no contribution is counted.
+- Issue #8446 was screened but not implemented because the archived repository has no submission path.
+- The local sparse checkout and its temporary virtual environment were removed after preserving the validated branch on the user's fork.
