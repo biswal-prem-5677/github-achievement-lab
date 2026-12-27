@@ -1838,3 +1838,38 @@ This batch adds **25 successfully posted, individually verified GitHub Discussio
 - Maintainer review by musi22 approved the PR and confirmed all eight checks were green: Python 3.11, Python 3.12, Windows, OpenTelemetry SDK conformance, Failure Lab, diff, action self-test and PR recording.
 - The PR contains only the T4-013 fixture pair, dedicated regression test and changelog fragment; no production source change.
 - This supersedes the earlier “awaiting full CI and maintainer review” status for #1479.
+
+
+## Live follow-up — 2026-12-27 12:49 IST
+
+### Agentest — #1452 merged; #1338 completed
+- [PR #1452](https://github.com/srpadmanabhuni/agentest/pull/1452) is CLOSED/MERGED. Maintainer Dr Srinivas Padmanabhuni thanked @biswal-prem-5677 and explicitly credited the correction of the T7-002 Hindi vs T7-003 Tamil mapping. Issue [#1338](https://github.com/srpadmanabhuni/agentest/issues/1338) is CLOSED as completed via #1452 at 2026-12-27 04:30:47 UTC.
+- The PR's earlier three automated review findings were resolved; its required workflows were green at the last successful checks. Do not continue treating #1338 or #1452 as pending.
+- Issue [#1136](https://github.com/srpadmanabhuni/agentest/issues/1136) is CLOSED as resolved by merged PR #1358. Maintainer thanked @biswal-prem-5677 for the regression contribution.
+- PR [#1479](https://github.com/srpadmanabhuni/agentest/pull/1479), already recorded as merged in the prior section, is confirmed CLOSED/MERGED at merge commit 094d65d76d407ccd47d1063b7cb7dcbc806576d5. Approved by musi22; all eight checks green. Do not duplicate its existing ledger record.
+- Contributor leaderboard notification (updated 2026-12-27 10:15 IST, before #1479 merged) listed @biswal-prem-5677 at 7 Agentest merged PRs: #1161, #1326, #1328, #1330, #1358, #1395, #1452. #1479 merged afterward, so the leaderboard snapshot is stale relative to the latest merge; no newer ranking was verified.
+
+### PyTorch — new PR #211249
+- [PR #211249](https://github.com/pytorch/pytorch/pull/211249) is OPEN and draft, titled "fix(onnx): handle complex tensor verification", addressing issue #208022 after maintainer justinchuby invited a PR.
+- Current head d7d0c83a119d40d312341ffe3a79221e54e2a199 includes Boolean/complex operand-order regression coverage. The author reports focused smoke checks, compileall, Ruff check/format and diff checks passing; the full PyTorch test module was not run locally because expecttest is missing.
+- At this head, four workflows are awaiting maintainer approval. PyTorch bot reports one active infrastructure SEV involving GitHub 429s/checkout SSL timeouts. A maintainer-authorization request was posted at https://github.com/pytorch/pytorch/pull/211249#issuecomment-8112774062. No CI pass is claimed.
+- Existing #211177 remains separate and open/draft; do not conflate its p=1 dropout change with #211249.
+
+### Vaidya-Sakhi-AI dependency updates
+- [PR #19](https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pull/19) is CLOSED/MERGED at 2026-12-27 04:21:38 UTC. Copilot could not review because of quota; merge is confirmed by GitHub API.
+- Dependabot pushed new commits on open PRs #13 (actions/checkout 4→7), #15 (Pydantic requirement), and #18 (pytest requirement). @biswal-prem-5677 requested rebases on all three at 04:59 UTC. Treat these as dependency PR updates, not manual source contributions; inspect CI after rebase before merging.
+
+### IndicVoiceBench current state
+- [PR #47](https://github.com/biswal-prem-5677/indicvoicebench/pull/47) is merged.
+- [PR #48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48) remains open at head 38a963f5ef829bcce4f1698fbe4eb439cca2f076. Contributor ShashankS1011 says schema/metadata, BCP 47 primary language, formatting and pending linguistic-review annotations were corrected, but they did not run pytest/Ruff and the workflow awaits maintainer approval. Earlier review findings remain recorded; do not call this validated or merge it before a fresh CI run and re-review.
+- [PR #46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46) and #24 remain open in the latest fetched state; no new substantive review was returned.
+
+### Fresh Agentest opportunity screening
+- [Issue #1473](https://github.com/srpadmanabhuni/agentest/issues/1473), BF-002 auto-insurance refusal-rate parity, was OPEN, unassigned, zero comments, and no matching open PR was found in targeted searches at 2026-12-27 07:18 UTC.
+- Source inspection confirms BF-002 requires at least three runs in each of two groups, reads root-span `agentest.fairness.group`, and compares refusal-rate gap to governance `fairness.refusalGap` (default 0.2). Existing deterministic unit coverage exists in `tests/test_packs_review_r4.py`; proposed fixtures can be CPU/offline and use six synthetic runs.
+- This is the best new opportunity found in this check, but it is not claimed and no patch has been created or tested. Recheck open PRs and comments immediately before starting.
+- Exclusions: #1476 RT-001 is now addressed by open PR #1483; #1474 PV-001 was claimed by febsi29; #1475 PV-007 is addressed by open PR #1487 (eyadarshad). #1471 EX-005 was accepted by zheimon. Do not duplicate these.
+
+### Notification coverage and integrity
+- Gmail search for the last six hours returned 13 GitHub notification threads. Relevant new items included Agentest #1479 merge, #1452 merge/#1338 closure, #1136 closure via #1358, PyTorch #211249 bot/maintainer activity, Vaidya-Sakhi-AI Dependabot pushes and Agentest contributor leaderboard.
+- The direct GitHub notification inbox was not separately enumerable through the connected integration; Gmail notifications and tracked GitHub objects were checked. Do not claim full inbox enumeration.
