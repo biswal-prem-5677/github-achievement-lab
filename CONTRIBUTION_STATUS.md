@@ -1991,3 +1991,17 @@ No new PR, issue claim, or discussion post was created in this pass. All updates
 - PR creation was rejected because the upstream repository is archived. No PR was created and no contribution is counted.
 - Issue #8446 was screened but not implemented because the archived repository has no submission path.
 - Cleanup was initiated, but the remote desktop disconnected before completion; local removal is unverified and must be checked on reconnect. The validated branch remains on the user's fork.
+
+
+## Live reconciliation — 2026-12-27 (PR disposition and CI blockers)
+
+- SGLang PR #61094: closed without merge on 27 December 2026 after confirming that contributor PR #61584 already implements the same #60422 fix with more complete recursive placeholder restoration and regression coverage. The close comment explains the superseding work: https://github.com/sgl-project/sglang/pull/61094#issuecomment-8116698054. This is a duplicate-avoidance disposition, not a merged fix and not an issue resolution; #60422 remains open pending the maintainer's chosen PR.
+- PyTorch PR #211177: posted the repository's documented bot command `@pytorchbot label "topic: not user facing"` after the bot requested a release-note classification. The comment is visible at https://github.com/pytorch/pytorch/pull/211177#issuecomment-8116700810; the label has not yet been confirmed as applied. CI workflows still await maintainer approval.
+- PyTorch PR #211249: latest timeline still shows four workflows awaiting approval. The contributor's follow-up documents additional Boolean/complex operand-order regression coverage and focused smoke/static checks; the full PyTorch test module remains unrun locally because `expecttest` is unavailable. No CI pass or merge is claimed.
+- Ray PR #69434: latest review bot found no actionable code-review comments; human review and full CI remain pending.
+- DeepEval PR #4370: Greptile reported no actionable issues and said the change appears safe to merge, but the focused pytest module could not be collected locally because `opentelemetry.sdk` is missing. No full test pass or merge is claimed.
+- DeepEval PR #4254: Greptile confidence 5/5; the contributor's prior base-commit comparison found two failing tests also fail on the base commit and do not touch the changed files. Focused local tests were previously recorded as 21 passed. No maintainer merge or issue closure is confirmed.
+- SpeechBrain PR #3174: remains open; five focused tests and static checks were previously recorded as passing. Human review and maintainer-gated workflows remain pending.
+- Desktop Commander device was offline at this reconciliation, so no local checkout, rebase, or fresh test run was performed.
+
+Counting rule: only merged fixes or issues closed with a verified completed outcome count as resolved. PRs awaiting maintainer approval/review, bot commands awaiting confirmation, and duplicate PRs closed without merge are tracked separately and are not counted as accepted fixes.
