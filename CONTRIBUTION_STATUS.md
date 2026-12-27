@@ -1934,3 +1934,27 @@ This batch adds **25 successfully posted, individually verified GitHub Discussio
 - Ray issue [#69426](https://github.com/ray-project/ray/issues/69426) is already addressed by another contributor's open PR [#69427](https://github.com/ray-project/ray/pull/69427); no competing implementation was started.
 - Agentest issue [#1324](https://github.com/srpadmanabhuni/agentest/issues/1324) remains a schema/docs decision, not an implementation task yet. The maintainer accepted the proposed Agentest-owned enum contract in principle and said they would review it for schema/docs before wiring reader semantics. No follow-up implementation branch or PR had been started at the time of the latest prior-work retrieval.
 - Agentest issue [#1132](https://github.com/srpadmanabhuni/agentest/issues/1132): a docs-first follow-up is preferable to name-based read-only heuristics. Current `docs/new-tests/b8.md` documents `tools.json`; the programmatic `record(..., tools=...)` and `rec.check(tools=...)` entry points remain less discoverable in the Google ADK guide. An attempted comment through the connected GitHub integration returned 403 (not posted); no contribution is claimed.
+
+
+## Live reconciliation — 2026-12-27 (GitHub follow-up)
+
+### DeepEval — PR #4370 / issue #4348
+- PR remains OPEN at head `7cae15f648ccd00f1cd872c1dd7806e8e1e60b08`; no maintainer review or merge confirmed.
+- Latest exact-head CI: title check, lint, Confident tests, and integration/provider matrix passed. Py Metrics Tests and Py Core Tests failed. Metrics failure is in unrelated `tests/test_metrics/test_eval_mode_shared.py::test_every_system_one_metric_uses_its_system_one_model` (expected no System One metrics, found three). Core failure is in unrelated SQLite warning-output assertion, where Rich wraps `disk I/O error` across lines. These are observed failures; no base-branch comparison has been run, so do not label them confirmed baseline failures.
+- Greptile review reports no actionable code issue but did not run tests; Copilot review was quota-blocked. Do not describe CI as green.
+- Duplicate/overlap scan for issue #4348 found two other open PRs, #4361 and #4349. Keep our narrower, differential-tested implementation distinct; do not add another implementation or modify the branch to overlap their broader algorithm without maintainer direction.
+- Existing local evidence remains: 20,000 randomized differential cases matched the original function; Ruff/Black/compile/diff checks passed. Full local pytest collection was blocked by missing `opentelemetry.sdk`.
+
+### LangChain — multilingual BM25 issue #42665
+- The user has already posted one substantive issue comment proposing Unicode letter/mark/number token preservation, Arabic whitespace-token handling, CJK adjacent bigrams, and regression tests while preserving ASCII camel-case splitting.
+- No maintainer reply or assignment is present in the fetched issue timeline. No new PR was opened.
+- Related PR #42588 by another contributor is closed without merge because it lacked an approved issue link; its patch only preserves non-ASCII alphabetic runs and does not implement CJK bigrams. Repository policy requires maintainer approval/assignment before a PR. Do not reopen or submit until the issue is approved and assigned.
+- LangChain #42639 is already claimed by multiple contributors and has a closed implementation PR #42641; #42662 is explicitly claimed by its reporter. Do not duplicate either.
+
+### DeepEval opportunity screen
+- #3777 already has multiple open fix PRs (#3783, #3784, #3868, #4053) and an unresolved policy choice (clamp vs reject); no competing implementation started.
+- #3729 already has open PRs #3738 and #4070; issue discussion documents remaining parse-path gaps, but the core fix is already owned. No duplicate patch started.
+- #843 has a new contributor claim and open PR #4392; no duplicate work started.
+- #4348 is already covered above; no additional issue comment or PR was posted in this reconciliation.
+
+No new PR, issue claim, or discussion post was created in this pass. All updates above are based on fetched GitHub issue/PR timelines and exact-head workflow logs.
