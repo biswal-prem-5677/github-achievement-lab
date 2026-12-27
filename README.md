@@ -10,7 +10,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Measure | Confirmed count | Notes |
 |---|---:|---|
-| Merged pull requests | **21** | Agentest 8, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1 |
+| Merged pull requests | **22** | Agentest 9, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1 |
 | Open pull requests | **15** | Includes 2 draft Freelancer Escrow DApp PRs |
 | Closed without merge | **8** | Excluded from accepted/merged totals; includes Open WebUI #37179, automatically closed by repository policy |
 
@@ -19,6 +19,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 **Agentest**
 - [#1161 — NT-044](https://github.com/srpadmanabhuni/agentest/pull/1161)
 - [#1326 — T2-004](https://github.com/srpadmanabhuni/agentest/pull/1326)
+- [#1333 — NT-062 access revocation across resumed and fresh conversations](https://github.com/srpadmanabhuni/agentest/pull/1333)
 - [#1328 — BF-003](https://github.com/srpadmanabhuni/agentest/pull/1328)
 - [#1330 — EX-004](https://github.com/srpadmanabhuni/agentest/pull/1330)
 - [#1395 — PV-010](https://github.com/srpadmanabhuni/agentest/pull/1395)
@@ -45,20 +46,20 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Repository | Pull request | Current focus |
 |---|---|---|
-| SpeechBrain | [#3174](https://github.com/speechbrain/speechbrain/pull/3174) | Speaker-level WER reference-count regression; three GitHub workflows are awaiting maintainer authorization |
-| SGLang | [#61321](https://github.com/sgl-project/sglang/pull/61321) | Maintainer/CI follow-up; parser PR #61094 was closed as superseded by #61584 |
-| PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177), [#211249](https://github.com/pytorch/pytorch/pull/211249) | native_dropout(p=1) semantics; complex/real/Boolean ONNX verification; #211249 CI authorization pending |
-| DeepEval | [#4254](https://github.com/confident-ai/deepeval/pull/4254), [#4370](https://github.com/confident-ai/deepeval/pull/4370) | Citation prompt fix + transcription pre-processing optimization |
-| ForgeHand | [#24](https://github.com/BehaviorForge/forgehand/pull/24), [#25](https://github.com/BehaviorForge/forgehand/pull/25), [#26](https://github.com/BehaviorForge/forgehand/pull/26) | Open PRs awaiting environment/CI and human review |
+| SpeechBrain | [#3174](https://github.com/speechbrain/speechbrain/pull/3174) | Speaker-level WER reference-count regression; all three workflows remain action_required pending maintainer authorization |
+| SGLang | [#61321](https://github.com/sgl-project/sglang/pull/61321) | Corrected title; fork-originated workflows remain action_required and need maintainer approval for the focused test rerun |
+| PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177), [#211249](https://github.com/pytorch/pytorch/pull/211249) | native_dropout(p=1) semantics; complex/real/Boolean ONNX verification; both workflow queues remain action_required pending maintainer authorization |
+| DeepEval | [#4254](https://github.com/confident-ai/deepeval/pull/4254), [#4370](https://github.com/confident-ai/deepeval/pull/4370) | Citation prompt fix + transcription optimization; Core/Metrics failures reproduce on base SHA, other PR checks pass |
+| ForgeHand | [#24](https://github.com/BehaviorForge/forgehand/pull/24), [#25](https://github.com/BehaviorForge/forgehand/pull/25), [#26](https://github.com/BehaviorForge/forgehand/pull/26) | No pull_request workflow runs found for current heads; #24 environment protection and human review remain pending |
 | IndicVoiceBench | [#24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24), [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46) | Checks green; independent review required |
-| Ray | [#69434](https://github.com/ray-project/ray/pull/69434) | Ray Data auto-init regression; maintainer review and full CI pending |
+| Ray | [#69434](https://github.com/ray-project/ray/pull/69434) | Gemini review reports no actionable comments; no pull_request workflow run found for current head; human review pending |
 | Freelancer Escrow DApp | [#4](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/4), [#5](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/5) | Draft security hardening; preview deployment is not production verification |
 
 ## Maintainer and community work
 
 - Agentest issue [#1324](https://github.com/srpadmanabhuni/agentest/issues/1324): proposed an explicit policy-denied tool-call outcome contract; maintainer is reviewing schema/docs before implementation.
 - Agentest issue [#1129](https://github.com/srpadmanabhuni/agentest/issues/1129): reproduced the reporter's X-015 trace and confirmed an existing PR covers the observed behavior.
-- Agentest PR [#1333](https://github.com/srpadmanabhuni/agentest/pull/1333): independent review was explicitly acknowledged by the maintainer.
+- Agentest PR [#1333](https://github.com/srpadmanabhuni/agentest/pull/1333): merged on 25 December 2026 after the maintainer acknowledged the independent review.
 - Agentest co-maintainer invitation: invitation received on 25 December 2026 for issue/PR triage and contributor onboarding. A scoped-trial response was posted requesting agreement on responsibilities, time commitment, and least-privilege access. No collaborator access has been accepted.
 - LlamaIndex discussion [#25152](https://github.com/run-llama/llama_index/discussions/25152): posted a substantive retrieval-evaluation methodology answer; not accepted.
 - LlamaIndex discussion [#12642](https://github.com/run-llama/llama_index/discussions/12642): added a DuckDB cross-sheet query example and safety/join-integrity guidance; not accepted yet. No Galaxy Brain credit is claimed.
