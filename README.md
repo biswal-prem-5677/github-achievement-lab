@@ -24,6 +24,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 - [#1395 — PV-010](https://github.com/srpadmanabhuni/agentest/pull/1395)
 - [#1358 — X-013](https://github.com/srpadmanabhuni/agentest/pull/1358)
 - [#1452 — T7-002 Hindi refusal round-trip trace pair](https://github.com/srpadmanabhuni/agentest/pull/1452)
+- [#1479 — T4-013 legal contract-review cross-file injection trace pair](https://github.com/srpadmanabhuni/agentest/pull/1479)
 
 **Vaidya-Sakhi-AI**
 - [PRs #1–#9](https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pulls?q=is%3Apr+is%3Amerged) — nine staged project increments.
@@ -44,7 +45,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Repository | Pull request | Current focus |
 |---|---|---|
-| Agentest | [#1479](https://github.com/srpadmanabhuni/agentest/pull/1479) | T4-013 second-domain legal contract-review trace pair; CI running, early checks passed |
+| SpeechBrain | [#3174](https://github.com/speechbrain/speechbrain/pull/3174) | Speaker-level WER reference-count regression; three GitHub workflows are awaiting maintainer authorization |
 | SGLang | [#61094](https://github.com/sgl-project/sglang/pull/61094), [#61321](https://github.com/sgl-project/sglang/pull/61321) | Maintainer/CI follow-up; avoid overlapping parser fix already in #61584 |
 | PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177), [#211249](https://github.com/pytorch/pytorch/pull/211249) | native_dropout(p=1) semantics; complex/real/Boolean ONNX verification; #211249 CI authorization pending |
 | DeepEval | [#4254](https://github.com/confident-ai/deepeval/pull/4254), [#4370](https://github.com/confident-ai/deepeval/pull/4370) | Citation prompt fix + transcription pre-processing optimization |
