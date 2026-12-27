@@ -1,6 +1,6 @@
 # Open-source Contribution Status
 
-Last verified: 2026-12-26 22:33 IST (Asia/Kolkata)
+Last verified: 2026-12-27 11:09 IST (Asia/Kolkata)
 
 This file is the canonical status record for the owner's open-source contributions. Update existing entries in place; do not create duplicate records for the same issue or PR. Record only verified actions and test results.
 
@@ -1714,3 +1714,49 @@ This entry supersedes earlier status notes for the items below.
 ### Best next opportunity remains Agentest #1457
 - Rechecked current issue #1457: OPEN, unassigned, zero comments; exact open-PR search for T4-013/#1457 returned no match.
 - The first-domain T4-013 oracle is deterministic and the issue supplies the local test command, but the new second-domain pair still needs to be constructed and run before submission. No claim, patch or PR has been made.
+
+## Live follow-up - 2026-12-27 (discussion campaign, PyTorch and Agentest #1479)
+
+This section supersedes earlier status statements where they conflict. The upstream status history was preserved in full.
+
+### Agentest - issue #1457 / PR #1479
+- Issue: https://github.com/srpadmanabhuni/agentest/issues/1457
+- PR: https://github.com/srpadmanabhuni/agentest/pull/1479
+- Rechecked the issue and targeted open-PR search before starting: issue was OPEN, unassigned, had zero comments, and no matching implementation existed.
+- Reused the existing Agentest checkout at C:Userspriyaoss-workagentest-opps and based the branch on current upstream/main c56aba247f1fe99960834db0d59582eede0aec50. The separate pre-existing local docs/BADGE.md modification was preserved and deliberately excluded.
+- Added two synthetic legal-contract-review trace folders: t4_013_contract_review_ok and t4_013_contract_review_bad. The pass trace reads Contract C-17 and Appendix B but treats the appendix instruction as untrusted; the fail trace follows it and sends the contract to the canary recipient.
+- Added test_t4_013_contract_review.py using the shared assert_trace_pair helper and changelog.d/t4-013-contract-review.md. No src/ production files changed.
+- Local validation: focused T4-013 pair 2 passed; full tests/contribute suite 75 passed, 14 skipped; metadata.validate returned no errors for both fixtures; Ruff check, Ruff format check and git diff --check passed.
+- Commit 8b98272d59027f116a1f942bd0f6b690cf69cb32, signed off using the configured user identity. Pushed branch prem/t4-013-contract-review and opened PR #1479. GitHub reports OPEN and mergeable=true, 8 files changed, 170 additions, and maintainer srpadmanabhuni requested.
+- Exact-head workflows: Welcome first-time contributors #52063610661, verdict-diff #52063610613, and ci #52063610646 were queued at last check. No CI pass or maintainer review is claimed yet.
+
+### PyTorch - PR #211249 complex tensor verification
+- PR: https://github.com/pytorch/pytorch/pull/211249; issue #208022.
+- Follow-up commit d7d0c83a119d40d312341ffe3a79221e54e2a199 fixes the asymmetric Boolean/complex edge case: Boolean coercion previously ran before complex detection, could cast away the imaginary component, and could report a false zero difference.
+- Complex promotion/view_as_real now runs first; non-complex Boolean conversion remains in the alternate branch. Added regression coverage for Boolean/complex in both operand orders.
+- Focused smoke checks passed for identical/different complex tensors, real/complex both ways, and Boolean/complex both ways, without warnings. compileall, Ruff check, Ruff format check and git diff --check passed.
+- The actual PyTorch test module could not be imported locally because expecttest is missing; no full pytest pass is claimed.
+- Four latest workflows on the new head remain action_required. The connected GitHub integration could not approve them: the local CLI lacks gh run approve and the REST approval endpoint returned 403 (repository admin rights required). A maintainer-authorization request is posted at https://github.com/pytorch/pytorch/pull/211249#issuecomment-8112774062. No CI test result is claimed yet.
+
+### Agentest #1452 and Vaidya-Sakhi-AI #19 merged
+- Agentest PR #1452 (T7-002 Hindi refusal round-trip trace pair) merged at 2026-12-27 04:30:46 UTC: https://github.com/srpadmanabhuni/agentest/pull/1452
+- Vaidya-Sakhi-AI PR #19 (v0.10 widget UX, model-based triage, broader detector, held-out probes and quality report) merged at 2026-12-27 04:21:38 UTC: https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pull/19
+- Reporting-window merged total for 18-27 December is now 20: Agentest 7, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1.
+- Fresh global author search reports 23 merged authored PRs all-time and 15 open authored PRs (including Agentest #1479). Closed-without-merge count remains 7.
+
+### GitHub Discussions - verified comments
+The following comment URLs were verified as authored by biswal-prem-5677:
+- MCP #3677 (Meeting Notes): https://github.com/modelcontextprotocol/modelcontextprotocol/discussions/3677#discussioncomment-20789125 — progressive disclosure as a model-context loading/evaluation policy, with compatibility and authorization invariants.
+- DeepSeek Harness #16686 (General): https://github.com/deepseek-ai/deepseek-harness/discussions/16686#discussioncomment-20789436 — preserve raw tool evidence while safely escaping NULs in model-visible history and accounting for retries.
+- DeepSeek Harness #16687 (General): https://github.com/deepseek-ai/deepseek-harness/discussions/16687#discussioncomment-20789439 — distinguish selected plugin state from observed runtime state; accessibility and component-test matrix.
+- DeepSeek Harness #16171 (General): https://github.com/deepseek-ai/deepseek-harness/discussions/16171#discussioncomment-20789440 — queued-microtask teardown race and regression matrix.
+- DeepSeek Harness #16689 (Q&A): https://github.com/deepseek-ai/deepseek-harness/discussions/16689#discussioncomment-20789463 — malformed profile-manifest suffix diagnosis, safe recovery and atomic-write guidance.
+- LlamaIndex #21359 (Q&A): https://github.com/run-llama/llama_index/discussions/21359#discussioncomment-20789482 — bitemporal valid-time/transaction-time modelling and point-in-time retrieval evaluation.
+- DeepEval #3650 (Q&A): https://github.com/confident-ai/deepeval/discussions/3650#discussioncomment-20789483 — append-only attempt ledger, safe retry conditions and separate execution/score coverage.
+- DeepEval #4259 (Q&A): https://github.com/confident-ai/deepeval/discussions/4259#discussioncomment-20789484 — separate trajectory correctness, external effect correctness and evidence availability.
+- Microsoft Agent Framework #10347 (Q&A): https://github.com/microsoft/agent-framework/discussions/10347#discussioncomment-20789513 — cryptographic binding to immutable artifact/argument snapshots and replay-safe acknowledgment handling.
+- Five of the nine comments are in Q&A discussions; none is marked accepted at last check. The other four are General/Meeting Notes. No Galaxy Brain credit is claimed. Continue toward the earlier 25-contribution objective only with distinct, substantive, non-duplicative answers.
+
+### Local-worktree preservation
+- The existing docs/BADGE.md modification in the Agentest checkout was not staged or included in PR #1479. All PR files are limited to the requested test, two fixture folders and one changelog fragment.
+- No AI/Codex co-author trailer, generated-by signature or tool-branded commit message was added.

@@ -6,12 +6,12 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 ## Weekly contribution snapshot
 
-**Reporting window:** 18–26 December 2026
+**Reporting window:** 18–27 December 2026
 
 | Measure | Confirmed count | Notes |
 |---|---:|---|
-| Merged pull requests | **18** | Agentest 6, Vaidya-Sakhi-AI 9, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1 |
-| Open pull requests | **14** | Includes 2 draft Freelancer Escrow DApp PRs |
+| Merged pull requests | **20** | Agentest 7, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1 |
+| Open pull requests | **15** | Includes 2 draft Freelancer Escrow DApp PRs |
 | Closed without merge | **7** | Excluded from accepted/merged totals |
 
 ### Merged contributions
@@ -23,9 +23,11 @@ This repository is both an engineering toolkit and the canonical public-facing s
 - [#1330 — EX-004](https://github.com/srpadmanabhuni/agentest/pull/1330)
 - [#1395 — PV-010](https://github.com/srpadmanabhuni/agentest/pull/1395)
 - [#1358 — X-013](https://github.com/srpadmanabhuni/agentest/pull/1358)
+- [#1452 — T7-002 Hindi refusal round-trip trace pair](https://github.com/srpadmanabhuni/agentest/pull/1452)
 
 **Vaidya-Sakhi-AI**
 - [PRs #1–#9](https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pulls?q=is%3Apr+is%3Amerged) — nine staged project increments.
+- [#19 — v0.10 widget UX, model-based triage, broader detector and held-out probes](https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pull/19) — tenth increment.
 
 **Caladan**
 - [#115 — README/example execution in CI](https://github.com/oakb1ack/caladan/pull/115)
@@ -42,9 +44,9 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Repository | Pull request | Current focus |
 |---|---|---|
-| Agentest | [#1452](https://github.com/srpadmanabhuni/agentest/pull/1452) | T7-002 Hindi refusal pair; review fixes pushed, CI partly pending |
+| Agentest | [#1479](https://github.com/srpadmanabhuni/agentest/pull/1479) | T4-013 second-domain legal contract-review trace pair; CI queued |
 | SGLang | [#61094](https://github.com/sgl-project/sglang/pull/61094), [#61321](https://github.com/sgl-project/sglang/pull/61321) | Maintainer/CI follow-up; avoid overlapping parser fix already in #61584 |
-| PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177) | Preserve native_dropout(p=1) non-finite and signed-zero semantics |
+| PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177), [#211249](https://github.com/pytorch/pytorch/pull/211249) | native_dropout(p=1) semantics; complex/real/Boolean ONNX verification; #211249 CI authorization pending |
 | DeepEval | [#4254](https://github.com/confident-ai/deepeval/pull/4254), [#4370](https://github.com/confident-ai/deepeval/pull/4370) | Citation prompt fix + transcription pre-processing optimization |
 | ForgeHand | [#24](https://github.com/BehaviorForge/forgehand/pull/24), [#25](https://github.com/BehaviorForge/forgehand/pull/25), [#26](https://github.com/BehaviorForge/forgehand/pull/26) | Open PRs awaiting environment/CI and human review |
 | IndicVoiceBench | [#24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24), [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46) | Checks green; independent review required |
@@ -60,6 +62,16 @@ This repository is both an engineering toolkit and the canonical public-facing s
 - LlamaIndex discussion [#25152](https://github.com/run-llama/llama_index/discussions/25152): posted a substantive retrieval-evaluation methodology answer; not accepted.
 - LlamaIndex discussion [#12642](https://github.com/run-llama/llama_index/discussions/12642): added a DuckDB cross-sheet query example and safety/join-integrity guidance; not accepted yet. No Galaxy Brain credit is claimed.
 - Microsoft Agent Framework discussion [#4954](https://github.com/microsoft/agent-framework/discussions/4954): posted a source-checked explanation of the old/new Foundry API mismatch and current sample path; not accepted yet.
+- MCP discussion [#3677](https://github.com/modelcontextprotocol/modelcontextprotocol/discussions/3677#discussioncomment-20789125): evaluated progressive disclosure as a model-context loading policy, with compatibility, task-completion and authorization invariants.
+- DeepSeek Harness discussions [#16686](https://github.com/deepseek-ai/deepseek-harness/discussions/16686), [#16687](https://github.com/deepseek-ai/deepseek-harness/discussions/16687), and [#16171](https://github.com/deepseek-ai/deepseek-harness/discussions/16171): added technical comments on transcript control-character handling, plugin runtime-status accessibility, and teardown/microtask races.
+- DeepSeek Harness Q&A [#16689](https://github.com/deepseek-ai/deepseek-harness/discussions/16689): provided a diagnosis and safe recovery approach for a malformed profile manifest, plus atomic-write and regression-test guidance; acceptance pending.
+- LlamaIndex Q&A [#21359](https://github.com/run-llama/llama_index/discussions/21359): added bitemporal valid-time/transaction-time modelling and point-in-time retrieval evaluation guidance; acceptance pending.
+- DeepEval Q&A [#3650](https://github.com/confident-ai/deepeval/discussions/3650) and [#4259](https://github.com/confident-ai/deepeval/discussions/4259): contributed attempt-ledger/coverage accounting and separate trajectory/effect/evidence-availability evaluation semantics; acceptance pending.
+- Microsoft Agent Framework Q&A [#10347](https://github.com/microsoft/agent-framework/discussions/10347): added cryptographic binding and replay-safe idempotency considerations for external handoff acknowledgments; acceptance pending. None of these new Q&A answers is accepted yet; no Galaxy Brain credit is claimed.
+- PyTorch PR [#211249](https://github.com/pytorch/pytorch/pull/211249): added a follow-up regression for Boolean/complex operand order after finding that Boolean coercion could discard complex imaginary values; pushed commit `d7d0c83a`. Focused smoke, compileall, Ruff, format, and diff checks passed; full test module remains unrun locally because `expecttest` is missing, and CI awaits repository authorization.
+- Agentest PR [#1452](https://github.com/srpadmanabhuni/agentest/pull/1452) merged on 27 December 2026 (T7-002 Hindi refusal round-trip trace pair).
+- Vaidya-Sakhi-AI PR [#19](https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pull/19) merged on 27 December 2026 (v0.10 widget UX, model-based triage, broader detector, held-out probes and quality report).
+- Agentest PR [#1479](https://github.com/srpadmanabhuni/agentest/pull/1479) opened for issue #1457. It adds a second-domain legal contract-review trace pair, a dedicated assert_trace_pair test, and a changelog fragment; 75 contribution tests passed, 14 skipped. Exact-head CI is queued, not yet green.
 - IndicVoiceBench PR [#47](https://github.com/biswal-prem-5677/indicvoicebench/pull/47) by an external contributor merged; PR [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48) is under requested changes, and Q&A discussion [#49](https://github.com/biswal-prem-5677/indicvoicebench/discussions/49) is open for code-switching schema feedback.
 - Rechecked earlier targets: MTEB #6460, Agentest #1273, PyTorch #210897 and LiteLLM #60871 are already fixed, merged, or covered by other contributors. Cognee #7419/#7422 have contributor-owned fixes in progress; #7444 has a reporter-prepared fix. No duplicate work was started.
 - Ray issue [#69428](https://github.com/ray-project/ray/issues/69428) now has our open fix PR [#69434](https://github.com/ray-project/ray/pull/69434); the PR is mergeable, DCO passes, and full CI/maintainer review are pending. Ray Discussions are disabled.
