@@ -2136,3 +2136,9 @@ Counting rule: only merged fixes or issues closed with a verified completed outc
 ### Inbox-derived work status
 - 25 substantive Discussion replies from 27 December remain posted and recorded; maintainer acceptance and badge credit are not assumed.
 - Two account security alerts for the user's self-created `dinvela` token and EasyCLA authorization were confirmed by the user and are closed as intentional.
+
+
+### DeepEval discussion #4041: independent sandbox run
+- Ran the public [memtru-sandbox](https://github.com/DevAtzma/memtru-sandbox) from a clean local clone using `memtru==0.1.9`, `--repeat 1`, and synthetic data only. Result: **2 runs, 13 checks, all passed**. The intentionally broken worker produced FAIL, the fixed worker produced PASS, the existing CLI outcomes matched, restart/held-job checks passed, injected failures were classified as ERROR/INCONCLUSIVE rather than PASS, and cleanup/auth-boundary checks passed.
+- Reported the result and scope limitation in [DeepEval discussion #4041](https://github.com/confident-ai/deepeval/discussions/4041#discussioncomment-20796459). This is validation of the sandbox's synthetic loopback HTTP fixture only, not a DeepEval integration or production result.
+- The fixture's `remember` operation always allocates a fresh UUID, so same-key reuse across generations is not covered. The discussion follow-up specifies the remaining scenario: queue generation-A write for key K, delete K, re-add K with a distinct generation-B value, release A, and assert B survives. A generation-aware same-key re-add path is still required before claiming that result.
