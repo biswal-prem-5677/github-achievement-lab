@@ -79,6 +79,8 @@ This repository is both an engineering toolkit and the canonical public-facing s
 - SpeechBrain PR [#3174](https://github.com/speechbrain/speechbrain/pull/3174) fixes the speaker-level WER reference-count bug in issue #3154; five focused tests and static checks passed. The documentation build succeeded; pre-commit and toolkit CI workflows are currently `action_required` pending repository approval, and human review is pending.
 - Open WebUI PR [#37179](https://github.com/open-webui/open-webui/pull/37179) was automatically closed because it targeted `main` and lacked CLA confirmation. The repository also requires explicit maintainer requests before code PRs. It is recorded as closed without merge; the tested reference branch is linked in issue [#37136](https://github.com/open-webui/open-webui/issues/37136), and no PR was reopened.
 
+- 27 December 2026: posted **25 substantive GitHub Discussion replies** across LlamaIndex, DeepEval, Microsoft Agent Framework, MCP, SGLang, LiteLLM, SpeechBrain and Langfuse. The topic-by-topic ledger is in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md#discussion-contributions-2026-12-27); none is represented as accepted or badge-earning.
+
 ## Quality bar
 
 Every contribution should meet the following standard before submission:
