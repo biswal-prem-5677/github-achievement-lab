@@ -46,7 +46,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 | Repository | Pull request | Current focus |
 |---|---|---|
 | SpeechBrain | [#3174](https://github.com/speechbrain/speechbrain/pull/3174) | Speaker-level WER reference-count regression; three GitHub workflows are awaiting maintainer authorization |
-| SGLang | [#61094](https://github.com/sgl-project/sglang/pull/61094), [#61321](https://github.com/sgl-project/sglang/pull/61321) | Maintainer/CI follow-up; avoid overlapping parser fix already in #61584 |
+| SGLang | [#61321](https://github.com/sgl-project/sglang/pull/61321) | Maintainer/CI follow-up; parser PR #61094 was closed as superseded by #61584 |
 | PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177), [#211249](https://github.com/pytorch/pytorch/pull/211249) | native_dropout(p=1) semantics; complex/real/Boolean ONNX verification; #211249 CI authorization pending |
 | DeepEval | [#4254](https://github.com/confident-ai/deepeval/pull/4254), [#4370](https://github.com/confident-ai/deepeval/pull/4370) | Citation prompt fix + transcription pre-processing optimization |
 | ForgeHand | [#24](https://github.com/BehaviorForge/forgehand/pull/24), [#25](https://github.com/BehaviorForge/forgehand/pull/25), [#26](https://github.com/BehaviorForge/forgehand/pull/26) | Open PRs awaiting environment/CI and human review |
