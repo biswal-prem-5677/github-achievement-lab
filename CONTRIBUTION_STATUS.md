@@ -2176,3 +2176,11 @@ Counting rule: only merged fixes or issues closed with a verified completed outc
 - Rechecked authored PRs directly against GitHub: **14 open**, **24 merged**. The README snapshot was corrected from 21 to 24 merged and now lists the three previously omitted merged PRs: Offshoring #1, SentinelAI #1, and Coding-Journey #1. These are confirmed merged results from the authored-PR search, not inferred from notification counts.
 - IndicVoiceBench #50 remains merged; it is an incoming contributor PR and is not included in the 24 authored-merge total. IndicVoiceBench #48 remains open and CHANGES_REQUESTED; the hashability regression and non-mergeable branch require the contributor to update/rebase their own branch. No changes were pushed to that contributor-owned branch.
 - Remaining unread notifications were retained because they refer to open PRs, current maintainer/reviewer dependencies, or unresolved discussion threads. This is intentional; the inbox is not being force-cleared.
+
+
+### Notification cleanup permission check — 2026-12-27
+
+- A second batch of notification-done requests was attempted for stale/closed PR and CI threads. GitHub rejected the operation with HTTP 403 because the authenticated `gh` token lacks the `notifications` OAuth scope. Do not treat the attempted batch as fully cleared.
+- A GitHub CLI scope refresh was started and is awaiting the account owner's device authorization at https://github.com/login/device. Once authorized, rerun the cleanup only for the identified completed threads and verify the unread count.
+- Latest observed unread count: **94**. Remaining active review/discussion items are intentionally retained.
+- Authored PR totals reverified: **24 merged, 14 open**. README now includes the three previously omitted merged entries: Offshoring #1, SentinelAI #1, and Coding-Journey #1.
