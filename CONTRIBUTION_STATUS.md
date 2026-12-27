@@ -2111,7 +2111,7 @@ Counting rule: only merged fixes or issues closed with a verified completed outc
 ### IndicVoiceBench incoming PR #48 review
 - Checked contributor ShashankS1011's updated head `38a963f5ef829bcce4f1698fbe4eb439cca2f076` locally on branch `bn-en-fixture`.
 - Local validation on that exact head: **16 tests passed**, Ruff check passed, Ruff format check passed.
-- Submitted a second **REQUEST_CHANGES** review: https://github.com/biswal-prem-5677/indicvoicebench/pull/48
+- Submitted a second **REQUEST_CHANGES** review: https://github.com/biswal-prem-5677/indicvoicebench/pull/48. A prior APPROVED review was already present at 10:30:47 UTC; our later CHANGES_REQUESTED review at 10:30:51 UTC is the latest review and therefore the current requested state.
 - Remaining blocker: `validate_record()` returns an `EvaluationRecord` containing only six required fields and silently discards the optional `metadata` object, despite the fixture documenting metadata preservation. The test asserts metadata on the raw input row but not on the returned record. Requested that the contributor either preserve metadata in the record model/validator and assert it in tests, or explicitly narrow the documented contract. The hosted CI run subsequently completed successfully on the same head. The remaining requested change is metadata preservation in `EvaluationRecord`/`validate_record()`; no code was pushed to the contributor's branch.
 - No changes were pushed to the contributor's branch.
 
