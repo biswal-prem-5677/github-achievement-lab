@@ -1,32 +1,14 @@
 # Open-source Contribution Status
 
-Last verified: 2026-12-27 11:09 IST (Asia/Kolkata)
+Last verified: 2026-12-27 15:52 IST (Asia/Kolkata)
 
 This file is the canonical status record for the owner's open-source contributions. Update existing entries in place; do not create duplicate records for the same issue or PR. Record only verified actions and test results.
 
 ## Active contributions
 
-### Agentest — PR #1161: NT-044 task deadline trace pair
-
-#### Verification update —  00:xx IST
-- Reconnected to the existing Windows checkout at `C:\\Users\\priya\\oss-work\\agentest`; no new clone created. Disk free space observed: 77.82 GB.
-- The local branch is `issue-1156-nt-044-deadline-traces`, HEAD `de6e3cf90f16f5d32ecb1d0ac90df157fcd8a3de`; fetched `upstream/main` is `8315ad4f7977d3e18ab9b6f60a2b6efee7664cf8`. `git merge-base HEAD upstream/main` equals the latest upstream/main SHA, so the branch already contains current main; no additional rebase or push was needed.
-- GitHub PR snapshot: OPEN, mergeable=true, base SHA equals current upstream/main, head SHA unchanged.
-- Latest CI runs on this head: `ci` and `verdict-diff` are completed with conclusion `action_required`; no CI pass is currently recorded. The connected GitHub actions tools do not expose an approval action for these queued workflows.
-- A fresh local test run was started from the correct repository working directory. Its first attempt from the wrong working directory failed to locate the test file; corrected run is still in progress at the time of this update. Do not claim fresh local test success until the final pytest/Ruff/diff output is obtained.
-- No duplicate maintainer comment was posted; the existing request for workflow approval is already on the PR.
-
+### Agentest — PR #1161: NT-044 task deadline trace pair — MERGED
 - PR: https://github.com/srpadmanabhuni/agentest/pull/1161
-- Repository: https://github.com/srpadmanabhuni/agentest
-- Status: Maintainer requested another rebase before merge.
-- Current PR head known from our last push: `de6e3cf90f16f5d32ecb1d0ac90df157fcd8a3de`.
-- Last verified local test result after that push: `python -m pytest -q tests/test_contribute_trace.py` — 185 passed; Ruff and `git diff --check` passed.
-- New upstream main observed on : `8315ad4f7977d3e18ab9b6f60a2b6efee7664cf8`.
-- Maintainer comment: https://github.com/srpadmanabhuni/agentest/pull/1161#issuecomment-8000571102 — PRs #1222 and #1260 merged after the prior rebase, causing another conflict; maintainer asks to rebase and preserve existing tests, then says they will merge when CI is green.
-- Current verified GitHub state (): PR base SHA is `8315ad4f7977d3e18ab9b6f60a2b6efee7664cf8`; head remains `de6e3cf90f16f5d32ecb1d0ac90df157fcd8a3de`; GitHub reports `mergeable=true`. This confirms the PR is currently mergeable against the latest observed main; no additional rebase is indicated by the PR snapshot.
-- CI workflows `ci` and `verdict-diff` both completed with conclusion `action_required`. Their job listings returned empty through the connector, so the precise approval gate could not be inspected. The contributor already asked the maintainer to approve queued workflows in comment https://github.com/srpadmanabhuni/agentest/pull/1161#issuecomment-8003729643. Do not post another duplicate request; wait for maintainer approval and monitor.
-- Local Desktop Commander check is not returning full output, so do not claim any additional local rebase or test execution. The pushed head and 185-test result above are established by the contributor's existing GitHub comment, not a new run in this turn.
-- No merge confirmed.
+- Merged on 24 December 2026. The previous rebase/workflow blockers are closed; do not keep this PR in the active queue.
 
 ### vLLM — PR #77284 coordination / issue #77272
 - PR: https://github.com/vllm-project/vllm/pull/77284
@@ -1454,7 +1436,7 @@ Proceed with **Agentest #1423** only after a fresh final duplicate check immedia
 
 ### New notification and contributor activity
 - Gmail GitHub notification search after 2026-12-26 returned four threads. Read the two new IndicVoiceBench contributor threads: ShashankS1011 wants to contribute the synthetic Bengali-English fixture in #21 and has now opened PR #48; the contributor asks for scope confirmation on #23 and proposes a vendor-neutral ASRAdapter protocol, but no implementation has been authorized or submitted there. Do not duplicate either workstream.
-- IndicVoiceBench PR #48 is OPEN, authored by ShashankS1011, and closes #21. It adds five fictional Bengali-English examples, Bengali script, Latin-script English insertions, romanization, English glosses, synthetic source labels, README and focused fixture validation tests. Contributor explicitly says local pytest/Ruff were not run; rely on CI only after inspecting actual runs. PR #47 is OPEN, authored by PiyushNile1509, implementing the agreed RecordIdTracker API for #28; contributor reports 15 tests, Ruff, format and diff checks passed locally. Both PRs are contributor-owned and require maintainer review; no duplicate implementation.
+- IndicVoiceBench PR #48 is OPEN, authored by ShashankS1011, and closes #21. It adds five fictional Bengali-English examples, Bengali script, Latin-script English insertions, romanization, English glosses, synthetic source labels, README and focused fixture validation tests. Local suite 16 passed, Ruff lint/format passed, and hosted CI is green; review requests metadata preservation and absent-versus-empty code-switch semantics. PR #47 by PiyushNile1509 merged after 15 tests, Ruff, formatting and Python 3.10–3.13 CI passed. Both PRs are contributor-owned and require maintainer review; no duplicate implementation.
 - PyTorch PR #211177 remains OPEN and DRAFT, mergeable=true. EasyCLA confirms the current commit is signed. Five workflows remain awaiting maintainer approval; no runtime tests or Ruff have run locally, and no human review exists. PR needs release-note classification (release notes label or topic:not user facing). Do not claim CI success.
 - GitHub security mail confirms a fine-grained PAT named `dinvela` was created at 2026-12-26 02:30:29 UTC. Its origin is not established by the available evidence. Account owner must verify; if unrecognized, revoke and inspect security log. EasyCLA OAuth authorization at 03:06:13 UTC is consistent with PyTorch CLA flow.
 
@@ -1644,7 +1626,7 @@ This section records the latest verified state for the Ray, IndicVoiceBench, and
 - PR #61094 remains OPEN; latest PR Test Base notifications show unsuccessful jobs. Competing PR #61584 remains OPEN/mergeable and contains recursive decoded-value restoration plus the broken-quote regression. Maintainer YiboZh reported 295 parser tests passing and 6,000 random outputs with no placeholder residue, and said it looked good. Do not duplicate or close #61094 unilaterally; await maintainer disposition.
 
 ### IndicVoiceBench - PRs and contributor coordination
-- PR #47 by PiyushNile1509 is merged. PR #48 by ShashankS1011 remains OPEN with CHANGES_REQUESTED; CI attempt #51988045197 failed all four Python matrix jobs due to Ruff I001 import ordering. Maintainer review also identified schema-invalid top-level fixture fields, composite `bn+en` not being BCP 47, and missing Bengali-fluent validation. No contributor response after that review was found in the checked window.
+- PR #47 by PiyushNile1509 is merged. PR #48 by ShashankS1011 remains OPEN with CHANGES_REQUESTED. Earlier CI attempt #51988045197 failed on Ruff I001, but the contributor subsequently updated the branch; current local suite is 16 passed, Ruff lint/format passed and hosted CI is green. The remaining review blocker is metadata preservation through validate_record() and absent-versus-empty code_switch_languages semantics; do not merge until this contract is covered.
 - PR #46 remains OPEN. Copilot says research-positioning claims and external citations (including access/licensing wording and protocol fit) still need domain-owner confirmation. PR #24 remains OPEN; Copilot could not review due to quota. GitHub Advanced Security's comment is an enablement notice, not a security finding.
 - ShashankS1011's #21 fixture proposal is represented by PR #48. On #23, the contributor proposed a vendor-neutral ASRAdapter and asked whether it should accept bytes/path and be sync/async; no maintainer scope confirmation was found. Do not treat it as authorized or start duplicate work.
 
@@ -2036,13 +2018,19 @@ Counting rule: only merged fixes or issues closed with a verified completed outc
 24. [Langfuse #22178](https://github.com/langfuse/langfuse/discussions/22178) - separate bot likelihood from task-progress loop detection and measure false-stop rate.
 25. [Langfuse #21491](https://github.com/langfuse/langfuse/discussions/21491) - versioned retrieval-artifact provenance and derived staleness states for RAG evaluations.
 
+**Additional 25 verified replies (second batch):**
+
+**SpeechBrain (12):** DDP validation metrics; voiceprints and call-centre diarization; hyperparameter tuning alternatives; Whisper to ONNX; Resepformer MACs calculation; spectral clustering diarization; Indian English language identification; multilingual pronunciation assessment; TensorBoard checkpoint-resume behaviour; WER/CER convergence; four-speaker dynamic mixing; local model loading.
+
+**Microsoft Agent Framework (13):** ChatHistoryProviderFactory and Responses history; Semantic Kernel versus Agent Framework; Temporal durability integration; streaming agents used as tools; hierarchical agents and shared state; Foundry workflows as tools; Responses API state in AG-UI; reading and summarizing thread history; image-generation usage metadata; dynamic multi-tenant agents; persistent ERP assistant architecture; system messages and thread history; choosing Agent Framework model clients.
+
 **Follow-up rule:** monitor replies and maintainer feedback on these threads; do not repost the same advice, and only update acceptance/recognition status when the repository visibly confirms it.
 
 
 ## PR reconciliation - 2026-12-27
 
 ### Confirmed merges
-- Agentest PR [#1333](https://github.com/srpadmanabhuni/agentest/pull/1333) is **merged** (2026-12-25 08:38:59 UTC). This adds the ninth confirmed Agentest merge; the repository-wide merged count is now 22 (previously 21). Agentest #1161, #1328 and #1330 are also confirmed merged; #1161's current head checks are successful.
+- User-authored Agentest merges in the reporting window are #1161, #1326, #1328, #1330, #1358, #1395, #1452 and #1479 (8 total). PR #1333 was authored by another contributor and is excluded. The repository-wide user-authored merged count remains 21.
 - Existing Vaidya-Sakhi-AI, Caladan, Guardrail Proxy and tracker merge totals remain unchanged.
 
 ### Open PRs and current blockers
@@ -2070,11 +2058,11 @@ Counting rule: only merged fixes or issues closed with a verified completed outc
 - [#1333](https://github.com/srpadmanabhuni/agentest/pull/1333) is **not** the user's contribution; its author is `tondad80-dev`. It must not be included in the user's merged count or contribution list.
 
 ### New actionable maintainer/community feedback
-- **LangChain issue #42665** — maintainer explicitly invited the user to proceed with the multilingual BM25 tokenizer fix and said the assignment could go to the user. New requirement: keep Latin runs whole when tokenization switches from CJK to non-CJK; regression example `_tokens("查询milestone") == ["查询", "milestone"]`. Maintainer reported 92.2% top-5 needed-tool coverage for the boundary-aware approach vs 92.0% for splitting the entire mixed run into pairs on 500 Chinese requests; prefixed English tool-name queries were 96.2% vs 91.8%. Existing PR #42668 was read but not run; do not duplicate its behavior. Next step is to implement the boundary-aware variant on the existing local LangChain branch, add the mixed-script regression, and run focused tests before opening/updating a PR.
+- **LangChain issue #42665** — the issue reporter responded positively, but no repository-maintainer assignment or approval is confirmed. New requirement: keep Latin runs whole when tokenization switches from CJK to non-CJK; regression example `_tokens("查询milestone") == ["查询", "milestone"]`. The issue reporter reported 92.2% top-5 needed-tool coverage for the boundary-aware approach vs 92.0% for splitting the entire mixed run into pairs on 500 Chinese requests; prefixed English tool-name queries were 96.2% vs 91.8%; these are reporter-provided measurements, not independently reproduced. PR #42668 auto-closed under the unassigned-issue policy. Local commit 07850dd preserves Latin runs at CJK/non-CJK boundaries; 76 focused tests passed, Ruff check/format and git diff --check passed. Do not push or reopen until a LangChain maintainer assigns the issue.
 - **SGLang issue #62105** — a different contributor, `Esoteriikos`, said they will take the streaming `sglext.routed_experts` fix. They plan deterministic 0→1 and 1→0 CPU fixture cases and missing-index-0 payload coverage. Do not duplicate the implementation; monitor the issue/PR and contribute only distinct review/test value.
-- **DeepEval discussion #4041** — the author tried the fresh-ID re-add control and confirmed stale writes were discarded, but same-key reuse across generations remains untested. Suggested test: queue generation-A write, delete, re-add distinct generation-B value, release A, and verify B survives; missing job receipt is inconclusive.
+- **DeepEval discussion #4041** — the author confirmed the fresh-ID re-add control, but same-key reuse across generations remains untested. Replied with a deterministic generation-A/delete/re-add-B/retry-A test and the requirement that retries preserve the original generation token. Reply: https://github.com/confident-ai/deepeval/discussions/4041#discussioncomment-20796821. The same-key case remains untested; no acceptance is claimed.
 - **IndicVoiceBench discussion #49** — reviewer identified that `validate_record` currently copies only six required fields and drops `metadata.code_switch_languages`. Add a record-level metadata-preservation regression before considering the code-switching proposal implemented. Suggested convention: absent list means not checked; empty list means checked and no switches; `bn` and `en` remain separate BCP 47 tags.
-- **IndicVoiceBench PR #48** — contributor ShashankS1011 requested review on the synthetic Bengali/English fixture. Its CI email reported all jobs failed; inspect the exact failure and review the PR rather than treating it as a routine green check.
+- **IndicVoiceBench PR #48** — contributor ShashankS1011 requested review on the synthetic Bengali/English fixture. Local suite 16 passed, Ruff check/format passed and hosted CI is green; review still requests metadata preservation.
 - **PyTorch issue #208022** — maintainer Justin Chu explicitly invited a PR for the complex-tensor `VerificationInfo.from_tensors` wrong-diff/crash issue. This is a new potential contribution, separate from PR #211249; inspect current upstream state before starting.
 - **Microsoft Agent Framework discussion #10891** — maintainer confirmed the restart/recall distinction and clarified `prior_attempts` is an entity-path lookup in 0.3.21, not an ID lookup or tenant ACL. The test should match event ID/reason/reconsideration condition and use two disposable `SELVEDGE_DB` paths; `log_change` is non-idempotent in this release.
 - **LlamaIndex discussion #25161** — participant reran the dependency-graph/MCP example and said the missing-edge case caught a subtlety; this is useful external validation of the proposed negative control.
@@ -2084,8 +2072,8 @@ Counting rule: only merged fixes or issues closed with a verified completed outc
 
 
 ### Additional inbox checks - 2026-12-27
-- GitHub authored-PR search currently returns **14 open PRs**. Dependabot PRs #13, #15 and #18 in Vaidya-Sakhi-AI are bot-authored and are not included in that count; all three current heads have successful `validate` and `e2e` workflows.
-- IndicVoiceBench PR [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48) — contributor ShashankS1011 pushed the requested schema/layout and formatting changes and asked for a second review. Current CI is `action_required` (not a test failure). Manual source inspection confirms `validate_record()` currently constructs an `EvaluationRecord` from only six required fields and discards metadata. The new fixture test checks metadata on the raw input row, not on the returned validated record. This remains a real contract gap to resolve before merge.
+- GitHub authored-PR search currently returns **14 open PRs**. Dependabot PRs #13, #15 and #18 in Vaidya-Sakhi-AI are bot-authored and are not included in that count; all three were merged after `validate` and `e2e` workflows passed.
+- IndicVoiceBench PR [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48) — contributor ShashankS1011 pushed the requested schema/layout and formatting changes and asked for a second review. Hosted CI is green after workflow approval. Manual source inspection confirms `validate_record()` currently constructs an `EvaluationRecord` from only six required fields and discards metadata. The new fixture test checks metadata on the raw input row, not on the returned validated record. This remains a real contract gap to resolve before merge.
 - IndicVoiceBench PR [#24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24) — no substantive review findings; Copilot review requests failed for insufficient quota. Security scan setup notice is informational, not a finding.
 - IndicVoiceBench PR [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46) — manual source links were supplied in the PR conversation. Copilot's latest note still asks for domain-owner confirmation on research-positioning, licensing/access wording and protocol scope; this is not a maintainer approval or a code failure.
 - PyTorch PR [#211249](https://github.com/pytorch/pytorch/pull/211249) — Dr. CI reported active infrastructure SEV [#210248](https://github.com/pytorch/pytorch/issues/210248) for GitHub 429/SSL checkout errors. Treat this as an external CI incident, not a code-specific failure.
@@ -2142,3 +2130,18 @@ Counting rule: only merged fixes or issues closed with a verified completed outc
 - Ran the public [memtru-sandbox](https://github.com/DevAtzma/memtru-sandbox) from a clean local clone using `memtru==0.1.9`, `--repeat 1`, and synthetic data only. Result: **2 runs, 13 checks, all passed**. The intentionally broken worker produced FAIL, the fixed worker produced PASS, the existing CLI outcomes matched, restart/held-job checks passed, injected failures were classified as ERROR/INCONCLUSIVE rather than PASS, and cleanup/auth-boundary checks passed.
 - Reported the result and scope limitation in [DeepEval discussion #4041](https://github.com/confident-ai/deepeval/discussions/4041#discussioncomment-20796459). This is validation of the sandbox's synthetic loopback HTTP fixture only, not a DeepEval integration or production result.
 - The fixture's `remember` operation always allocates a fresh UUID, so same-key reuse across generations is not covered. The discussion follow-up specifies the remaining scenario: queue generation-A write for key K, delete K, re-add K with a distinct generation-B value, release A, and assert B survives. A generation-aware same-key re-add path is still required before claiming that result.
+
+
+## Live reconciliation — 2026-12-27 15:52 IST
+
+- Discussion total: **50 verified substantive comments**, not 50 accepted answers. The additional batch was SpeechBrain (12) and Microsoft Agent Framework (13); no Galaxy Brain or maintainer-endorsement credit is claimed.
+- IndicVoiceBench PR #48: 16 local tests passed, Ruff passed, hosted CI green; review requests preserving optional metadata and distinguishing absent from empty code_switch_languages. PR #50: 23 local tests passed, Ruff passed, hosted CI green; review requests the same metadata round-trip contract. Both remain unmerged.
+- IndicVoiceBench PR #47 merged; own PRs #24 and #46 remain open awaiting independent review. Replied to uxillary in Discussion #49 with the v1 contract: primary BCP 47 language, additional tags in metadata.code_switch_languages, absent means unassessed, empty list means assessed/no switches; per-language spans deferred until NFC/code-point offset semantics are specified. Reply: https://github.com/biswal-prem-5677/indicvoicebench/discussions/49#discussioncomment-20796780.
+- Vaidya-Sakhi-AI Dependabot PRs #13/#15/#18 merged after green validate and e2e checks; bot-authored, excluded from user contribution totals.
+- Agentest #1161, #1452 and #1479 are merged. #1333 is by another contributor and excluded from user-authored totals.
+- LangChain #42665: positive feedback came from the issue reporter, not a confirmed repository maintainer. Issue remains unassigned; PR #42668 auto-closed. Local branch is clean at 07850dd, with 76 focused tests and Ruff/diff checks passing; not pushed/reopened pending maintainer assignment.
+- Open WebUI #37179 closed under CLA/target-branch/eligibility policy; #37136 duplicates #32823. SGLang #61094 closed as superseded by #61584; #62105 is claimed by another contributor. Pipecat #7605 closed as superseded by #7451. Transformers #52320 closed without merge after maintainer-gated CI did not proceed.
+- vLLM #77284 remains open and scoped; dependency #73918 remains open. DeepEval #4041's author confirmed the fresh-ID control; our generation-token-preserving retry follow-up is posted at https://github.com/confident-ai/deepeval/discussions/4041#discussioncomment-20796821. Same-key reuse remains untested. LlamaIndex #25152/#25161, DeepEval #4259/#4360 and Microsoft Agent Framework #10891 received follow-up comments; DeepSeek #16008 received a plugin workaround for zero-usage reporting after failed calls, and CrewAI #11442 gained an attribute-backed details test.
+- GitHub notifications: **190 unread** at audit time (52 non-CI, 138 CI); many CI alerts are stale runs from closed/superseded PRs. Notifications were inspected, not marked read.
+- Authored PR search: **14 open**, **21 user-authored merges**, **10 closed without merge**.
+- WSL LangChain checkout is clean and one local commit ahead at 07850dd; it has not been pushed. Agentest, SpeechBrain, Open WebUI and AutoGen checkouts were verified clean. IndicVoiceBench test-generated uv.lock/__pycache__ artifacts were removed; only the main bn-en-fixture worktree remains and is clean.
