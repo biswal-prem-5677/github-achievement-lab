@@ -1884,7 +1884,7 @@ This batch adds **25 successfully posted, individually verified GitHub Discussio
 - IndicVoiceBench [PR #48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48), head 38a963f5ef829bcce4f1698fbe4eb439cca2f076: CI workflow status is `action_required`; contributor says local pytest/Ruff were not run. No fresh CI pass is claimed.
 - PyTorch [PR #211249](https://github.com/pytorch/pytorch/pull/211249), head d7d0c83a119d40d312341ffe3a79221e54e2a199: four workflows (Lint, pull, docs-build, BC Lint) are `action_required`; no CI pass is claimed.
 - Agentest [PR #1452](https://github.com/srpadmanabhuni/agentest/pull/1452), head 911d0371d8e419c6004f5c0cc6df939ed3777308: exact-head CI and verdict-diff workflows both completed successfully before merge.
-- Authored open-PR search currently returns 14 open PRs. #1452 and #1479 are merged and no longer belong in the open queue.
+- Authored open-PR search currently returns 15 open PRs, including SpeechBrain #3174. #1452 and #1479 are merged and no longer belong in the open queue.
 
 
 ## Continuation update — 2026-12-27 13:48 IST
