@@ -1873,3 +1873,15 @@ This batch adds **25 successfully posted, individually verified GitHub Discussio
 ### Notification coverage and integrity
 - Gmail search for the last six hours returned 13 GitHub notification threads. Relevant new items included Agentest #1479 merge, #1452 merge/#1338 closure, #1136 closure via #1358, PyTorch #211249 bot/maintainer activity, Vaidya-Sakhi-AI Dependabot pushes and Agentest contributor leaderboard.
 - The direct GitHub notification inbox was not separately enumerable through the connected integration; Gmail notifications and tracked GitHub objects were checked. Do not claim full inbox enumeration.
+
+
+### New discussion replies — 2026-12-27 12:49 IST
+- DeepSeek Harness [Discussion #16689](https://github.com/deepseek-ai/deepseek-harness/discussions/16689): Atur Dana replied with a source-based diagnosis that the Desktop profile's `package.json` ends with literal backslash+n bytes (`5C 6E`) after the closing brace. The suggested recovery is to back up the file, remove only those two trailing bytes, then validate JSON; do not globally replace escaped newlines inside strings. The responder read source but did not run Desktop or inspect the user's local manifest, and could not attribute the out-of-tree writer. Treat as a proposed manual fix, not a verified local repair.
+- LlamaIndex [Discussion #25152](https://github.com/run-llama/llama_index/discussions/25152): Steve Kravchenko added a useful correction: BM25Retriever may return top-k zero-score hits, and RRF can still give those hits rank credit; compare dropping zero-score hits with relative_score fusion. He also identified Arabic normalization collisions (ة→ه and ى→ي) that should be separate benchmark slices. No answer acceptance is claimed.
+- Agentest [Discussion #100](https://github.com/srpadmanabhuni/agentest/discussions/100) posted a leaderboard snapshot at 10:15 IST showing @biswal-prem-5677 at rank 17 with 7 merges, but this predates the later #1479 merge. The current verified merged PR count is 24 all-time and 21 in the 18–27 Dec reporting window; Agentest accounts for 8 in that window.
+
+### Exact-head workflow recheck
+- IndicVoiceBench [PR #48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48), head 38a963f5ef829bcce4f1698fbe4eb439cca2f076: CI workflow status is `action_required`; contributor says local pytest/Ruff were not run. No fresh CI pass is claimed.
+- PyTorch [PR #211249](https://github.com/pytorch/pytorch/pull/211249), head d7d0c83a119d40d312341ffe3a79221e54e2a199: four workflows (Lint, pull, docs-build, BC Lint) are `action_required`; no CI pass is claimed.
+- Agentest [PR #1452](https://github.com/srpadmanabhuni/agentest/pull/1452), head 911d0371d8e419c6004f5c0cc6df939ed3777308: exact-head CI and verdict-diff workflows both completed successfully before merge.
+- Authored open-PR search currently returns 14 open PRs. #1452 and #1479 are merged and no longer belong in the open queue.
