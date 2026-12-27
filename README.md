@@ -44,7 +44,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Repository | Pull request | Current focus |
 |---|---|---|
-| Agentest | [#1479](https://github.com/srpadmanabhuni/agentest/pull/1479) | T4-013 second-domain legal contract-review trace pair; CI queued |
+| Agentest | [#1479](https://github.com/srpadmanabhuni/agentest/pull/1479) | T4-013 second-domain legal contract-review trace pair; CI running, early checks passed |
 | SGLang | [#61094](https://github.com/sgl-project/sglang/pull/61094), [#61321](https://github.com/sgl-project/sglang/pull/61321) | Maintainer/CI follow-up; avoid overlapping parser fix already in #61584 |
 | PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177), [#211249](https://github.com/pytorch/pytorch/pull/211249) | native_dropout(p=1) semantics; complex/real/Boolean ONNX verification; #211249 CI authorization pending |
 | DeepEval | [#4254](https://github.com/confident-ai/deepeval/pull/4254), [#4370](https://github.com/confident-ai/deepeval/pull/4370) | Citation prompt fix + transcription pre-processing optimization |
