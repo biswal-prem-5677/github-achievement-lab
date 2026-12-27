@@ -2134,7 +2134,7 @@ Counting rule: only merged fixes or issues closed with a verified completed outc
 - DeepEval discussion #4041: author confirmed fresh-ID re-add works but explicitly left same-key reuse across generations untested. The next meaningful experiment is generation-A queued write → delete → same-key generation-B re-add with distinct value → release A → verify B survives. No runtime result is claimed by us.
 
 ### Inbox-derived work status
-- 25 substantive Discussion replies from 27 December remain posted and recorded; maintainer acceptance and badge credit are not assumed.
+- 50 verified substantive Discussion replies from 27 December are posted and recorded (25 initial plus 25 additional: 12 SpeechBrain and 13 Microsoft Agent Framework); maintainer acceptance and badge credit are not assumed.
 - Two account security alerts for the user's self-created `dinvela` token and EasyCLA authorization were confirmed by the user and are closed as intentional.
 
 
