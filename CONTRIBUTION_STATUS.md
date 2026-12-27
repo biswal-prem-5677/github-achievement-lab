@@ -2005,3 +2005,35 @@ No new PR, issue claim, or discussion post was created in this pass. All updates
 - Desktop Commander device was offline at this reconciliation, so no local checkout, rebase, or fresh test run was performed.
 
 Counting rule: only merged fixes or issues closed with a verified completed outcome count as resolved. PRs awaiting maintainer approval/review, bot commands awaiting confirmation, and duplicate PRs closed without merge are tracked separately and are not counted as accepted fixes.
+
+## Discussion contributions - 2026-12-27
+
+**Verified result:** 25 substantive comments posted to existing GitHub Discussions. Each thread was checked for existing replies before posting; these are new comments, not issue comments or historical contributions. The replies are technical, evidence-oriented suggestions and evaluation criteria. No acceptance, maintainer endorsement, or badge credit is claimed.
+
+1. [LlamaIndex #25172](https://github.com/run-llama/llama_index/discussions/25172) - versioned rule manifests, incremental ingestion, retrieval/version adherence evaluation.
+2. [DeepEval #4366](https://github.com/confident-ai/deepeval/discussions/4366) - tool-call security evaluation at the decision boundary; provenance, unsafe-action and safe-completion metrics.
+3. [DeepEval #4337](https://github.com/confident-ai/deepeval/discussions/4337) - metamorphic scorer tests and explicit Python code-validity semantics.
+4. [DeepEval #4285](https://github.com/confident-ai/deepeval/discussions/4285) - security-evaluation funnel denominators, missing audit outcomes and sensitivity bounds.
+5. [Microsoft Agent Framework #10887](https://github.com/microsoft/agent-framework/discussions/10887) - recovery state machine for dispatched operations with unknown outcomes and idempotency.
+6. [MCP #3678](https://github.com/modelcontextprotocol/modelcontextprotocol/discussions/3678) - controlled cross-client experiment for grouped tool discovery and execution quality.
+7. [SGLang #61796](https://github.com/sgl-project/sglang/discussions/61796) - streaming parser segmentation invariance and malformed/multibyte regression cases.
+8. [SGLang #61015](https://github.com/sgl-project/sglang/discussions/61015) - separate scheduler admission from router capacity-aware routing; replay-based stability metrics.
+9. [LiteLLM #61926](https://github.com/BerriAI/litellm/discussions/61926) - cache-key correctness against the effective post-truncation request.
+10. [LiteLLM #61574](https://github.com/BerriAI/litellm/discussions/61574) - preserve raw provider usage, normalized token categories and pricing snapshots.
+11. [LiteLLM #59337](https://github.com/BerriAI/litellm/discussions/59337) - auditable telemetry opt-in, identifier lifecycle and outbound-request test matrix.
+12. [DeepEval #4041](https://github.com/confident-ai/deepeval/discussions/4041) - tombstone/generation-based memory deletion to prevent stale background writes from resurrecting data.
+13. [LiteLLM #61433](https://github.com/BerriAI/litellm/discussions/61433) - channel-aware pricing, unknown-cost handling and streaming usage reconciliation.
+14. [LiteLLM #61866](https://github.com/BerriAI/litellm/discussions/61866) - bind human approval to immutable tool arguments and isolate decoy execution.
+15. [LlamaIndex #25130](https://github.com/run-llama/llama_index/discussions/25130) - per-model gateway capability/context metadata and endpoint smoke tests.
+16. [LlamaIndex #25107](https://github.com/run-llama/llama_index/discussions/25107) - remote MCP gateway authorization, credential isolation and SSRF protections.
+17. [LlamaIndex #25005](https://github.com/run-llama/llama_index/discussions/25005) - SEC filing amendment/restatement provenance and typed XBRL context.
+18. [SpeechBrain #2962](https://github.com/speechbrain/speechbrain/discussions/2962) - language-conditioned streaming ASR, code-switch evaluation and per-language metrics.
+19. [Microsoft Agent Framework #10842](https://github.com/microsoft/agent-framework/discussions/10842) - stable branch/invocation identity, retry semantics and duplicate completion detection.
+20. [Microsoft Agent Framework #10755](https://github.com/microsoft/agent-framework/discussions/10755) - stale HITL approval prevention by binding approval to exact operation and policy version.
+21. [LlamaIndex #25033](https://github.com/run-llama/llama_index/discussions/25033) - multi-node table evidence coverage and cell-to-header provenance.
+22. [LlamaIndex #25112](https://github.com/run-llama/llama_index/discussions/25112) - cost per accepted answer using actual retrieval/synthesis traces and quality/latency constraints.
+23. [Langfuse #22815](https://github.com/langfuse/langfuse/discussions/22815) - durable trace context and immutable segment/terminal summary handling across HITL resume.
+24. [Langfuse #22178](https://github.com/langfuse/langfuse/discussions/22178) - separate bot likelihood from task-progress loop detection and measure false-stop rate.
+25. [Langfuse #21491](https://github.com/langfuse/langfuse/discussions/21491) - versioned retrieval-artifact provenance and derived staleness states for RAG evaluations.
+
+**Follow-up rule:** monitor replies and maintainer feedback on these threads; do not repost the same advice, and only update acceptance/recognition status when the repository visibly confirms it.
