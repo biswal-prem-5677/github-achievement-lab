@@ -138,6 +138,3 @@ python tools/pr_readiness.py --help
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-- 27 December 2026: posted **50 verified substantive GitHub Discussion replies** (25 initial plus 25 additional: 12 SpeechBrain and 13 Microsoft Agent Framework). No accepted-answer or badge credit is claimed.
-- IndicVoiceBench Discussion [#49](https://github.com/biswal-prem-5677/indicvoicebench/discussions/49) now records the v1 code-switch metadata convention: primary BCP 47 tag in `language`, additional observed tags in `metadata.code_switch_languages`, absent means unassessed, and an empty list means assessed with no switches. [Reply](https://github.com/biswal-prem-5677/indicvoicebench/discussions/49#discussioncomment-20796780).
