@@ -50,7 +50,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 | PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177), [#211249](https://github.com/pytorch/pytorch/pull/211249) | native_dropout(p=1) semantics; complex/real/Boolean ONNX verification; both workflow queues remain action_required pending maintainer authorization |
 | DeepEval | [#4254](https://github.com/confident-ai/deepeval/pull/4254), [#4370](https://github.com/confident-ai/deepeval/pull/4370) | Citation prompt fix + transcription optimization; Core/Metrics failures reproduce on base SHA, other PR checks pass |
 | ForgeHand | [#24](https://github.com/BehaviorForge/forgehand/pull/24), [#25](https://github.com/BehaviorForge/forgehand/pull/25), [#26](https://github.com/BehaviorForge/forgehand/pull/26) | No pull_request workflow runs found for current heads; #24 environment protection and human review remain pending |
-| IndicVoiceBench | [#24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24), [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46) | Checks green; independent review required |
+| IndicVoiceBench | [#24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24), [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46), [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48) | #24/#46 checks green, human review pending; incoming contributor PR #48 has a metadata-preservation change request and CI authorization pending |
 | Ray | [#69434](https://github.com/ray-project/ray/pull/69434) | Gemini review reports no actionable comments; no pull_request workflow run found for current head; human review pending |
 | Freelancer Escrow DApp | [#4](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/4), [#5](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/5) | Draft security hardening; preview deployment is not production verification |
 
@@ -80,6 +80,8 @@ This repository is both an engineering toolkit and the canonical public-facing s
 - Open WebUI PR [#37179](https://github.com/open-webui/open-webui/pull/37179) was automatically closed because it targeted `main` and lacked CLA confirmation. The repository also requires explicit maintainer requests before code PRs. It is recorded as closed without merge; the tested reference branch is linked in issue [#37136](https://github.com/open-webui/open-webui/issues/37136), and no PR was reopened.
 
 - 27 December 2026: posted **25 substantive GitHub Discussion replies** across LlamaIndex, DeepEval, Microsoft Agent Framework, MCP, SGLang, LiteLLM, SpeechBrain and Langfuse. The topic-by-topic ledger is in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md#discussion-contributions-2026-12-27); none is represented as accepted or badge-earning.
+- LangChain issue [#42665](https://github.com/langchain-ai/langchain/issues/42665): maintainer approved the boundary-aware mixed-script BM25 tokenizer approach. A corrected implementation is committed locally with 76 focused tests passing; it is not pushed or reopened because the issue still needs maintainer assignment.
+- IndicVoiceBench incoming contributor PR [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48): second review requested changes after local verification found that `validate_record()` silently drops the documented optional metadata object. The contributor's updated head passes 16 tests and Ruff; CI remains `action_required` pending maintainer authorization.
 
 ## Quality bar
 
