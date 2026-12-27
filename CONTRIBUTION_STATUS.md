@@ -1896,7 +1896,7 @@ This batch adds **25 successfully posted, individually verified GitHub Discussio
 - Branch: `fix/wer-details-by-speaker-reference-count`; head `4042fd9d43a4d73b6fd5e0c0fd94b29dddbdf6b6`; base `develop` at `c672b6607d195b1fd2bf6e66c4b1eb281798bc02`.
 - Fix increments `num_ref_sents` once per reference utterance and adds a regression test for the reported present-mode case with a missing hypothesis.
 - Focused test module: 5 passed. Ruff lint, Ruff format, Python compilation, and `git diff --check` passed.
-- Copilot review could not run because of reviewer quota; no human review or merge is claimed.
+- Copilot review could not run because of reviewer quota. GitHub Actions status at the latest check: documentation build succeeded; SpeechBrain pre-commit and toolkit CI workflows completed with `action_required` and need repository approval before tests can run. No human review or merge is claimed.
 
 ### Open WebUI — reference implementation only; PR #37179 closed
 - Issue: https://github.com/open-webui/open-webui/issues/37136
