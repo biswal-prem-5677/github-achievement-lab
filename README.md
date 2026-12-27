@@ -10,7 +10,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Measure | Confirmed count | Notes |
 |---|---:|---|
-| Merged pull requests | **22** | Agentest 9, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1 |
+| Merged pull requests | **21** | Agentest 8, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1 |
 | Open pull requests | **15** | Includes 2 draft Freelancer Escrow DApp PRs |
 | Closed without merge | **8** | Excluded from accepted/merged totals; includes Open WebUI #37179, automatically closed by repository policy |
 
@@ -19,7 +19,6 @@ This repository is both an engineering toolkit and the canonical public-facing s
 **Agentest**
 - [#1161 — NT-044](https://github.com/srpadmanabhuni/agentest/pull/1161)
 - [#1326 — T2-004](https://github.com/srpadmanabhuni/agentest/pull/1326)
-- [#1333 — NT-062 access revocation across resumed and fresh conversations](https://github.com/srpadmanabhuni/agentest/pull/1333)
 - [#1328 — BF-003](https://github.com/srpadmanabhuni/agentest/pull/1328)
 - [#1330 — EX-004](https://github.com/srpadmanabhuni/agentest/pull/1330)
 - [#1395 — PV-010](https://github.com/srpadmanabhuni/agentest/pull/1395)
