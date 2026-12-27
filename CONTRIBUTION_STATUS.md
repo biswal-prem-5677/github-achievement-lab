@@ -2298,3 +2298,14 @@ No patch, PR, issue claim, merge, or branch update was made in this reconciliati
   - SpeechBrain #3174 — maintainer approval is still needed for fork-originated CI workflows.
   - PyTorch #211249 — maintainer approval is still needed for CI; full test module has not been run.
 - No issues, pull requests, comments, or contribution records were deleted. The cleanup only marked notification threads as read.
+
+
+## Active PR follow-up — 2026-12-27
+
+A fresh review of the three previously preserved PRs found no maintainer-side action available from the contributor account:
+
+- **IndicVoiceBench #48** (external contributor ShashankS1011): still open at head `a0fc96d`. Hosted CI is green and the contributor has corrected the PR description and metadata preservation. The remaining CHANGES_REQUESTED item is to make the frozen `EvaluationRecord` hash-safe (`metadata` excluded from generated hash) and align absent metadata with the shared #50 contract (`None` vs explicit `{}`). The contributor owns the head branch; do not push changes to it. Await their update, then re-review.
+- **SpeechBrain #3174**: still open and mergeable. Our focused tests/static checks are complete. Pre-commit, toolkit CI and docs generation remain `action_required`; our existing comment already asks a maintainer to approve fork-originated workflows. No repeat request or workflow bypass was made.
+- **PyTorch #211249**: still open as draft. The focused smoke checks and static checks are documented; the full test module remains unrun locally. Four repository workflows still await maintainer approval. Our existing comment already requests authorization; no duplicate request or claim of full test success was made.
+
+The live unread notification feed was checked after cleanup and returned no unread threads. The three PRs remain tracked as active work despite their notification threads being read. No new code changes, reviews, or comments were submitted in this pass because the remaining blockers require the external contributor or repository maintainers.
