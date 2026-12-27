@@ -1,4 +1,3 @@
-| IndicVoiceBench | [#24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24), [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46), [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48) | Own #24/#46 await independent review; incoming #48 has 18 local tests and green CI but needs rebase and hash-safe metadata alignment |# GitHub Contribution Lab
 
 A practical workspace for making open-source contributions easier to validate, review, and maintain.
 
@@ -10,7 +9,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Measure | Confirmed count | Notes |
 |---|---:|---|
-| Merged pull requests | **21** | Agentest 8, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1 |
+| Merged pull requests | **24** | Agentest 8, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1 |
 | Open pull requests | **14** | Verified with GitHub authored-PR search on 27 Dec 2026; includes 2 draft Freelancer Escrow DApp PRs |
 | Closed without merge | **10** | Excluded from accepted/merged totals; includes Open WebUI #37179, LangChain #42668 and SGLang #61094, all closed without merge under project constraints |
 
