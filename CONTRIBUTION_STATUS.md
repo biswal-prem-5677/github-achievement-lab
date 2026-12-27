@@ -2184,3 +2184,12 @@ Counting rule: only merged fixes or issues closed with a verified completed outc
 - A GitHub CLI scope refresh was started and is awaiting the account owner's device authorization at https://github.com/login/device. Once authorized, rerun the cleanup only for the identified completed threads and verify the unread count.
 - Latest observed unread count: **94**. Remaining active review/discussion items are intentionally retained.
 - Authored PR totals reverified: **24 merged, 14 open**. README now includes the three previously omitted merged entries: Offshoring #1, SentinelAI #1, and Coding-Journey #1.
+
+
+### Final notification reconciliation — 2026-12-27 (authorization completed)
+
+- User completed GitHub device authorization. Verified the WSL `gh` token now has the `notifications` scope alongside `repo` and `workflow`.
+- Retried the stale SGLang CI cleanup for the unrelated `fix/lfm2-hyphenated-tool-identifiers` branch. The unread feed no longer contains that large duplicate CI cluster.
+- Verified the current unread notification feed after cleanup: **65 unread**. Remaining notifications include current review requests, authored PR updates, unresolved issue/discussion replies, and CI/maintainer dependencies; they were deliberately preserved rather than bulk-cleared.
+- The separate open SGLang #61321 review/CI notifications were retained because that PR remains open and requires maintainer action.
+- Tracker totals remain **24 merged authored PRs and 14 open authored PRs**; no PRs were merged, closed, or force-updated as part of inbox cleanup.
