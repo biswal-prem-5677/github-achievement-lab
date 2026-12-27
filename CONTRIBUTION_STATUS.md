@@ -1885,3 +1885,38 @@ This batch adds **25 successfully posted, individually verified GitHub Discussio
 - PyTorch [PR #211249](https://github.com/pytorch/pytorch/pull/211249), head d7d0c83a119d40d312341ffe3a79221e54e2a199: four workflows (Lint, pull, docs-build, BC Lint) are `action_required`; no CI pass is claimed.
 - Agentest [PR #1452](https://github.com/srpadmanabhuni/agentest/pull/1452), head 911d0371d8e419c6004f5c0cc6df939ed3777308: exact-head CI and verdict-diff workflows both completed successfully before merge.
 - Authored open-PR search currently returns 14 open PRs. #1452 and #1479 are merged and no longer belong in the open queue.
+
+
+## Continuation update — 2026-12-27 13:48 IST
+
+### SpeechBrain — PR #3174
+- PR: https://github.com/speechbrain/speechbrain/pull/3174
+- Issue: https://github.com/speechbrain/speechbrain/issues/3154
+- Status at verification: OPEN, mergeable; no maintainer review yet.
+- Branch: `fix/wer-details-by-speaker-reference-count`; head `4042fd9d43a4d73b6fd5e0c0fd94b29dddbdf6b6`; base `develop` at `c672b6607d195b1fd2bf6e66c4b1eb281798bc02`.
+- Fix increments `num_ref_sents` once per reference utterance and adds a regression test for the reported present-mode case with a missing hypothesis.
+- Focused test module: 5 passed. Ruff lint, Ruff format, Python compilation, and `git diff --check` passed.
+- Copilot review could not run because of reviewer quota; no human review or merge is claimed.
+
+### Open WebUI — reference implementation only; PR #37179 closed
+- Issue: https://github.com/open-webui/open-webui/issues/37136
+- PR: https://github.com/open-webui/open-webui/pull/37179
+- The repository bot automatically closed the PR because it targeted `main` instead of `dev` and lacked the required CLA confirmation text.
+- The current Open WebUI policy additionally requires an explicit maintainer request before code PRs; the issue did not contain such a request. The PR was not reopened and no CLA confirmation was made on the contributor's behalf.
+- Reference branch remains available: https://github.com/biswal-prem-5677/open-webui/tree/fix/markdown-terminal-file-links (head `e4b32a537fc79224c6d3f1e47e7ae4db49e71bfb`).
+- Five focused Vitest cases passed; ESLint, Prettier, and `git diff --check` passed. A single concise issue comment linked the branch as reference and stated that no PR would be reopened without maintainer request.
+- This is recorded as an automatically closed, unmerged submission, not as an accepted contribution.
+
+### Opportunity screening
+- SpeechBrain #3161 is already addressed by PR #3162; #3172 is already addressed by PR #3173.
+- LlamaIndex #25159 is already addressed by PR #25160.
+- LangChain #42605 has active contributor proposals for the same PII tool-call handling gap; no competing patch was started.
+- Microsoft Agent Framework #10884, #10889, #10890, and #10892 already have contributor proposals or are awaiting maintainer agreement; no competing implementation was started.
+- MLflow #29542 explicitly states that community PRs are automatically closed; excluded.
+
+### Local workspace hygiene
+- WSL checkouts for Agentest, LangChain, SpeechBrain, and Open WebUI were checked.
+- All four working trees are clean after the check.
+- A pre-existing uncommitted `libs/langchain_v1/uv.lock` dependency-resolution update was preserved in stash `preserve-preexisting-uv-lock-update`; it was not discarded.
+- Temporary test configuration and PR/comment body files were removed.
+- No ChatGPT/Codex co-author trailer, generated-by line, or tool-branded signature was added to the code commit or GitHub comments.
