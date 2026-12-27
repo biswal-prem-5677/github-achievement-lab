@@ -2226,7 +2226,7 @@ This section records only changes confirmed in the current GitHub/Gmail checks. 
 - Agentest is explicitly documented as offline and deterministic, with no API key, network or model needed to judge recorded traces; Python 3.11+ is supported (see https://github.com/srpadmanabhuni/agentest/blob/main/docs/FAQ.md). Candidate #1458 is preferred over already-claimed/completed #1453, #1454, #1455, #1456, #1470, #1473, #1475 and #1476.
 
 ### Notification and environment coverage
-- Gmail notification search returned an estimated 201+ GitHub notification threads for the last-day query; the first 50 newest summaries were inspected, along with full threads for #42665, #4041 and #4337 and direct GitHub timelines for the tracked PRs/issues above. This is not a complete Gmail pagination audit.
+- Gmail search returned 118 notification threads across three pages for the 27 December query; 111 matched the tracked repositories/topics. All returned summaries were inspected, plus full threads for LangChain #42665, DeepEval #4041/#4337/#4259/#4360, and DeepSeek Harness #16686/#16689. The large SGLang cluster consists of repeated “No jobs were run” notices for the now-closed #61094 branch. This is email notification coverage, not a refreshed GitHub unread-feed count.
 - The connected Desktop Commander device DESKTOP-EREU4Q0 was OFFLINE (last seen about one hour before this run), so the local authenticated `gh notifications` inbox/unread feed could not be refreshed. Direct GitHub issue/PR metadata, comments, reviews and workflow runs were queried through the GitHub connector. Do not repeat the previous unread-count figure as current.
 - No patch, PR, issue claim, review, merge, notification-done action, or branch update was performed in this reconciliation.
 
@@ -2243,3 +2243,13 @@ This section records only changes confirmed in the current GitHub/Gmail checks. 
 - Freelancer Escrow DApp [#4](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/4) and [#5](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/5) remain OPEN, mergeable drafts. No workflow runs were returned for their current heads; they remain unvalidated and are not promoted.
 - The authored-open-PR search still returns 14 PRs. The 24 merged authored-PR total is unchanged; third-party Agentest #1499 and incoming IndicVoiceBench #50 are excluded.
 
+
+
+### Discussion and notification follow-up — 2026-12-27 18:49 IST
+- SGLang issue [#62105](https://github.com/sgl-project/sglang/issues/62105) remains OPEN. The issue reporter AkiYangDev confirmed the missing-index-0 routed-experts case and agreed the streaming event must keep the ID and expert payload from the same original result index. A separate GitHub notification from Esoteriikos says they will take the streaming fix; treat the implementation as claimed and do not duplicate it. The REST issue-comment snapshot did not yet include that notification's comment, so no assignee is claimed.
+- DeepEval discussion [#4259](https://github.com/confident-ai/deepeval/discussions/4259): participant endorsed separating externally verified effect success from evidence coverage, so a missing observer cannot silently disappear from the score.
+- DeepEval discussion [#4360](https://github.com/confident-ai/deepeval/discussions/4360): participant asked the user to mark the Arabic RAG metric-breakdown response as the answer if it was useful; this is a recognition request, not a technical blocker.
+- DeepSeek Harness discussion [#16686](https://github.com/deepseek-ai/deepseek-harness/discussions/16686): a third-party request-side plugin `argszero/dsh-nul-request-guard` was published as a workaround for NULs in model-visible request text. It is not an upstream fix; the discussion says durable session bytes remain unchanged.
+- DeepSeek Harness discussion [#16689](https://github.com/deepseek-ai/deepseek-harness/discussions/16689): source inspection supports removing only the two literal trailing bytes `5C 6E` after the profile manifest's closing brace. The responder explicitly did not run Desktop or inspect the user's manifest; treat it as source-based diagnosis, not runtime reproduction.
+- PyTorch issue #211247 reporter says they intend to implement the overwrite-mode fix themselves after maintainer confirmation; no competing patch should be prepared.
+- The connected desktop remained offline during this run, so the current GitHub unread-notification feed count was not refreshed. The last historical count of 65 unread is stale and must not be reported as current.
