@@ -58,7 +58,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 - Agentest issue [#1324](https://github.com/srpadmanabhuni/agentest/issues/1324): proposed an explicit policy-denied tool-call outcome contract; maintainer is reviewing schema/docs before implementation.
 - Agentest issue [#1129](https://github.com/srpadmanabhuni/agentest/issues/1129): reproduced the reporter's X-015 trace and confirmed an existing PR covers the observed behavior.
-- Agentest PR [#1333](https://github.com/srpadmanabhuni/agentest/pull/1333): merged on 25 December 2026 after the maintainer acknowledged the independent review.
+- Agentest PR [#1333](https://github.com/srpadmanabhuni/agentest/pull/1333): authored by `tondad80-dev`, not by the user; the user's role was independent review only, so it is excluded from merged-PR totals.
 - Agentest co-maintainer invitation: invitation received on 25 December 2026 for issue/PR triage and contributor onboarding. A scoped-trial response was posted requesting agreement on responsibilities, time commitment, and least-privilege access. No collaborator access has been accepted.
 - LlamaIndex discussion [#25152](https://github.com/run-llama/llama_index/discussions/25152): posted a substantive retrieval-evaluation methodology answer; not accepted.
 - LlamaIndex discussion [#12642](https://github.com/run-llama/llama_index/discussions/12642): added a DuckDB cross-sheet query example and safety/join-integrity guidance; not accepted yet. No Galaxy Brain credit is claimed.
