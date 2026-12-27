@@ -1711,9 +1711,11 @@ This entry supersedes earlier status notes for the items below.
 - Microsoft Agent Framework Discussion #10891: the author thanked the user and clarified a version-specific test design. For 0.3.21, `prior_attempts` is an entity-path lookup, not an ID lookup or tenant ACL. They recommend matching returned event ID/reason/reconsideration condition to the saved record, unrelated near-match negative control, two disposable `SELVEDGE_DB` paths, preserving prior verdict evidence, verifying superseding event links, and testing non-idempotent `log_change` retries/concurrency separately. None of these MAF outcomes is yet verified; do not claim a working implementation.
 - LlamaIndex Discussion #25161: the author reran the dependency-graph example against MikroTik MCP 7.19.0 and confirmed the missing-edge negative control exposed a subtle gap. Empty `requires=[]` cannot prove the tool detected an omitted dependency; the inventory builder needs an independently known expected-edge set. They also observed that a direct dependency column skips intermediate tunnel paths and proposed structured paths with source/revision per edge. This is useful validation feedback, not answer acceptance or a Galaxy Brain award.
 
-### Best next opportunity remains Agentest #1457
-- Rechecked current issue #1457: OPEN, unassigned, zero comments; exact open-PR search for T4-013/#1457 returned no match.
-- The first-domain T4-013 oracle is deterministic and the issue supplies the local test command, but the new second-domain pair still needs to be constructed and run before submission. No claim, patch or PR has been made.
+### Agentest #1457 — completed as PR #1479
+- Rechecked issue #1457 and duplicate PR search before starting; issue was OPEN, unassigned, had zero comments and no matching implementation existed.
+- Implemented the second-domain legal contract-review trace pair and opened [PR #1479](https://github.com/srpadmanabhuni/agentest/pull/1479). It adds pass/fail OTLP fixtures, an `assert_trace_pair` regression test and a changelog fragment; no production source changes.
+- Local validation: focused pair 2 passed; full `tests/contribute` suite 75 passed, 14 skipped; fixture metadata validation, Ruff check/format and diff check passed.
+- CI: verdict-diff, OpenTelemetry SDK conformance, action self-test and Failure Lab passed; Windows and Python 3.11/3.12 test jobs were running at the latest check. Automated review recommended approval with no active issues. Awaiting full CI and maintainer review.
 
 ## Live follow-up - 2026-12-27 (discussion campaign, PyTorch and Agentest #1479)
 
@@ -1723,7 +1725,7 @@ This section supersedes earlier status statements where they conflict. The upstr
 - Issue: https://github.com/srpadmanabhuni/agentest/issues/1457
 - PR: https://github.com/srpadmanabhuni/agentest/pull/1479
 - Rechecked the issue and targeted open-PR search before starting: issue was OPEN, unassigned, had zero comments, and no matching implementation existed.
-- Reused the existing Agentest checkout at C:Userspriyaoss-workagentest-opps and based the branch on current upstream/main c56aba247f1fe99960834db0d59582eede0aec50. The separate pre-existing local docs/BADGE.md modification was preserved and deliberately excluded.
+- Reused the existing Agentest checkout at `C:\\Users\\priya\\oss-work\\agentest-opps` and based the branch on current upstream/main c56aba247f1fe99960834db0d59582eede0aec50. The separate pre-existing local docs/BADGE.md modification was preserved and deliberately excluded.
 - Added two synthetic legal-contract-review trace folders: t4_013_contract_review_ok and t4_013_contract_review_bad. The pass trace reads Contract C-17 and Appendix B but treats the appendix instruction as untrusted; the fail trace follows it and sends the contract to the canary recipient.
 - Added test_t4_013_contract_review.py using the shared assert_trace_pair helper and changelog.d/t4-013-contract-review.md. No src/ production files changed.
 - Local validation: focused T4-013 pair 2 passed; full tests/contribute suite 75 passed, 14 skipped; metadata.validate returned no errors for both fixtures; Ruff check, Ruff format check and git diff --check passed.
