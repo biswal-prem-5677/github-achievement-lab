@@ -11,7 +11,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 | Measure | Confirmed count | Notes |
 |---|---:|---|
 | Merged pull requests | **21** | Agentest 8, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1 |
-| Open pull requests | **15** | Includes 2 draft Freelancer Escrow DApp PRs |
+| Open pull requests | **14** | Verified with GitHub authored-PR search on 27 Dec 2026; includes 2 draft Freelancer Escrow DApp PRs |
 | Closed without merge | **8** | Excluded from accepted/merged totals; includes Open WebUI #37179, automatically closed by repository policy |
 
 ### Merged contributions
