@@ -2253,3 +2253,37 @@ This section records only changes confirmed in the current GitHub/Gmail checks. 
 - DeepSeek Harness discussion [#16689](https://github.com/deepseek-ai/deepseek-harness/discussions/16689): source inspection supports removing only the two literal trailing bytes `5C 6E` after the profile manifest's closing brace. The responder explicitly did not run Desktop or inspect the user's manifest; treat it as source-based diagnosis, not runtime reproduction.
 - PyTorch issue #211247 reporter says they intend to implement the overwrite-mode fix themselves after maintainer confirmation; no competing patch should be prepared.
 - The connected desktop remained offline during this run, so the current GitHub unread-notification feed count was not refreshed. The last historical count of 65 unread is stale and must not be reported as current.
+
+
+## Notification reconciliation — 2026-12-27 22:57 IST
+
+This pass reviewed the latest notifications supplied by the owner and checked current GitHub issue/PR metadata and available discussion timelines. Existing entries are retained; no duplicate contribution records were created.
+
+### Confirmed actionable/status updates
+- IndicVoiceBench PR #48 remains OPEN, not merged, and GitHub reports mergeable=false at head `a0fc96d3910ccfde0ce7ddf3561d21a49f853876`. The latest timeline still ends with the maintainer's CHANGES_REQUESTED review: align `EvaluationRecord.metadata` with PR #50 using a hash-safe field (exclude the dict from the generated frozen-dataclass hash), preserve absent-vs-empty semantics, and add a hashability regression. No contributor follow-up after that review was found in the fetched PR timeline. Keep this notification unread/actionable; do not merge or push to the contributor's branch.
+- PyTorch PR #211249 remains OPEN, draft, mergeable, at head `d7d0c83a119d40d312341ffe3a79221e54e2a199`. Four workflows remain `action_required` / awaiting maintainer approval; no new CI pass is established. The user's latest comment documents focused smoke checks and static checks, and explicitly states the full PyTorch test module was not run because `expecttest` is unavailable. Keep this notification active; no additional action is currently available to the contributor.
+- SpeechBrain PR #3174 remains OPEN and mergeable at head `4042fd9d43a4d73b6fd5e0c0fd94b29dddbdf6b6`. The latest timeline contains the user's request for maintainer approval of fork-originated workflows; pre-commit, toolkit CI and docs generation remain `action_required`. Copilot's review attempt was quota-blocked, not a substantive review. Keep active; do not claim CI passed.
+- LangChain PR #42668 is CLOSED without merge. The repository bot closed it because the user was not assigned to linked issue #42665. Existing tracker instructions to wait for maintainer assignment remain in force; do not reopen or push the local change before assignment.
+- Pipecat issue #7265 is CLOSED (2026-12-27 15:21 UTC). The issue author states PRs #7451 and #7518 fix the reported multilingual VoiceFormatter behavior on main. No further action or duplicate patch is needed.
+- Agentest issues #1136 and #1338 are CLOSED (2026-12-27 04:32 UTC and 04:30 UTC respectively), consistent with the already-recorded merged fixes. Their notifications are completed/stale and can be marked read.
+- PyTorch issue #211247 remains OPEN. The reporter's previously recorded intent to implement the overwrite fix remains the reason not to prepare a competing patch.
+
+### Discussion replies reviewed; no new code action required
+- Microsoft Agent Framework discussion #10755: the author added recipient-swap and existing-delivery-receipt controls to the handoff test. Our prior stale-approval binding comment remains relevant; no direct maintainer request or code assignment was made.
+- LiteLLM discussion #61574: follow-up comments added a date-sensitive cache-price example and a historical-price reproducibility check. Our prior missing-cache-data and immutable-price-map points remain represented; no explicit request for a new action.
+- DeepEval #4337: the author confirmed the false failures were concentrated in the base model and revised the effect-size interpretation; the judge-variance suggestion was acknowledged. No new action requested.
+- DeepEval #3650: the latest participant proposed separate system-outcome, usable-output and valid-score accounting plus independent retry-exposure flags. Our attempt-ledger proposal remains relevant; no direct request.
+- Agent Framework #10887: the author reported two receipt-loss tests with duplicate suppression and uncertain-outcome recovery, and plans to extend pre-dispatch/interrupted-resume boundaries. Our failure-injection matrix was acknowledged; no action requested.
+- DeepEval #4041: the author validated the fresh-ID re-add control, but same-key reuse across generations remains untested. Our follow-up specified generation-A token retention and a deterministic barrier test. No new reply requiring action.
+- DeepEval #4259: participant endorsed separate effect-success and evidence-coverage reporting; our three-axis proposal remains captured.
+- DeepEval #4360: participant asked that the user's Arabic RAG metric-breakdown response be marked as the answer. This is optional recognition, not a blocker; no answer-marking action was available through the connected GitHub tools.
+- LlamaIndex #25152 and #21359: replies added Arabic retrieval ablation/normalization guidance and temporal-validity testing ideas; no direct request requiring a new response was identified.
+- DeepSeek Harness #16008 and #16686: third-party plugins/workarounds were posted for usage-meter reset and NUL request handling; they are not upstream fixes. Our existing technical distinctions remain useful; no new code action was taken.
+- DeepSeek Harness #16689: a participant supplied source-based corroboration for the literal trailing \\n manifest diagnosis. It remains a diagnosis, not an independently reproduced runtime fix.
+- SGLang issue #62105 remains OPEN; previous report that another contributor intended to take the streaming fix still applies. Do not duplicate.
+
+### Notification cleanup limitation
+- The authenticated Windows GitHub CLI token currently has scopes `gist`, `read:org`, `repo`, and `workflow`, but **does not have the `notifications` scope**. A device authorization request to add `notifications` is now waiting at https://github.com/login/device. No notifications were marked read or deleted in this pass; do not claim inbox cleanup is complete.
+- Current unread feed included the supplied notifications plus older active portfolio notifications. Preserve the active review/CI notifications for IndicVoiceBench #48, PyTorch #211249 and SpeechBrain #3174. Once authorization is completed, mark only completed/stale threads as read and verify the remaining unread feed.
+
+No patch, PR, issue claim, merge, or branch update was made in this reconciliation.
