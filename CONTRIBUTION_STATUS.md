@@ -2287,3 +2287,14 @@ This pass reviewed the latest notifications supplied by the owner and checked cu
 - Current unread feed included the supplied notifications plus older active portfolio notifications. Preserve the active review/CI notifications for IndicVoiceBench #48, PyTorch #211249 and SpeechBrain #3174. Once authorization is completed, mark only completed/stale threads as read and verify the remaining unread feed.
 
 No patch, PR, issue claim, merge, or branch update was made in this reconciliation.
+
+
+## Notification cleanup — 2026-12-27
+
+- GitHub CLI authorization was refreshed successfully; the active token now includes the `notifications` scope.
+- Re-fetched the live notification feed and marked **50 completed, stale, or no-action-needed notification threads as read**, including older notifications from the previous days.
+- Verified the remaining unread feed contains only three intentionally preserved active PR notifications:
+  - IndicVoiceBench #48 — changes requested; hash-safe metadata fix and regression test remain outstanding.
+  - SpeechBrain #3174 — maintainer approval is still needed for fork-originated CI workflows.
+  - PyTorch #211249 — maintainer approval is still needed for CI; full test module has not been run.
+- No issues, pull requests, comments, or contribution records were deleted. The cleanup only marked notification threads as read.
