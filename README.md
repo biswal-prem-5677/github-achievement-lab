@@ -38,6 +38,11 @@ This repository is both an engineering toolkit and the canonical public-facing s
 **GitHub Contribution Lab**
 - [#1 — recognize plural Risks heading in PR-readiness checker](https://github.com/biswal-prem-5677/github-achievement-lab/pull/1)
 
+**Additional repositories**
+- [Offshoring #1 — pin line endings and track local Claude settings](https://github.com/biswal-prem-5677/Offshoring/pull/1)
+- [SentinelAI #1 — add MIT open source license](https://github.com/subhranshuparh/SentinelAI/pull/1)
+- [Coding-Journey #1 — major repository restructure](https://github.com/biswal-prem-5677/Coding-Journey/pull/1)
+
 > Counts are based on confirmed merged states. Closed-but-unmerged work is not counted as accepted.
 
 ## Active pull requests
