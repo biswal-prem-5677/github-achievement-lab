@@ -1958,3 +1958,19 @@ This batch adds **25 successfully posted, individually verified GitHub Discussio
 - #4348 is already covered above; no additional issue comment or PR was posted in this reconciliation.
 
 No new PR, issue claim, or discussion post was created in this pass. All updates above are based on fetched GitHub issue/PR timelines and exact-head workflow logs.
+
+
+## Live contribution — 2026-12-27 (SGLang response association)
+
+### SGLang issue #62105 — routed-expert metadata follows stream arrival order
+- Issue: https://github.com/sgl-project/sglang/issues/62105
+- Posted a source-backed technical comment: https://github.com/sgl-project/sglang/issues/62105#issuecomment-8116119118
+- Confirmed in current `serving_completions.py`: streaming stores routed-expert payloads by result `index`, then selects the first non-`None` payload in dictionary insertion order, while the final response-level `sglext` event uses the last `content` item's `meta_info.id`. Under reversed completion order, the ID and expert payload can therefore refer to different prompts.
+- Compared the buffered path: `_build_completion_response` takes response-level routed experts from `ret[0]`. The comment recommends preserving that existing response-level contract by selecting the original index-0 result and its paired request ID deterministically, rather than selecting whichever payload arrived first; it also recommends tests for both delivery orders and index-0-without-payload.
+- GitHub accepted the comment (ID 8116119118). No PR was opened, no issue ownership was claimed, and no implementation was pushed. Await maintainer discussion before considering a patch, because the response-level field contract may need an explicit decision.
+
+### Duplicate checks from the same opportunity scan
+- LangChain #42651 is already covered by closed PR #42652 and has multiple contributors, including the reporter, proposing fixes; do not duplicate.
+- LangChain #40935 has prior competing PRs #40978/#41626 and a contributor awaiting maintainer approval; do not duplicate.
+- SGLang #62107 already has open PR #62108; do not duplicate.
+- SGLang #62106 says it is fixed by PR #39298; do not duplicate.
