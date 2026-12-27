@@ -1792,3 +1792,49 @@ The discussion target is **at least 25 substantive contributions**. The previous
 - No Codex/ChatGPT co-author trailer, generated-by line, AI attribution footer, or tool-branded signature was added to the 16 posted replies.
 - The replies are ordinary account-authored technical comments. No answer acceptance, maintainer endorsement, or achievement credit is claimed.
 - No duplicate reply was posted to the previously completed nine discussions.
+
+
+## Discussion campaign follow-up — 2026-12-27 (25 additional verified comments)
+
+This batch adds **25 successfully posted, individually verified GitHub Discussion comments**. Combined with the earlier 25 verified comments in this ledger, the campaign now records **50 verified comments**. No accepted answer, maintainer endorsement or Galaxy Brain credit is claimed.
+
+### SpeechBrain — 12 comments
+1. [#2961 — DDP validation metrics](https://github.com/speechbrain/speechbrain/discussions/2961#discussioncomment-20791761): explained rank-local metric accumulation and why rank-level WER percentages must not be averaged; recommended global aggregation of hypotheses/references or error counts.
+2. [#3021 — enrolled voiceprints and call-centre diarization](https://github.com/speechbrain/speechbrain/discussions/3021#discussioncomment-20791762): separated anonymous diarization from enrolled-agent identification, with calibrated thresholds and unknown-speaker handling.
+3. [#2980 — alternatives to Orion](https://github.com/speechbrain/speechbrain/discussions/2980#discussioncomment-20791763): outlined an Optuna wrapper around the recipe, isolated trial artifacts, fixed validation and reproducibility safeguards.
+4. [#2935 — SpeechBrain Whisper to ONNX](https://github.com/speechbrain/speechbrain/discussions/2935#discussioncomment-20791764): clarified that foreign_class is a loader, proposed an encoder-first export path and parity tests.
+5. [#2920 — Resepformer MACs](https://github.com/speechbrain/speechbrain/discussions/2920#discussioncomment-20791765): covered MAC/FLOP convention, fixed input shapes, profiler limitations and model-only accounting.
+6. [#2880 — spectral diarization clustering](https://github.com/speechbrain/speechbrain/discussions/2880#discussioncomment-20791766): noted the deprecated import path, label-to-segment alignment and diagnostics for returned cluster labels.
+7. [#2825 — Indian English language identification](https://github.com/speechbrain/speechbrain/discussions/2825#discussioncomment-20791767): distinguished language identification from accent recognition and recommended held-out Indian-English evaluation.
+8. [#2811 — multilingual pronunciation assessment](https://github.com/speechbrain/speechbrain/discussions/2811#discussioncomment-20791768): proposed language-specific G2P, forced alignment, phoneme-level errors and per-language calibration.
+9. [#2873 — TensorBoard resume step reset](https://github.com/speechbrain/speechbrain/discussions/2873#discussioncomment-20791769): traced the issue to TensorboardLogger's in-memory global_step counters and suggested epoch-aware logging.
+10. [#2862 — WER/CER convergence after three epochs](https://github.com/speechbrain/speechbrain/discussions/2862#discussioncomment-20791770): outlined checks for oversampling, held-out splits, decoding, optimizer state and overfitting.
+11. [#2859 — four-speaker dynamic mixing](https://github.com/speechbrain/speechbrain/discussions/2859#discussioncomment-20791771): identified the current pipeline's three-speaker output contract and specified the required s4 target propagation.
+12. [#2745 — local SpeechBrain model loading](https://github.com/speechbrain/speechbrain/discussions/2745#discussioncomment-20791773): explained local source-directory loading, required custom interface artifacts and the dynamic-import trust boundary.
+
+### Microsoft Agent Framework — 13 comments
+13. [#3776 — ChatHistoryProviderFactory and Responses history](https://github.com/microsoft/agent-framework/discussions/3776#discussioncomment-20791774): explained the ConversationId/MessageStore exclusivity and recommended a single history source per thread.
+14. [#3753 — Semantic Kernel vs Agent Framework production strategy](https://github.com/microsoft/agent-framework/discussions/3753#discussioncomment-20791775): recommended reversible application-owned abstractions, pinned versions and migration tests without guessing a GA date.
+15. [#3445 — Temporal durability integration](https://github.com/microsoft/agent-framework/discussions/3445#discussioncomment-20791776): separated deterministic Temporal workflows, idempotent activities, app persistence and agent execution.
+16. [#3409 — streaming an agent used as a tool](https://github.com/microsoft/agent-framework/discussions/3409#discussioncomment-20791778): distinguished nested tool-result buffering from handoff streaming and suggested event-boundary instrumentation.
+17. [#3323 — threads and shared state in hierarchical agents](https://github.com/microsoft/agent-framework/discussions/3323#discussioncomment-20791779): recommended per-specialist threads with a typed shared case/task record and explicit handoff artifacts.
+18. [#2905 — Foundry workflow as a tool](https://github.com/microsoft/agent-framework/discussions/2905#discussioncomment-20791780): proposed a narrow application-owned tool adapter and noted the need to verify native support for the exact package version.
+19. [#2495 — Responses API state in AG-UI](https://github.com/microsoft/agent-framework/discussions/2495#discussioncomment-20791781): explained per-thread previous_response_id persistence, concurrency control and cancelled-stream handling.
+20. [#2030 — reading and summarizing thread history](https://github.com/microsoft/agent-framework/discussions/2030#discussioncomment-20791782): recommended supported message-store/history-provider boundaries and preserving immutable event history.
+21. [#3073 — image-generation usage metadata](https://github.com/microsoft/agent-framework/discussions/3073#discussioncomment-20791798): distinguished typed SDK response from raw HTTP metadata and recommended checking the redacted response body before assuming usage is absent.
+22. [#2029 — dynamically generated multi-tenant agents](https://github.com/microsoft/agent-framework/discussions/2029#discussioncomment-20791799): recommended route-bound tenant/agent resolution, authorization and config-versioned cache isolation.
+23. [#1923 — persistent ERP assistant architecture](https://github.com/microsoft/agent-framework/discussions/1923#discussioncomment-20791800): separated conversation, business-task and retrieval state, with approval-bound idempotent actions.
+24. [#1778 — system message and thread history](https://github.com/microsoft/agent-framework/discussions/1778#discussioncomment-20791801): distinguished agent instructions from conversation messages and recommended supported history-store rendering.
+25. [#1709 — choosing Agent Framework model clients](https://github.com/microsoft/agent-framework/discussions/1709#discussioncomment-20791802): differentiated Foundry-hosted agent clients from Azure OpenAI and direct OpenAI model clients.
+
+### Quality and integrity notes
+- All 25 comments were posted successfully and the returned comment URLs were checked. No partial/failed mutation entries are counted.
+- The 25 discussions were selected from Q&A categories with no accepted answer and no existing comments at selection time; no duplicate comment was added to the earlier 25 discussions.
+- The replies are technical guidance, not claims of tested code unless the comment explicitly describes source inspection. No answer acceptance or badge credit is claimed.
+- No co-author trailer, generated-by signature, AI attribution footer or tool-branded signature was added.
+
+### Agentest PR #1479 — merged
+- [PR #1479](https://github.com/srpadmanabhuni/agentest/pull/1479) is now **CLOSED/MERGED** (GitHub API reports merged=true) at commit `8b98272d59027f116a1f942bd0f6b690cf69cb32`.
+- Maintainer review by musi22 approved the PR and confirmed all eight checks were green: Python 3.11, Python 3.12, Windows, OpenTelemetry SDK conformance, Failure Lab, diff, action self-test and PR recording.
+- The PR contains only the T4-013 fixture pair, dedicated regression test and changelog fragment; no production source change.
+- This supersedes the earlier “awaiting full CI and maintainer review” status for #1479.
