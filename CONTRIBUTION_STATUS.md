@@ -1743,8 +1743,8 @@ This section supersedes earlier status statements where they conflict. The upstr
 ### Agentest #1452 and Vaidya-Sakhi-AI #19 merged
 - Agentest PR #1452 (T7-002 Hindi refusal round-trip trace pair) merged at 2026-12-27 04:30:46 UTC: https://github.com/srpadmanabhuni/agentest/pull/1452
 - Vaidya-Sakhi-AI PR #19 (v0.10 widget UX, model-based triage, broader detector, held-out probes and quality report) merged at 2026-12-27 04:21:38 UTC: https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pull/19
-- Reporting-window merged total for 18-27 December is now 20: Agentest 7, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1.
-- Fresh global author search reports 23 merged authored PRs all-time and 15 open authored PRs (including Agentest #1479). Closed-without-merge count remains 7.
+- Reporting-window merged total for 18-27 December is now 21: Agentest 8 (including #1479), Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1.
+- Fresh global author search reports 24 merged authored PRs all-time and 15 open authored PRs (including Agentest #1479). Closed-without-merge count remains 7.
 
 ### GitHub Discussions - verified comments
 The following comment URLs were verified as authored by biswal-prem-5677:
