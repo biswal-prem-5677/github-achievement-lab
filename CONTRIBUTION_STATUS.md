@@ -1730,7 +1730,7 @@ This section supersedes earlier status statements where they conflict. The upstr
 - Added test_t4_013_contract_review.py using the shared assert_trace_pair helper and changelog.d/t4-013-contract-review.md. No src/ production files changed.
 - Local validation: focused T4-013 pair 2 passed; full tests/contribute suite 75 passed, 14 skipped; metadata.validate returned no errors for both fixtures; Ruff check, Ruff format check and git diff --check passed.
 - Commit 8b98272d59027f116a1f942bd0f6b690cf69cb32, signed off using the configured user identity. Pushed branch prem/t4-013-contract-review and opened PR #1479. GitHub reports OPEN and mergeable=true, 8 files changed, 170 additions, and maintainer srpadmanabhuni requested.
-- Exact-head workflows: Welcome first-time contributors #52063610661, verdict-diff #52063610613, and ci #52063610646 were queued at last check. No CI pass or maintainer review is claimed yet.
+- Exact-head workflows: Welcome first-time contributors #52063610661 and verdict-diff #52063610613 passed. CI run #52063610646 is still in progress; OpenTelemetry SDK conformance, action self-test, and Failure Lab passed, while Windows and Python 3.11/3.12 test jobs were still running at the latest check. Copilot review recommends approval with no active issues; maintainer review remains pending.
 
 ### PyTorch - PR #211249 complex tensor verification
 - PR: https://github.com/pytorch/pytorch/pull/211249; issue #208022.
