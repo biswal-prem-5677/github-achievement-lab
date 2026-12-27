@@ -2037,3 +2037,26 @@ Counting rule: only merged fixes or issues closed with a verified completed outc
 25. [Langfuse #21491](https://github.com/langfuse/langfuse/discussions/21491) - versioned retrieval-artifact provenance and derived staleness states for RAG evaluations.
 
 **Follow-up rule:** monitor replies and maintainer feedback on these threads; do not repost the same advice, and only update acceptance/recognition status when the repository visibly confirms it.
+
+
+## PR reconciliation - 2026-12-27
+
+### Confirmed merges
+- Agentest PR [#1333](https://github.com/srpadmanabhuni/agentest/pull/1333) is **merged** (2026-12-25 08:38:59 UTC). This adds the ninth confirmed Agentest merge; the repository-wide merged count is now 22 (previously 21). Agentest #1161, #1328 and #1330 are also confirmed merged; #1161's current head checks are successful.
+- Existing Vaidya-Sakhi-AI, Caladan, Guardrail Proxy and tracker merge totals remain unchanged.
+
+### Open PRs and current blockers
+- **SpeechBrain #3174** — open, mergeable; head `4042fd9d43a4d73b6fd5e0c0fd94b29dddbdf6b6`. Pre-commit, toolkit CI and docs-generation workflows all show `action_required`; maintainer authorization is needed.
+- **SGLang #61321** — open, mergeable; head `61981337bc4174fe6ccf093fecd2c27064dd76dd`. Title is corrected. Fork-originated workflows remain `action_required`. The focused `/rerun-test` request was rejected by repository permissions; the earlier maintainer request is still the correct next step. Do not retry the contributor-only command.
+- **PyTorch #211177** — open, mergeable; head `774ec446ae2d04dfbb06f01f7e04ce7bda0bbf15`. Pull, BC Lint, docs-build, Auto Request Review and Lint workflows are `action_required`. The `@pytorchbot label "topic: not user facing"` request was posted at [comment](https://github.com/pytorch/pytorch/pull/211177#issuecomment-8116700810); label application remains unconfirmed.
+- **PyTorch #211249** — open, mergeable; head `d7d0c83a119d40d312341ffe3a79221e54e2a199`. Lint, pull, docs-build and BC Lint are `action_required`. Focused smoke/static checks were reported in [comment](https://github.com/pytorch/pytorch/pull/211249#issuecomment-8112774062); the full test module was not run locally because `expecttest` is unavailable.
+- **DeepEval #4254** — open, mergeable; head `f5d0ce8b74cd0cd2b7c3ababfd01b4916a9c1b10`. Core and Metrics CI fail on the SQLite warning-format test and `test_every_system_one_metric_uses_its_system_one_model`. Both same failures are present on base commit `3b6a94b1a5e84e13b7fe40cf6a3f43b4d97524e7`; the existing evidence is recorded in [comment](https://github.com/confident-ai/deepeval/pull/4254#issuecomment-7983884324). Other relevant checks passed; do not label overall CI green.
+- **DeepEval #4370** — open, mergeable; head `7cae15f648ccd00f1cd872c1dd7806e8e1e60b08`. Core and Metrics fail with the same two tests that fail on the same base commit. The changed files are only transcription-accuracy utility/test files, so neither failure overlaps the PR diff. Title, lint, Confident tests and integration checks pass. Evidence was posted in [comment](https://github.com/confident-ai/deepeval/pull/4370#issuecomment-8117486039); overall CI remains failing due to baseline failures.
+- **Ray #69434** — open, mergeable; head `eaa354fc06202e718b4689a527960b705e1e247b`. No `pull_request` workflow runs were returned for the current head. Gemini Code Assist reports no actionable review comments; human review and full CI remain pending.
+- **ForgeHand #24, #25 and #26** — all open and mergeable. No `pull_request` workflow runs were returned for the current heads. #24's environment-protection issue remains a blocker; no new human review was found.
+- **IndicVoiceBench #24 and #46** — open and mergeable; CodeQL/CI on #24 and CI on #46 are green. Independent review is still needed.
+
+### Follow-up discipline
+- Do not rerun workflows that require maintainer authorization or repository write permission.
+- Do not describe baseline-failing CI as green; preserve the exact failing test names and base SHA.
+- Do not count bot review confidence, a posted label command, or a pending workflow as maintainer approval.
