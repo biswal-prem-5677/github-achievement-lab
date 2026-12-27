@@ -1689,3 +1689,28 @@ This entry supersedes earlier status notes for the items below.
 
 ### Notification coverage
 - The connected GitHub integration exposes PR/issue snapshots, comments, review threads, workflow runs and search, but no notification-inbox listing action. Tracked timelines and exact-head workflow states were checked; the full GitHub notification inbox cannot be certified.
+
+
+## Additional live corrections — 2026-12-27 06:49 IST
+
+### Review-thread correction for Agentest #1452
+- Re-fetched GraphQL review threads after the prior section was written. All three automated findings (changelog format, required `assert_trace_pair`, and unsafe tool-call detail assertion) are RESOLVED and OUTDATED on head `911d0371d8e419c6004f5c0cc6df939ed3777308`. The exact-head `ci` and `verdict-diff` workflows both succeeded. PR remains open/mergeable; maintainer review is still pending. The earlier statement that the tool-detail finding remained active is superseded.
+
+### Other tracked PR refresh
+- PyTorch #211177 remains OPEN/mergeable at head `774ec446ae2d04dfbb06f01f7e04ce7bda0bbf15`. Its current workflows (`pull`, `BC Lint`, `docs-build`, `Auto Request Review`, `Lint`) all report `action_required`, i.e. maintainer-gated and not executed; do not report CI success or failure.
+- SGLang #61321 remains OPEN; GitHub now reports mergeable=true (previous ledger status said false). Nine workflows on head `61981337bc4174fe6ccf093fecd2c27064dd76dd` report `action_required`; no tests ran.
+- DeepEval #4370 remains OPEN/mergeable. Lint, title, Confident and integration workflows succeeded; Py Core and Py Metrics failed on current head. No new human review/merge confirmed.
+- DeepEval #4254 remains OPEN/mergeable; no new state transition established in this check.
+- Ray #69434 remains OPEN/mergeable; no PR workflow runs returned for current head. Gemini bot review is not human maintainer approval.
+- vLLM #77284 and dependency #73918 remain OPEN/mergeable; no new maintainer response after the recorded scope agreement. Continue to wait for #73918 before revisiting the dependent split-end-tag case.
+- Pipecat #7605 is now CLOSED without merge (updated 2026-12-25T03:43:43Z). This supersedes older ledger notes describing it as open/merge-conflicted. No merge commit exists; preserve as closed-unmerged, do not reopen without a maintainer request.
+- SGLang #61094 remains OPEN/mergeable; overlapping follow-up was reverted and the maintainer disposition is pending.
+
+### New discussion replies from Gmail notification search
+- IndicVoiceBench Discussion #49: the respondent agreed with the record-level code-switching approach for v1 and identified a concrete loss bug: `validate_record()` constructs only the six required fields, so `metadata.code_switch_languages` is discarded. They recommend separate BCP 47 tags (`bn`, `en`), distinguish unassessed switch metadata (omit field) from assessed-no-switch (`[]`), and add WER/CER regression coverage for a synthetic Bengali-English example. A targeted open-PR search for `validate_record metadata code_switch` returned no match. Current `records.py` confirms the six-field-only construction. This is a maintainer-backed design direction, but no patch has been started; discuss API/metadata preservation and test scope before implementation.
+- Microsoft Agent Framework Discussion #10891: the author thanked the user and clarified a version-specific test design. For 0.3.21, `prior_attempts` is an entity-path lookup, not an ID lookup or tenant ACL. They recommend matching returned event ID/reason/reconsideration condition to the saved record, unrelated near-match negative control, two disposable `SELVEDGE_DB` paths, preserving prior verdict evidence, verifying superseding event links, and testing non-idempotent `log_change` retries/concurrency separately. None of these MAF outcomes is yet verified; do not claim a working implementation.
+- LlamaIndex Discussion #25161: the author reran the dependency-graph example against MikroTik MCP 7.19.0 and confirmed the missing-edge negative control exposed a subtle gap. Empty `requires=[]` cannot prove the tool detected an omitted dependency; the inventory builder needs an independently known expected-edge set. They also observed that a direct dependency column skips intermediate tunnel paths and proposed structured paths with source/revision per edge. This is useful validation feedback, not answer acceptance or a Galaxy Brain award.
+
+### Best next opportunity remains Agentest #1457
+- Rechecked current issue #1457: OPEN, unassigned, zero comments; exact open-PR search for T4-013/#1457 returned no match.
+- The first-domain T4-013 oracle is deterministic and the issue supplies the local test command, but the new second-domain pair still needs to be constructed and run before submission. No claim, patch or PR has been made.
