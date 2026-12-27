@@ -12,7 +12,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 |---|---:|---|
 | Merged pull requests | **20** | Agentest 7, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1 |
 | Open pull requests | **15** | Includes 2 draft Freelancer Escrow DApp PRs |
-| Closed without merge | **7** | Excluded from accepted/merged totals |
+| Closed without merge | **8** | Excluded from accepted/merged totals; includes Open WebUI #37179, automatically closed by repository policy |
 
 ### Merged contributions
 
@@ -75,6 +75,8 @@ This repository is both an engineering toolkit and the canonical public-facing s
 - IndicVoiceBench PR [#47](https://github.com/biswal-prem-5677/indicvoicebench/pull/47) by an external contributor merged; PR [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48) is under requested changes, and Q&A discussion [#49](https://github.com/biswal-prem-5677/indicvoicebench/discussions/49) is open for code-switching schema feedback.
 - Rechecked earlier targets: MTEB #6460, Agentest #1273, PyTorch #210897 and LiteLLM #60871 are already fixed, merged, or covered by other contributors. Cognee #7419/#7422 have contributor-owned fixes in progress; #7444 has a reporter-prepared fix. No duplicate work was started.
 - Ray issue [#69428](https://github.com/ray-project/ray/issues/69428) now has our open fix PR [#69434](https://github.com/ray-project/ray/pull/69434); the PR is mergeable, DCO passes, and full CI/maintainer review are pending. Ray Discussions are disabled.
+- SpeechBrain PR [#3174](https://github.com/speechbrain/speechbrain/pull/3174) fixes the speaker-level WER reference-count bug in issue #3154; five focused tests and static checks passed, maintainer review is pending.
+- Open WebUI PR [#37179](https://github.com/open-webui/open-webui/pull/37179) was automatically closed because it targeted `main` and lacked CLA confirmation. The repository also requires explicit maintainer requests before code PRs. It is recorded as closed without merge; the tested reference branch is linked in issue [#37136](https://github.com/open-webui/open-webui/issues/37136), and no PR was reopened.
 
 ## Quality bar
 
