@@ -2513,3 +2513,13 @@ The live unread notification feed was checked after cleanup and returned no unre
 - Substantive Discussion answers/comments: **12 / 50 (24%)**.
 - New substantive PRs: **2 / 25 (8%)** — Agentest #1538 and PyTorch #211332.
 - The 100-activity stretch total is still not certified; no unverified aggregate is claimed.
+
+## Additional deterministic-evaluation discussion — 2026-12-28
+
+- [DeepEval #4018](https://github.com/confident-ai/deepeval/discussions/4018#discussioncomment-20817833): suggested a field-level regression matrix for deterministic JSON privacy checks (both output fields, forbidden extra keys, missing/empty/oversized fields, invalid JSON and escaped `@`), plus an offline CI guard proving no model/network call is made.
+
+### Latest verified daily totals — 2026-12-28
+
+- Substantive Discussion answers/comments: **13 / 50 (26%)**.
+- New substantive PRs: **2 / 25 (8%)** — Agentest #1538 and PyTorch #211332.
+- The 100-activity stretch total is not certified. No PR target is claimed complete.
