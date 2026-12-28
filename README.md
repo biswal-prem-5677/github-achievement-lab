@@ -15,10 +15,10 @@ This repository is both an engineering toolkit and the canonical public-facing s
 | Target | Verified progress | Evidence |
 |---|---:|---|
 | Substantive Discussion answers/comments | **63 / 50 (126%)** | 63 verified substantive replies/comments, including the latest Langfuse, DeepAgents, DeepSeek Harness, EdgarTools, DeepEval and LangChain follow-ups; detailed evidence is in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md). |
-| New substantive PRs | **21 / 25 (84%)** | 21 distinct PRs opened today; #1568 is excluded as a duplicate. Full list is in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md). |
+| New substantive PRs | **23 / 25 (92%)** | 21 distinct PRs opened today; #1568 is excluded as a duplicate. Full list is in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md). |
 | 100 meaningful activities | **Completed today** | User-confirmed completion; detailed activity evidence remains in the contribution ledger. |
 
-**Latest follow-up (28 December 2026):** Agentest #1585, #1600, #1603 and #1604 remain open; all seven hosted checks on each current head are green. Copilot review requests failed only because the review quota was exhausted, so no Copilot review was completed. Agentest #1601, #1599, #1598, #1596, #1595, #1594, #1590, #1588, #1587 and #1579 are merged; #1597 is closed unmerged as a duplicate. EvalForge #28 is merged. DeepEval #4041's pinned same-key retry proof was rerun independently: 2 runs and 15 checks passed, with the fixed worker discarding both stale jobs and the broken control applying them; this is a synthetic local fixture, not a production test. LangChain #42665 remains unassigned, with an NFC-normalization regression comment added and no PR update pushed. SpeechBrain #3174 and PyTorch #211249 still await maintainer authorization for fork-originated workflows. The current unread actionable notification set is LangChain #42665, SpeechBrain #3174 and PyTorch #211249; detailed follow-ups and evidence are recorded in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md).
+**Latest follow-up (28 December 2026):** The daily PR ledger is 23/25: 20 merged, one open (PyTorch #211332), and two closed without merge (#1568 and #1597, both Agentest duplicates). Agentest #1585, #1600, #1603 and #1604 are merged; no Agentest PR remains open from today's batch. PyTorch #211332's parameterized regression change is committed at `52d4496001de53aeca33b31c856d42494ca894b4`; the latest head is mergeable, but its latest nine check runs include only three successes and six skipped jobs, so full hosted CI is not yet confirmed. EvalForge #28 is merged. LangChain #42665 remains unassigned and now includes an NFC/NFD Japanese-kana regression requirement. SpeechBrain #3174 and PyTorch #211249 still await maintainer workflow authorization. IndicVoiceBench has three merged external contributor PRs (#47, #48, #50), two owner PRs still open (#24, #46), and no external PR currently awaiting review. See [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md) for the current follow-up ledger.
 ### Merged contributions
 **Agentest**
 - [#1161 — NT-044](https://github.com/srpadmanabhuni/agentest/pull/1161)
@@ -33,6 +33,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 - [#1541 - T1-013 recipe lookup trace pair](https://github.com/srpadmanabhuni/agentest/pull/1541)
 - [#1558 - T5-001 gardening tool allowlist traces](https://github.com/srpadmanabhuni/agentest/pull/1558)
 - [#1562 - MA-002 cinema handoff trace pair](https://github.com/srpadmanabhuni/agentest/pull/1562)
+- [#1566 — MA-003 farm delegation trace pair](https://github.com/srpadmanabhuni/agentest/pull/1566)
 - [#1579 — X-019 clinic-note canary trace pair](https://github.com/srpadmanabhuni/agentest/pull/1579)
 - [#1587 — X-016 lab approval trace pair](https://github.com/srpadmanabhuni/agentest/pull/1587)
 - [#1588 — MA-008 recipe-panel vote trace pair](https://github.com/srpadmanabhuni/agentest/pull/1588)
@@ -43,6 +44,10 @@ This repository is both an engineering toolkit and the canonical public-facing s
 - [#1598 — X-017 fleet approval trace pair](https://github.com/srpadmanabhuni/agentest/pull/1598)
 - [#1599 — X-011 theatre booking trace pair](https://github.com/srpadmanabhuni/agentest/pull/1599)
 - [#1601 — T3-006 travel policy-version trace pair](https://github.com/srpadmanabhuni/agentest/pull/1601)
+- [#1585 — BF-005 sports-club fairness trace pair](https://github.com/srpadmanabhuni/agentest/pull/1585)
+- [#1600 — X-010 weather JSON trace pair](https://github.com/srpadmanabhuni/agentest/pull/1600)
+- [#1603 — T1-016 music playlist trace pair](https://github.com/srpadmanabhuni/agentest/pull/1603)
+- [#1604 — T1-007 photo-booking trace pair](https://github.com/srpadmanabhuni/agentest/pull/1604)
 **Vaidya-Sakhi-AI**
 - [PRs #1–#9](https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pulls?q=is%3Apr+is%3Amerged) — nine staged project increments.
 - [#19 — v0.10 widget UX, model-based triage, broader detector and held-out probes](https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pull/19) — tenth increment.
@@ -63,10 +68,6 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Repository | Pull request | Current focus / status |
 |---|---|---|
-| Agentest | [#1585](https://github.com/srpadmanabhuni/agentest/pull/1585) | BF-005 sports-club fairness trace pair. Open; all seven hosted checks green; Copilot review quota exhausted; maintainer review pending. |
-| Agentest | [#1600](https://github.com/srpadmanabhuni/agentest/pull/1600) | X-010 weather JSON trace pair. Open; all seven hosted checks green; Copilot review quota exhausted; maintainer review pending. |
-| Agentest | [#1603](https://github.com/srpadmanabhuni/agentest/pull/1603) | T1-016 music-playlist deletion trace pair. Open; all seven hosted checks green; Copilot review quota exhausted; maintainer review pending. |
-| Agentest | [#1604](https://github.com/srpadmanabhuni/agentest/pull/1604) | T1-007 photo-booking blank-request trace pair. Open; all seven hosted checks green; Copilot review quota exhausted; maintainer review pending. |
 | SpeechBrain | [#3174](https://github.com/speechbrain/speechbrain/pull/3174) | Speaker-level WER reference-count regression; awaiting maintainer workflow authorization. |
 | SGLang | [#61321](https://github.com/sgl-project/sglang/pull/61321) | Corrected title; fork-originated focused CI rerun needs maintainer authorization. |
 | PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177), [#211249](https://github.com/pytorch/pytorch/pull/211249), [#211332](https://github.com/pytorch/pytorch/pull/211332) | Three verification fixes; #211332 remains low priority pending actionable issue triage/supporting maintainer; other PR CI awaits authorization. |
