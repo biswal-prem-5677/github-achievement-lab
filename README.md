@@ -88,7 +88,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 - 27 December 2026: posted **50 verified substantive GitHub Discussion replies** across LlamaIndex, DeepEval, Microsoft Agent Framework, MCP, SGLang, LiteLLM, SpeechBrain and Langfuse. The topic-by-topic ledger is in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md#discussion-contributions-2026-12-27); none is represented as accepted or badge-earning.
 - LangChain issue [#42665](https://github.com/langchain-ai/langchain/issues/42665): the issue reporter approved the boundary-aware mixed-script BM25 tokenizer approach; repository-maintainer assignment is still pending. A corrected implementation is committed locally with 76 focused tests passing; it is not pushed or reopened.
-- IndicVoiceBench incoming contributor PR [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48): the contributor subsequently aligned metadata with #50 and added hashability coverage. The updated head has been approved after diff review; contributor reports 35 tests and Ruff passing. Current hosted CI is `action_required`, so merge remains blocked until authorized and green.
+- IndicVoiceBench incoming contributor PR [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48): the updated head aligns metadata with #50 and adds hashability coverage. Independent local verification: 35 tests passed, but Ruff check fails with E702/E501 and Ruff format check fails on `tests/test_bn_en_fixture.py:54`. A follow-up CHANGES_REQUESTED review was submitted; the workflow for this head was authorized and queued. Do not merge until the contributor fixes lint/format and hosted CI is green.
 
 ## Quality bar
 
