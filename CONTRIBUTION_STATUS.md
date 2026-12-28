@@ -3125,3 +3125,10 @@ The previous 42/50 ledger entries remain intact; no comments were counted twice.
 - README contribution section was repaired: literal backslash-n sequences were removed, the Markdown table was rebuilt, new #1599/#1600 entries were added, and counts were corrected to 29 merged / 25 open / 13 closed-unmerged.
 - The 100-meaningful-activities target remains **not certified**. No duplicate PR or new discussion reply was created during this reconciliation.
 - Notification inbox cannot be read or mutated by the available connected GitHub API methods in this session. The screenshot shows recent items, but is not a complete current inbox feed. Do not claim unread notifications were cleared. Items requiring direct notification audit remain SpeechBrain #3174, PyTorch #211249 and the newer entries shown in the supplied screenshot.
+
+
+## Latest notification reconciliation - 2026-12-28
+
+- Authenticated unread GitHub feed currently contains **6** items: Agentest #1598, #1599, #1600 and #1601 (new PRs awaiting hosted CI/review), SpeechBrain #3174, and PyTorch #211249.
+- The four new Agentest notifications were preserved as actionable. SpeechBrain and PyTorch notifications were preserved because their hosted workflows still need maintainer authorization.
+- Authored PR counts remain **29 merged, 26 open, 13 closed without merge**. New substantive PRs opened today: **19 / 25 (76%)**. Discussion ledger: **56 / 50 (112%)**.
