@@ -21,7 +21,7 @@ Counts are based on live GitHub pull-request search for `author:biswal-prem-5677
 - **LangChain #42665:** a maintainer endorsed the proposed Unicode/CJK tokenizer direction, but the issue remains unassigned. PR #42668 was automatically closed because assignment was missing. Do not reopen or submit another PR until assignment is confirmed; compare against the existing closed implementation first.
 - **SGLang #61321:** remains open. Nine fork-originated CI runs are `action_required` and no jobs executed; a maintainer must authorize the workflow. The separate #61094 PR was closed unmerged as superseded, so it is not counted as merged.
 - **IndicVoiceBench #50:** incoming community PR by `stevef24` is merged at `bc42625e63fbf1d49a6f6251bbc7f7cbdfb40f00`. It is not included in authored PR totals.
-- **Secure GraphRAG:** latest CI Quality Gate run #37 failed only in `live-stack-integration`; frontend build, lint, security scan, three Python test jobs, and verifier quality gate succeeded. CodeQL run #10 failed on the earlier commit `91e5047`; its analysis result must not be treated as a current-head result.
+- **Secure GraphRAG:** latest CI Quality Gate run #37 failed only in `live-stack-integration` because the configured Neo4j endpoint rejected authentication; the Redis integration test passed. Frontend build, lint, security scan, three Python test jobs, and verifier quality gate succeeded. CodeQL run #10 failed on the earlier commit `91e5047`; its analysis result must not be treated as a current-head result.
 - **Waiting on maintainers:** SpeechBrain #3174 and PyTorch #211249 have fork-originated workflows awaiting approval. PyTorch #211177 remains a draft pending runtime/CI validation. Ray #69434 remains open.
 
 ## Documentation map
