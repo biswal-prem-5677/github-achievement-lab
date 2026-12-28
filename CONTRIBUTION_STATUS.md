@@ -2912,3 +2912,21 @@ The previous 42/50 ledger entries remain intact; no comments were counted twice.
 - All-time authored merged PRs: **28**. Current open authored PR portfolio: **16**.
 - Current unread notifications: **3** - Agentest #1566 (maintainer merge condition/CI), SpeechBrain #3174 and PyTorch #211249 (both awaiting upstream workflow authorization). Completed #1562 and duplicate #1568 notifications were marked read.
 - The broader 100-meaningful-activities target remains **not certified**; do not infer it from discussion comments, PRs, CI jobs or tracker updates without a separate evidence ledger.
+
+
+## Latest notification and PR reconciliation - 2026-12-28
+
+- DeepEval [PR #4254](https://github.com/confident-ai/deepeval/pull/4254) was closed without merge after the maintainer/contributor identified earlier duplicate PR #4247. DeepEval [PR #4370](https://github.com/confident-ai/deepeval/pull/4370) was also closed without merge. Neither is counted as merged or open. Their closure notifications were marked read.
+- DeepEval discussion [#4337](https://github.com/confident-ai/deepeval/discussions/4337) received a new reply identifying unclosed Python fences as false passes. A follow-up was posted: incomplete Python fences at end-of-answer should count as invalid, with separate parse-rate and incomplete-fence metrics; the notification was marked read.
+- Agentest #1566: the earlier CI run failed because the MA-003 changelog fragment had a UTF-8 BOM. The branch fix is present in cf11afdb. The latest CI run 52230615886 has verdict-diff, Python 3.12, OTEL conformance, action self-test and Failure Lab green; Python 3.11 and Windows jobs were still pending at the latest check. The old failure notification was marked read; continue monitoring the active run.
+- Agentest #1579 remains open; no hosted workflow runs had appeared at the latest check. Local validation remains 111 passed / 13 skipped, changelog tests 2 passed, Ruff and JSON checks passed.
+- The weekly Agentest 21–27 Dec release/contributor summary was read; no response was required. Its notification was marked read.
+- Current unread notifications: **2** — SpeechBrain #3174 and PyTorch #211249, both awaiting upstream workflow authorization.
+
+### Corrected current totals - 2026-12-28
+
+- Substantive discussion answers/comments: **56 / 50 (112%)**.
+- New substantive PRs opened today: **7 / 25 (28%)**.
+- All-time authored merged PRs: **28**.
+- Current open authored PRs: **15**.
+- The 100-meaningful-activities target remains not certified.
