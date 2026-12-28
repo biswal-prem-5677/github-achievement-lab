@@ -24,6 +24,15 @@ Counts are based on live GitHub pull-request search for `author:biswal-prem-5677
 - **Secure GraphRAG:** latest CI Quality Gate run #37 failed only in `live-stack-integration` because the configured Neo4j endpoint rejected authentication; the Redis integration test passed. Frontend build, lint, security scan, three Python test jobs, and verifier quality gate succeeded. CodeQL run #10 failed on the earlier commit `91e5047`; its analysis result must not be treated as a current-head result.
 - **Waiting on maintainers:** SpeechBrain #3174 and PyTorch #211249 have fork-originated workflows awaiting approval. PyTorch #211177 remains a draft pending runtime/CI validation. Ray #69434 remains open.
 
+
+## Recent discussion follow-ups — 29 December 2026
+
+- **Langfuse #22178:** the discussion author responded to the task-state proposal. The latest design separates progressing / stalled / unknown state, treats missing telemetry as unknown, uses entity/commitment novelty only as a confidence-limited fallback, and reserves stopping for structured no-progress evidence or hard budgets. A v0.2 implementation and evaluation results remain a follow-up, not completed work.
+- **DeepEval #4041:** the discussion author published a pinned same-key retry proof at commit `8d538841ec23037ae020641aa991ae78725d6479`. This is the author's local result; it has not been independently rerun in this workspace.
+- **DeepAgents #8900:** the author added a client-recreation test on v0.4.0 Stable. It does not establish service-restart equivalence. A fixed-filename / changed-content reread check was suggested and remains unverified.
+- **vLLM #15670:** the discussion author closed the old thread as resolved; no replacement work is needed there.
+- **LangChain #42665:** remains open and unassigned. A new NFC/NFD equivalence regression for Japanese kana and accented Latin was raised; keep the fork draft unsubmitted until a maintainer assignment is visible.
+
 ## Documentation map
 
 | Document | What belongs there |
