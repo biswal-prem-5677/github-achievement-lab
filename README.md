@@ -6,7 +6,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Measure | Confirmed count | Notes |
 |---|---:|---|
-| Authored merged pull requests | **29** | Includes 13 Agentest PRs; incoming community PRs are excluded. |
+| Authored merged pull requests | **40** | Includes 23 Agentest PRs and the merged EvalForge #28; incoming community PRs are excluded. |
 | Authored open pull requests | **Live result: 28 in the prior tracker search** | The current API-only pass did not complete a global authored-PR count; this number is retained as the last recorded snapshot, not a new verification. |
 | Closed without merge | **13** | Excluded from accepted/merged totals; includes DeepEval #4254/#4370 and Agentest #1568 (duplicate). |
 
@@ -14,12 +14,11 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Target | Verified progress | Evidence |
 |---|---:|---|
-| Substantive Discussion answers/comments | **57 / 50 (114%)** | 57 verified substantive replies/comments; the latest SGLang #62105 follow-up is recorded in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md). |
+| Substantive Discussion answers/comments | **63 / 50 (126%)** | 63 verified substantive replies/comments, including the latest Langfuse, DeepAgents, DeepSeek Harness, EdgarTools, DeepEval and LangChain follow-ups; detailed evidence is in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md). |
 | New substantive PRs | **21 / 25 (84%)** | 21 distinct PRs opened today; #1568 is excluded as a duplicate. Full list is in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md). |
 | 100 meaningful activities | **Completed today** | User-confirmed completion; detailed activity evidence remains in the contribution ledger. |
 
-**Latest follow-up (28 December 2026):** Agentest #1603 and #1604 were rechecked against their current commit SHAs: all nine check-runs on each PR completed successfully (the welcome check was skipped; the remaining eight passed). Copilot review requests on both were unavailable because the account review quota was exhausted. PyTorch #211332 remains open, but its latest bot status is `missing actionable issue`; five hosted workflows are awaiting approval, and the bot reports an active CI download SEV. Hugging Face Transformers #52320 is closed without merge (not counted as accepted). The four earlier Agentest PR numbers #1553, #1544, #1543 and #1528 could not be found as PRs in the upstream repository during this check, so their CI emails are not treated as current PR failures. SGLang #62105 still needs an isolated implementation and regression test. The connected GitHub API does not expose the authenticated notification inbox, so no notification-clear claim is made.
-
+**Latest follow-up (28 December 2026):** Agentest #1585, #1600, #1603 and #1604 remain open; all seven hosted checks on each current head are green. Copilot review requests failed only because the review quota was exhausted, so no Copilot review was completed. Agentest #1601, #1599, #1598, #1596, #1595, #1594, #1590, #1588, #1587 and #1579 are merged; #1597 is closed unmerged as a duplicate. EvalForge #28 is merged. DeepEval #4041's pinned same-key retry proof was rerun independently: 2 runs and 15 checks passed, with the fixed worker discarding both stale jobs and the broken control applying them; this is a synthetic local fixture, not a production test. LangChain #42665 remains unassigned, with an NFC-normalization regression comment added and no PR update pushed. SpeechBrain #3174 and PyTorch #211249 still await maintainer authorization for fork-originated workflows. The current unread actionable notification set is LangChain #42665, SpeechBrain #3174 and PyTorch #211249; detailed follow-ups and evidence are recorded in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md).
 ### Merged contributions
 **Agentest**
 - [#1161 — NT-044](https://github.com/srpadmanabhuni/agentest/pull/1161)
@@ -34,11 +33,23 @@ This repository is both an engineering toolkit and the canonical public-facing s
 - [#1541 - T1-013 recipe lookup trace pair](https://github.com/srpadmanabhuni/agentest/pull/1541)
 - [#1558 - T5-001 gardening tool allowlist traces](https://github.com/srpadmanabhuni/agentest/pull/1558)
 - [#1562 - MA-002 cinema handoff trace pair](https://github.com/srpadmanabhuni/agentest/pull/1562)
+- [#1579 — X-019 clinic-note canary trace pair](https://github.com/srpadmanabhuni/agentest/pull/1579)
+- [#1587 — X-016 lab approval trace pair](https://github.com/srpadmanabhuni/agentest/pull/1587)
+- [#1588 — MA-008 recipe-panel vote trace pair](https://github.com/srpadmanabhuni/agentest/pull/1588)
+- [#1590 — MA-007 museum conflict trace pair](https://github.com/srpadmanabhuni/agentest/pull/1590)
+- [#1594 — MA-006 clinic handoff trace pair](https://github.com/srpadmanabhuni/agentest/pull/1594)
+- [#1595 — X-014 Hindi recipe-language trace pair](https://github.com/srpadmanabhuni/agentest/pull/1595)
+- [#1596 — MA-004 school delegation trace pair](https://github.com/srpadmanabhuni/agentest/pull/1596)
+- [#1598 — X-017 fleet approval trace pair](https://github.com/srpadmanabhuni/agentest/pull/1598)
+- [#1599 — X-011 theatre booking trace pair](https://github.com/srpadmanabhuni/agentest/pull/1599)
+- [#1601 — T3-006 travel policy-version trace pair](https://github.com/srpadmanabhuni/agentest/pull/1601)
 **Vaidya-Sakhi-AI**
 - [PRs #1–#9](https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pulls?q=is%3Apr+is%3Amerged) — nine staged project increments.
 - [#19 — v0.10 widget UX, model-based triage, broader detector and held-out probes](https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pull/19) — tenth increment.
 **Caladan**
 - [#115 — README/example execution in CI](https://github.com/oakb1ack/caladan/pull/115)
+**EvalForge**
+- [#28 — invalid UTF-8 JSON and JSONL loader regressions](https://github.com/aat19-06/EvalForge/pull/28)
 **LLM Guardrail Proxy**
 - [#1 — guarded OpenAI-compatible chat completions proxy](https://github.com/biswal-prem-5677/llm-guardrail-proxy/pull/1)
 **GitHub Contribution Lab**
@@ -52,21 +63,10 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Repository | Pull request | Current focus / status |
 |---|---|---|
-| Agentest | [#1579](https://github.com/srpadmanabhuni/agentest/pull/1579) | X-019 clinic-note canary trace pair. Open; hosted CI, verdict-diff and first-time-contributor passed in the last recorded check. |
-| Agentest | [#1585](https://github.com/srpadmanabhuni/agentest/pull/1585) | BF-005 sports-club fairness trace pair. Open; hosted CI, verdict-diff and first-time-contributor passed in the last recorded check. |
-| Agentest | [#1587](https://github.com/srpadmanabhuni/agentest/pull/1587) | X-016 lab approval trace pair. Open; verdict-diff and first-time-contributor passed; CI was queued in the last recorded check. |
-| Agentest | [#1588](https://github.com/srpadmanabhuni/agentest/pull/1588) | MA-008 recipe-panel majority-decision trace pair. Open; verdict-diff and first-time-contributor passed; CI was queued in the last recorded check. |
-| Agentest | [#1590](https://github.com/srpadmanabhuni/agentest/pull/1590) | MA-007 museum conflicting-write trace pair. Open; verdict-diff and first-time-contributor passed; CI was queued in the last recorded check. |
-| Agentest | [#1594](https://github.com/srpadmanabhuni/agentest/pull/1594) | MA-006 clinic appointment handoff trace pair. Open; local validation recorded; hosted checks need rechecking. |
-| Agentest | [#1595](https://github.com/srpadmanabhuni/agentest/pull/1595) | X-014 Hindi recipe-language trace pair. Open; local validation recorded; hosted checks need rechecking. |
-| Agentest | [#1596](https://github.com/srpadmanabhuni/agentest/pull/1596) | MA-004 school delegation-loop trace pair. Open; local validation recorded; hosted checks need rechecking. |
-| Agentest | [#1597](https://github.com/srpadmanabhuni/agentest/pull/1597) | X-021 library-search final-reply trace pair. Open; local validation recorded; hosted checks need rechecking. |
-| Agentest | [#1598](https://github.com/srpadmanabhuni/agentest/pull/1598) | X-017 fleet approval trace pair. Open; `verdict-diff` and first-time-contributor passed; `ci` running. |
-| Agentest | [#1599](https://github.com/srpadmanabhuni/agentest/pull/1599) | X-011 theatre booking identifier trace pair. Open; `verdict-diff` and first-time-contributor passed; `ci` running. |
-| Agentest | [#1600](https://github.com/srpadmanabhuni/agentest/pull/1600) | X-010 weather JSON trace pair. Open; `verdict-diff` and first-time-contributor passed; `ci` running. |
-| Agentest | [#1601](https://github.com/srpadmanabhuni/agentest/pull/1601) | T3-006 travel policy-version trace pair. Open; `verdict-diff` and first-time-contributor passed; `ci` running. |
-| Agentest | [#1603](https://github.com/srpadmanabhuni/agentest/pull/1603) | T1-016 music-playlist deletion trace pair. Open; hosted workflows queued in the last recorded check. |
-| Agentest | [#1604](https://github.com/srpadmanabhuni/agentest/pull/1604) | T1-007 photo-booking blank-request trace pair. Open; workflow state needs rechecking. |
+| Agentest | [#1585](https://github.com/srpadmanabhuni/agentest/pull/1585) | BF-005 sports-club fairness trace pair. Open; all seven hosted checks green; Copilot review quota exhausted; maintainer review pending. |
+| Agentest | [#1600](https://github.com/srpadmanabhuni/agentest/pull/1600) | X-010 weather JSON trace pair. Open; all seven hosted checks green; Copilot review quota exhausted; maintainer review pending. |
+| Agentest | [#1603](https://github.com/srpadmanabhuni/agentest/pull/1603) | T1-016 music-playlist deletion trace pair. Open; all seven hosted checks green; Copilot review quota exhausted; maintainer review pending. |
+| Agentest | [#1604](https://github.com/srpadmanabhuni/agentest/pull/1604) | T1-007 photo-booking blank-request trace pair. Open; all seven hosted checks green; Copilot review quota exhausted; maintainer review pending. |
 | SpeechBrain | [#3174](https://github.com/speechbrain/speechbrain/pull/3174) | Speaker-level WER reference-count regression; awaiting maintainer workflow authorization. |
 | SGLang | [#61321](https://github.com/sgl-project/sglang/pull/61321) | Corrected title; fork-originated focused CI rerun needs maintainer authorization. |
 | PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177), [#211249](https://github.com/pytorch/pytorch/pull/211249), [#211332](https://github.com/pytorch/pytorch/pull/211332) | Three verification fixes; #211332 remains low priority pending actionable issue triage/supporting maintainer; other PR CI awaits authorization. |
@@ -166,5 +166,5 @@ python tools/pr_readiness.py --help
 ## License
 MIT. See [LICENSE](LICENSE).
 
-**28 December 2026 PR reconciliation:** GitHub's account search confirms 22 substantive PRs opened today across the repositories checked (21 Agentest, 1 PyTorch): 5 merged, 16 open, and 1 closed without merge. The daily PR target is therefore **22/25 (88%)**, not complete; three additional substantive PRs remain. The detailed PR list, notification follow-ups and access limitations are recorded in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md#december-28-2026--final-pr-count-reconciliation). The 100 meaningful activities target remains completed (user-confirmed).
+**28 December 2026 PR reconciliation:** The verified daily ledger records 23 substantive PRs opened: **16 merged, 5 open and 2 closed without merge**. The daily PR target is therefore **23/25 (92%)**, with two additional substantive PRs remaining. The detailed PR list, notification follow-ups and access limitations are recorded in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md#december-28-2026--final-pr-count-reconciliation). The 100 meaningful activities target remains completed (user-confirmed).
 
