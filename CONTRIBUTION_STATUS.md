@@ -1,11 +1,28 @@
 # Contribution Status
 
-The detailed contribution record has been reorganized into short, purpose-specific documents so this root file does not become a second overview page.
+**Last reconciled:** 29 December 2026 (Asia/Kolkata)
 
-- **[Current status](docs/current-status.md)** — latest verified snapshot and blockers.
+## Verified authored totals
+
+- **44 merged pull requests**
+- **13 open pull requests**
+
+These totals come from live GitHub searches scoped to `author:biswal-prem-5677`. Incoming community PRs and closed-unmerged PRs are excluded.
+
+## Current records
+
+- **[Current status](docs/current-status.md)** — verified snapshot and key blockers.
 - **[Active work](docs/active-work.md)** — open PRs/issues, dependencies and next actions.
 - **[Daily metrics](docs/daily-metrics.md)** — targets and counting rules.
-- **[Notification policy](docs/notification-policy.md)** — inbox reconciliation rules.
+- **[Notification policy](docs/notification-policy.md)** — inbox reconciliation and read/unread rules.
 - **[Documentation guide](docs/README.md)** — source-of-truth and update workflow.
+
+## Reconciliation notes
+
+- PyTorch #211332 is open at `587f2e10c0c8a7871933361e5b701bff35eabe33`; the parameterized-test review suggestion is addressed, local module validation passed (16 tests), and hosted workflow approvals remain pending.
+- LangChain #42665 remains open but unassigned. PR #42668 was automatically closed for missing assignment; do not reopen or submit replacement work until assignment is confirmed.
+- IndicVoiceBench #50 was an incoming community PR and is merged; it is excluded from authored totals.
+- Secure GraphRAG's latest CI Quality Gate run failed in `live-stack-integration`; CodeQL run #10 failed on an earlier commit and is not a current-head result.
+- The Gmail mirror contains 201+ unread GitHub-notification threads (lower-bound estimate); 250 thread records were retrieved and pagination still indicated more. The GitHub unread-notifications endpoint was not available through the connected integration, so the GitHub inbox itself is not certified fully reconciled. No unresolved notifications were marked read.
 
 The former 3,567-line running ledger is preserved in Git history at [the 28 December pre-restructure snapshot](https://github.com/biswal-prem-5677/github-achievement-lab/blob/42a04b22da905fc03526a562f4ef23f01f55726b/CONTRIBUTION_STATUS.md). That snapshot is historical and must not be treated as current without re-verification.
