@@ -9,7 +9,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Measure | Confirmed count | Notes |
 |---|---:|---|
-| Merged pull requests | **24** | Agentest 8, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1, Offshoring 1, SentinelAI 1, Coding-Journey 1 |
+| Merged pull requests | **25** | Agentest 9, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1, Offshoring 1, SentinelAI 1, Coding-Journey 1 |
 | Open pull requests | **16** | Verified with GitHub authored-PR search on 28 Dec 2026; includes 2 draft Freelancer Escrow DApp PRs |
 | Closed without merge | **10** | Excluded from accepted/merged totals; includes Open WebUI #37179, LangChain #42668 and SGLang #61094, all closed without merge under project constraints |
 
@@ -17,8 +17,8 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Target | Verified progress | Evidence |
 |---|---:|---|
-| Substantive Discussion answers | **15 / 50 (30%)** | Detailed comment links and evidence are recorded in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md). |
-| New substantive PRs | **2 / 25 (8%)** | [Agentest #1538](https://github.com/srpadmanabhuni/agentest/pull/1538) and [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332). |
+| Substantive Discussion answers | **22 / 50 (44%)** | Detailed comment links and evidence are recorded in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md). |
+| New substantive PRs | **3 / 25 (12%)** | [Agentest #1538](https://github.com/srpadmanabhuni/agentest/pull/1538) (merged), [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332), and [Agentest #1541](https://github.com/srpadmanabhuni/agentest/pull/1541). |
 | 100 meaningful activities | Not certified | Only individually verified activities are counted; no inflated aggregate. |
 
 **Notification snapshot:** the latest verified unread feed contained two pending items: [SpeechBrain #3174](https://github.com/speechbrain/speechbrain/pull/3174) and [PyTorch #211249](https://github.com/pytorch/pytorch/pull/211249), both awaiting maintainer authorization of hosted workflows. Recent replies on PyTorch #211247 and DeepSeek Harness #16753 were reviewed and handled. SGLang #62105 already has a matching implementation in [PR #62125](https://github.com/sgl-project/sglang/pull/62125), so no duplicate was opened.
@@ -34,6 +34,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 - [#1358 — X-013](https://github.com/srpadmanabhuni/agentest/pull/1358)
 - [#1452 — T7-002 Hindi refusal round-trip trace pair](https://github.com/srpadmanabhuni/agentest/pull/1452)
 - [#1479 — T4-013 legal contract-review cross-file injection trace pair](https://github.com/srpadmanabhuni/agentest/pull/1479)
+- [#1538 - Agno direct-answer/no-tool and declared-tool-call regression](https://github.com/srpadmanabhuni/agentest/pull/1538)
 
 **Vaidya-Sakhi-AI**
 - [PRs #1–#9](https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pulls?q=is%3Apr+is%3Amerged) — nine staged project increments.
@@ -59,7 +60,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Repository | Pull request | Current focus |
 |---|---|---|
-| Agentest | [#1538](https://github.com/srpadmanabhuni/agentest/pull/1538) | Offline Agno direct-answer/no-tool and declared-tool-call regression; 5 focused tests and static checks pass; hosted `ci` and `verdict-diff` workflows pass; Copilot re-review reports no open issues and recommends approval; human maintainer review pending |
+| Agentest | [#1541](https://github.com/srpadmanabhuni/agentest/pull/1541) | T1-013 second-domain recipe lookup pass/fail trace pair; focused test 1 passed; Ruff, JSON and diff checks pass; Copilot review recommends approval with no active issues; diff, action-self-test, failure-lab and OTel conformance passed; Python 3.11/3.12 lint passed; three pytest jobs are still running |
 | SpeechBrain | [#3174](https://github.com/speechbrain/speechbrain/pull/3174) | Speaker-level WER reference-count regression; all three workflows remain action_required pending maintainer authorization |
 | SGLang | [#61321](https://github.com/sgl-project/sglang/pull/61321) | Corrected title; fork-originated workflows remain action_required and need maintainer approval for the focused test rerun |
 | PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177), [#211249](https://github.com/pytorch/pytorch/pull/211249), [#211332](https://github.com/pytorch/pytorch/pull/211332) | native_dropout(p=1), complex/real/Boolean verification, and integer-overflow verification; #211332 is open and mergeable, awaiting review and hosted CI |
