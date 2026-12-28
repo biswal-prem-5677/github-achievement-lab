@@ -2555,3 +2555,18 @@ The live unread notification feed was checked after cleanup and returned no unre
 - Substantive GitHub Discussion answers/comments: **15 / 50 (30%)**. This includes the 14 previously recorded and the new substantive follow-up on DeepSeek Harness #16753.
 - New substantive PRs: **2 / 25 (8%)** — Agentest #1538 and PyTorch #211332. No new PR was opened in this pass because the best candidates were already claimed or had matching PRs.
 - The 100-meaningful-activities stretch total is not independently certified. No speculative work or duplicate PRs are counted.
+
+
+## Latest PR review and unread-notification check — 2026-12-28
+
+- [Agentest #1538](https://github.com/srpadmanabhuni/agentest/pull/1538): fetched the latest PR review timeline. Copilot's initial changelog-fragment finding is marked resolved; the newest Copilot review says **Approval recommended** and reports no active review issues. This is an automated review, not a maintainer approval. PR remains open; no merge claimed.
+- [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332): latest bot triage says **missing actionable issue**. It requires the linked #207915 issue to be labeled `actionable` or a maintainer to explicitly support the change in the PR description. Our existing issue comment requests maintainer triage; no human maintainer agreement has been received. Copilot review was quota-blocked. Do not claim hosted CI passed.
+- [SpeechBrain #3174](https://github.com/speechbrain/speechbrain/pull/3174): latest timeline still contains our workflow-authorization request and a Copilot quota failure; no new human maintainer response. Required workflows remain `action_required`.
+- [PyTorch #211249](https://github.com/pytorch/pytorch/pull/211249): latest timeline still contains the bot's four-workflow authorization notice and our follow-up; no new human maintainer response. Keep unread.
+- The latest authenticated unread-feed snapshot previously returned exactly these two actionable notifications: SpeechBrain #3174 and PyTorch #211249. They were deliberately preserved. The desktop notification command later timed out, so this is the last successfully verified inbox snapshot, not a fresh post-timeout query.
+- Attempted an additional reply to [GitHub Community Discussion #216605](https://github.com/community/community/discussions/216605), but the remote desktop command timed out before returning a comment URL. Treat it as **not posted** and do not count it toward the Discussion target.
+
+### Verified headline totals remain
+- Substantive GitHub Discussion answers/comments: **15 / 50 (30%)**.
+- New substantive PRs: **2 / 25 (8%)**.
+- 100-activity stretch total: not independently certified.
