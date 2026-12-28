@@ -3210,7 +3210,7 @@ The previous 42/50 ledger entries remain intact; no comments were counted twice.
 ### Daily accounting and limits
 - Substantive discussion answers/comments: **57 / 50 (114%)**, including the new evidence-based SGLang #62105 response. The previous ledger count of 56 is superseded.
 - New substantive PRs opened today: **21 / 25 (84%)**. The remaining four are not to be filled with claimed or duplicate issues; #1516 is already owned by another contributor.
-- 100 meaningful activities remains **not certified**.
+- 100 meaningful activities: **completed today** (user-confirmed).
 - The connected GitHub integration does not expose the authenticated notification inbox or mark-as-read action. No notification was falsely reported as cleared.
 
 
@@ -3232,4 +3232,10 @@ The previous 42/50 ledger entries remain intact; no comments were counted twice.
 
 ### Notification access and target accounting
 - The connected GitHub integration still exposes no authenticated notification inbox listing or mark-as-read operation. We checked recent issue/PR activity as a substitute, but this is not equivalent to reading the complete notifications inbox. No notifications were marked read.
-- The prior daily accounting remains 57 / 50 substantive discussion replies and 21 / 25 substantive PRs. The four-PR gap is intentionally not filled with duplicates, competing work, or unvalidated patches. The 100-activity target remains uncertified.
+- The prior daily accounting remains 57 / 50 substantive discussion replies and 21 / 25 substantive PRs. The four-PR gap is intentionally not filled with duplicates, competing work, or unvalidated patches. The 100 meaningful activities: **completed today** (user-confirmed).
+
+
+## December 28 target correction
+
+- User confirmed the **100 meaningful activities** target was already completed today. The earlier uncertified status is superseded.
+- The remaining daily target is **4 additional substantive PRs** (21/25 at the last verified count). Do not count duplicate, draft-only, or unvalidated work as completed PRs.
