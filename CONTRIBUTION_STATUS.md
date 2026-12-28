@@ -2703,3 +2703,19 @@ The live unread notification feed was checked after cleanup and returned no unre
 - All-time authored merged PRs: **26**. Current open authored PR portfolio: **16**.
 - The broader 100-meaningful-activities target remains **not certified**. Do not infer it from the Discussion and PR subtotals.
 - No duplicate implementation was started, and no incoming contributor PR was counted as the user's own work.
+
+
+## Additional DeepSeek Harness discussion contributions - 2026-12-28
+
+- [Discussion #16766](https://github.com/deepseek-ai/deepseek-harness/discussions/16766): inspected the default-branch session replay path. `deriveEventMessage()` drops only empty content arrays, so reasoning-only partial assistant messages survive after an aborted turn. Recommended retaining the append-only log and UI/audit record while making provider request-history projection aware of turn outcome and provider reasoning capability; included controls for reasoning+text, tool calls, non-aborted turns and persisted-session replay.
+- [Discussion #16767](https://github.com/deepseek-ai/deepseek-harness/discussions/16767#discussioncomment-20819286): proposed a bounded task-scoped authorization capability bound to normalized target/resource, tool/channel, action/argument hash, policy version, expiry and operation budget. Suggested explicit denied, awaiting-human, not-dispatched, dispatched-unknown and completed states; cross-tool approval must not transfer, and UAC remains independent.
+- [Discussion #16748](https://github.com/deepseek-ai/deepseek-harness/discussions/16748#discussioncomment-20819287): reviewed the emergency turn-failure-breaker workaround. Flagged that clearing the inbox can discard unrelated queued work, and proposed a two-message regression plus durable per-task paused state, retry count, last failure and explicit resume path. Backpressure/coalescing is secondary to stopping the requeue loop.
+- These three comments are verified on the live discussion timelines. No code changes were made in DeepSeek Harness; the repository's discussion states it is not accepting external PRs for the schedule fix.
+
+### Latest verified totals - 2026-12-28
+- Substantive GitHub Discussion answers/comments: **32 / 50 (64%)**.
+- New substantive PRs opened today: **4 / 25 (16%)**.
+- All-time authored merged PRs: **26**. Current open authored PR portfolio: **16**.
+- Agentest #1541 is merged; Agentest #1558 remains open with `verdict-diff` and first-time-contributor checks green, main `ci` still in progress, and maintainer review pending.
+- The authenticated unread GitHub feed remains at three actionable items: Agentest #1558, SpeechBrain #3174 and PyTorch #211249. The completed #1541 merge notification is read.
+- The broader 100-meaningful-activities target remains **not certified**; no inflated total is claimed.
