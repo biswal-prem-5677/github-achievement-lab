@@ -23,7 +23,7 @@ These totals come from live GitHub searches scoped to `author:biswal-prem-5677`.
 - LangChain #42665 remains open but unassigned. PR #42668 was automatically closed for missing assignment; do not reopen or submit replacement work until assignment is confirmed.
 - SGLang #61321 remains open with nine fork-originated workflows in `action_required`; no jobs executed. SGLang #61094 was closed unmerged as superseded.
 - IndicVoiceBench #50 was an incoming community PR and is merged; it is excluded from authored totals.
-- Secure GraphRAG's latest CI Quality Gate run failed in `live-stack-integration`; CodeQL run #10 failed on an earlier commit and is not a current-head result.
+- Secure GraphRAG's latest CI Quality Gate run failed in `live-stack-integration` because the configured Neo4j endpoint rejected authentication; the Redis integration test passed. CodeQL run #10 failed on an earlier commit and is not a current-head result.
 - The Gmail mirror contains 201+ unread GitHub-notification threads (lower-bound estimate); 250 thread records were retrieved and pagination still indicated more. The GitHub unread-notifications endpoint was not available through the connected integration, so the GitHub inbox itself is not certified fully reconciled. No unresolved notifications were marked read.
 
 The former 3,567-line running ledger is preserved in Git history at [the 28 December pre-restructure snapshot](https://github.com/biswal-prem-5677/github-achievement-lab/blob/42a04b22da905fc03526a562f4ef23f01f55726b/CONTRIBUTION_STATUS.md). That snapshot is historical and must not be treated as current without re-verification.
