@@ -2383,3 +2383,20 @@ The live unread notification feed was checked after cleanup and returned no unre
 - **SpeechBrain #3174:** all three upstream workflows remain `action_required`; only maintainers of the upstream repository can authorize them.
 - **PyTorch #211249:** BC Lint, docs-build, Lint and pull workflows remain `action_required`; only upstream maintainers can authorize them. The full ONNX test module remains unrun locally because `expecttest` is unavailable.
 - No new PR was opened and no additional discussion was posted solely to inflate activity. New Agentest and LangChain issue candidates remain unclaimed/unimplemented pending source review and testable local work.
+
+
+## New Agentest contribution — 2026-12-28
+
+- Selected open, unassigned Agentest issue [#1528](https://github.com/srpadmanabhuni/agentest/issues/1528) after checking its comments and searching open PRs for an existing implementation. No claimant or duplicate PR was present at selection time.
+- Created an isolated worktree from the latest fetched `upstream/main` (`963d5ee6`) and branch `prem/1528-agno-no-tool-calls`; unrelated pre-existing local changes in another Agentest worktree were left untouched and not staged.
+- Added two synthetic Agno records: one direct answer with no tool calls, and one call to declared read-only `lookup_library_hours` with preserved arguments and result. Added the matching tool declaration, offline adapter regression test, example README instructions and one-line changelog fragment. No `src/` files or runtime dependencies were changed.
+- Validation: `python -m pytest -q tests/test_agno_import.py tests/contribute/test_agno_no_tool_calls.py` — **5 passed**; Ruff check passed; Ruff format check passed after formatting the new test; `git diff --check` passed; both JSONL records and the tool JSON parsed successfully.
+- Commit: `8ffa573a675cbe5bcb35647d6c3f2233d8aef7e1`.
+- Opened [Agentest PR #1538](https://github.com/srpadmanabhuni/agentest/pull/1538), title `test(agno): cover runs without tool calls`, against `main`. PR is open and mergeable; review is required. CI was still running at last check. No merge or acceptance is claimed.
+- The portfolio README's open-PR count was verified at **15** and its active-PR table now includes Agentest #1538.
+
+## Verified activity totals — 2026-12-28 (partial sprint)
+
+- New substantive discussion answer: **1**, DeepSeek Harness #16396 (see comment link above).
+- New PR opened: **1**, Agentest #1538.
+- The daily stretch targets of 50 discussion answers and 25 new PRs have **not** been met. No low-value or duplicate activity was added to inflate the totals.
