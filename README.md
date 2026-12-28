@@ -59,7 +59,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Repository | Pull request | Current focus |
 |---|---|---|
-| Agentest | [#1538](https://github.com/srpadmanabhuni/agentest/pull/1538) | Offline Agno direct-answer/no-tool and declared-tool-call regression; 5 focused tests, `ruff check .`, changed-test formatting and PR diff checks pass; hosted `verdict-diff` and `ci` workflows pass; maintainer review pending |
+| Agentest | [#1538](https://github.com/srpadmanabhuni/agentest/pull/1538) | Offline Agno direct-answer/no-tool and declared-tool-call regression; 5 focused tests and static checks pass; hosted `ci` and `verdict-diff` workflows pass; Copilot re-review reports no open issues and recommends approval; human maintainer review pending |
 | SpeechBrain | [#3174](https://github.com/speechbrain/speechbrain/pull/3174) | Speaker-level WER reference-count regression; all three workflows remain action_required pending maintainer authorization |
 | SGLang | [#61321](https://github.com/sgl-project/sglang/pull/61321) | Corrected title; fork-originated workflows remain action_required and need maintainer approval for the focused test rerun |
 | PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177), [#211249](https://github.com/pytorch/pytorch/pull/211249), [#211332](https://github.com/pytorch/pytorch/pull/211332) | native_dropout(p=1), complex/real/Boolean verification, and integer-overflow verification; #211332 is open and mergeable, awaiting review and hosted CI |
