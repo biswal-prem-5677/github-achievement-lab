@@ -2355,3 +2355,31 @@ The live unread notification feed was checked after cleanup and returned no unre
 
 - Updated the repository README active-PR summary and detailed IndicVoiceBench #48 status to reflect the approval and the remaining hosted-CI blocker.
 - No merged/open/closed contribution totals were changed; no new merge was verified.
+
+
+## Daily sprint revalidation — 2026-12-28
+
+### IndicVoiceBench #48 — local and hosted verification
+
+- Checked out exact contributor head `64c1637d8b3ef80f275834e743741a6178dc35fe` into a separate detached worktree; the pre-existing review checkout was left untouched.
+- With the repository's `src` directory on `PYTHONPATH`, `python -m pytest -q` completed successfully: **35 passed**.
+- `git diff --check` passed.
+- Independent `ruff check .` failed in `tests/test_bn_en_fixture.py:54`: two `E702` multiple-statements-on-one-line findings and one `E501` line-too-long finding. `ruff format --check .` also reported that the file would be reformatted.
+- Authorized hosted workflow run [#52158730854](https://github.com/biswal-prem-5677/indicvoicebench/actions/runs/52158730854). It completed with **failure** on Python 3.10, 3.11, 3.12 and 3.13: pytest passed in all four jobs, but `ruff check .` failed; format step was skipped as a consequence.
+- The earlier APPROVED review `6525028140` was superseded by a **CHANGES_REQUESTED** review `6525051943`, asking the contributor to split the assertions, rerun both Ruff commands, and push a corrected head. Do not merge until clean lint/format and hosted CI pass. We did not push to the contributor-owned branch.
+
+### Discussion contribution
+
+- Replied to DeepSeek Harness discussion [#16396](https://github.com/deepseek-ai/deepseek-harness/discussions/16396) with a distinct capacity-planning answer: 1M tokens/month over 12,000 requests is about 83 tokens/request; separate abuse caps from billable token quotas; use atomic reservation/settlement and idempotency; keep provider credentials server-side; verify multi-tenant commercial permission and capacity before scaling to 100,000 customers. Comment: https://github.com/deepseek-ai/deepseek-harness/discussions/16396#discussioncomment-20815154.
+- Rechecked Microsoft Agent Framework discussion #10633; our previous substantive response remains the latest comment and no further reply/action is present.
+
+### Notification cleanup
+
+- Marked the handled IndicVoiceBench #48 review-request notification and the answered DeepSeek Harness #16396 and no-action-needed Microsoft Agent Framework #10633 notifications as read.
+- Verified the remaining unread feed contains only the two active PR notifications for SpeechBrain #3174 and PyTorch #211249. Both remain actionable external-maintainer blockers; preserve them until new maintainer/CI activity.
+
+### Remaining blockers
+
+- **SpeechBrain #3174:** all three upstream workflows remain `action_required`; only maintainers of the upstream repository can authorize them.
+- **PyTorch #211249:** BC Lint, docs-build, Lint and pull workflows remain `action_required`; only upstream maintainers can authorize them. The full ONNX test module remains unrun locally because `expecttest` is unavailable.
+- No new PR was opened and no additional discussion was posted solely to inflate activity. New Agentest and LangChain issue candidates remain unclaimed/unimplemented pending source review and testable local work.
