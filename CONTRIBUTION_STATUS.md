@@ -2570,3 +2570,14 @@ The live unread notification feed was checked after cleanup and returned no unre
 - Substantive GitHub Discussion answers/comments: **15 / 50 (30%)**.
 - New substantive PRs: **2 / 25 (8%)**.
 - 100-activity stretch total: not independently certified.
+
+
+## Assignment-gated patch and SGLang duplicate reconciliation — 2026-12-28
+
+- [LangChain #42665](https://github.com/langchain-ai/langchain/issues/42665): refreshed the reporter's latest reply. The reporter confirms the mixed-script tokenizer approach and provides a real downstream use case, but cannot assign issues because they are not a repository maintainer; a LangChain maintainer must assign the issue. Our local branch is already committed as `07850dd` (`fix: preserve Latin tokens at CJK boundaries`), with **76 focused tests passed**, Ruff check passed, Ruff format check passed, and `git diff --check` passed. The patch remains local and unpushed; do not open/reopen the PR until the required assignment is visible.
+- [SGLang #62105](https://github.com/sgl-project/sglang/issues/62105): the reporter's choice-0 contract is implemented by [PR #62125](https://github.com/sgl-project/sglang/pull/62125). A fresh PR fetch reports it open with `mergeable=false`; fork CI/preview approvals are still needed. No competing patch will be created.
+- No new human maintainer response was found in the fetched comment timelines for Agentest #1538, SpeechBrain #3174, PyTorch #211249 or PyTorch #211332. Agentest's newest Copilot review recommends approval; PyTorch #211332 still needs an actionable issue label or explicit maintainer support.
+
+### Daily headline totals unchanged
+- Substantive GitHub Discussion answers/comments: **15 / 50 (30%)**.
+- New substantive PRs: **2 / 25 (8%)**.
