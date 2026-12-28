@@ -2614,3 +2614,8 @@ The live unread notification feed was checked after cleanup and returned no unre
 
 - [Discussion #24954](https://github.com/run-llama/llama_index/discussions/24954#discussioncomment-20818522): answered the author's question about stable IDs and acceptable alternative evidence after reindexing. Recommended separating source identity from content version and chunk identity, maintaining chunk lineage across reindexing, representing acceptable evidence alternatives separately from compositional required evidence sets, and measuring evidence coverage/staleness/abstention independently. Comment URL verified.
 - Updated verified daily stretch totals: **20 / 50 substantive Discussion answers/comments (40%)** and **2 / 25 new substantive PRs (8%)**. The 100-meaningful-activities target remains uncertified.
+
+## TraceForge precompiled-Skill evaluation feedback — 2026-12-28
+
+- [DeepSeek Harness discussion #16762](https://github.com/deepseek-ai/deepseek-harness/discussions/16762#discussioncomment-20818539): reviewed the public TraceForge 0.9.3 README and its observe/auto workflow. Suggested paired same-input native-vs-precompiled runs with frozen Skill/model/tool settings, drift and permission/prompt-injection negative controls, separate correctness and cost metrics, break-even reuse counts including one-time compilation/validation costs, and external-state verification for side effects. Comment URL verified.
+- Updated verified daily stretch totals: **21 / 50 substantive Discussion answers/comments (42%)** and **2 / 25 new substantive PRs (8%)**. The 100-meaningful-activities target remains uncertified.
