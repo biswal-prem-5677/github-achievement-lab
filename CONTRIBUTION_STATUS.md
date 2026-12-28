@@ -3487,3 +3487,37 @@ The previous 42/50 ledger entries remain intact; no comments were counted twice.
 - Merged Agentest PR notifications and the merged EvalForge #28 notification were reviewed and can be marked read.
 - Preserve unread state for PyTorch #211332, LangChain #42665, DeepSeek Harness #16747/#16754, LlamaIndex #24954 (reply delivery failed), and the email threads needing user-confirmed outcomes or authorization (Apps Script, InsiderOne, IEEE CFP).
 - The 23/25 daily PR target and 100/100 meaningful-activity target remain unchanged. Do not count incoming community PRs, discussion acknowledgments, or skipped CI checks as authored merged work.
+
+
+## 2026-12-28 — follow-up correction: provenance audit and fresh notifications (23:00 IST)
+
+### User's no-AI-footprint rule — PyTorch PR #211332 provenance audit
+- Inspected the actual two commits in https://github.com/pytorch/pytorch/pull/211332:
+  - `3bda806c8ed73476662a98385a6efc02dff65ddb`
+  - `52d4496001de53aeca33b31c856d42494ca894b4`
+- Both commits list Priyabrata Biswal / `188182776+biswal-prem-5677@users.noreply.github.com` as author and committer. Neither commit message contains a ChatGPT/Copilot co-author trailer, generated-by trailer, agent-log URL, or assistant attribution. The PR description also contains no assistant signature.
+- The visible automated-review avatars/comments belong to upstream PyTorch bots: `pytorch-bot[bot]`, `pytorch-pr-review[bot]`, and the attempted `copilot-pull-request-reviewer[bot]`. The latter two are AI review systems, not commit authors. The `pytorch-pr-review[bot]` explicitly labels its review AI-generated. An earlier Copilot review request was made in the workflow despite the owner's no-AI-footprint requirement; it failed due to exhausted quota. This was an avoidable process mistake. No further AI reviewer requests will be made. These upstream bot events are part of the public PR history and must not be concealed or misrepresented as human reviews.
+- Current PR #211332 has two blocking automated findings: (1) the parametrized test method is not expanded because `common_utils.instantiate_parametrized_tests` is missing on the class; (2) float64 conversion can collapse distinct int64 values above 2^53. The current PR body still claims 7 tests passed based on the earlier `subTest` version; that statement is stale for head `52d4496`. Do not claim the current head's parameterized cases passed. PR remains open, mergeable, and requires a corrected implementation, fresh tests, and a truthful validation description. No code or metadata was changed in this audit.
+- The orange PyTorch flame/avatar in the notification row corresponds to the upstream PyTorch review bot, not a ChatGPT commit author. Commit-level provenance is clean; PR-level bot-review history is visible.
+
+### Agentest issue #1324 — completed by another contributor
+- Issue https://github.com/srpadmanabhuni/agentest/issues/1324 was closed as completed via external contributor Arxiel's PR #1620: https://github.com/srpadmanabhuni/agentest/pull/1620.
+- PR #1620 was merged on 28 December 2026. It implements the optional `gen_ai.tool.call.denied` span attribute across schema, reports, docs and checks.
+- This is an external contributor's merged PR, not an authored PR by biswal-prem-5677. Do not add it to our daily PR totals. The prior issue status should no longer be shown as waiting for schema clarification.
+
+### New notification/mailbox reconciliation
+- Gmail query `is:unread newer_than:1d` returned 45 threads at 23:00 IST. This is not equivalent to 45 new actionable GitHub tasks: it includes promotional mail, newsletters, stale thread replies, GitHub notifications, and delivery failures.
+- Newly confirmed actionable GitHub item: PyTorch #211332 AI review requested changes (two blocking findings; see above).
+- DeepSeek Harness #16747: author says commit `1be9375` contains bug fixes. Our previous reply asked for the latest branch/commit URL; author has not supplied a different commit reference. Do not claim source review of anything newer than public default branch `1be9375`.
+- DeepSeek Harness #16766: author reports publishing `@argszero/dsh-thinking-only-assistant-guard` v0.2.0, declares DSH 0.4.0-rc.1 support, and reports 36/36 tests. This is an external implementation and author-reported result, not independently verified.
+- EdgarTools #2265: benchmark author reports implementing the filing-level XBRL audit and two new ablations in FinAudit-Benchmark v0.9.1, adding both reviewers' names to the paper. Treat reported metrics as author-provided until the artifact/paper is independently inspected.
+- Langfuse #22178: author accepted the proposed state-first policy and will build v0.2 with progressing/stalled/unknown task state, confidence-limited novelty fallback, and text-only stalls escalating rather than stopping.
+- Agentest #1620 / issue #1324: resolved by external contributor PR #1620; notifications can be marked read.
+- LlamaIndex #24954: the outgoing email reply was not delivered (554 mailbox full). The proposed lineage response remains unposted on GitHub; do not count it as a contribution.
+- Remaining unread mail includes the Google Apps Script authorization failures (144), InsiderOne application-outcome check-in, IEEE TENSYMP CFP, internship digests, delivery failures, and promotional mail. User-side authorization/outcome decisions remain necessary; no application or account changes were made.
+- Notification inbox access via GitHub API was not available through the connected GitHub action; Gmail search was used as a notification mirror. Therefore the exact GitHub inbox unread count and full inbox state are not independently certified.
+
+### Process correction
+- Previous sweeps overclaimed completeness and did not re-fetch every newly arriving notification before reporting completion. Going forward, a sweep must reconcile the GitHub inbox and Gmail notification mirror, inspect every new actionable thread, verify repository state after each write, preserve unread items requiring a decision, and mark read only resolved/non-actionable threads.
+- No background/continuous polling is running. A scheduled monitor would be required for genuinely continuous checks; a manual sweep only reflects the time it was run.
+- Enforce the owner's no-AI-footprint policy as a pre-publication gate: no AI co-author/signature/trailer, no AI-branded PR text, no assistant/tool fingerprints, and no AI review requests. Do not alter or conceal upstream review history or required provenance; if an upstream platform automatically adds a bot review, distinguish it clearly from our authored contribution.
