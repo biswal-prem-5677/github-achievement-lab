@@ -26,7 +26,7 @@ The daily PR target remains two short. Counts exclude community-authored PRs, du
 | [Ray #69434](https://github.com/ray-project/ray/pull/69434) | Open; maintainer review/CI trigger confirmation pending | Await maintainer response |
 | [IndicVoiceBench #24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24), [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46) | Open owner PRs | Await independent review; do not self-merge on bot feedback |
 
-Other open/draft PRs are listed in the [active-work register](docs/active-work.md). Their status must be rechecked before taking action.
+Other open/draft PRs are listed in the [active-work register](active-work.md). Their status must be rechecked before taking action.
 
 ## Verified completed work
 
@@ -45,10 +45,10 @@ Other open/draft PRs are listed in the [active-work register](docs/active-work.m
 
 ## Where to look next
 
-- [Active work and dependencies](docs/active-work.md)
-- [Daily metric definitions](docs/daily-metrics.md)
-- [Notification reconciliation rules](docs/notification-policy.md)
-- [Documentation structure](docs/README.md)
+- [Active work and dependencies](active-work.md)
+- [Daily metric definitions](daily-metrics.md)
+- [Notification reconciliation rules](notification-policy.md)
+- [Documentation structure](README.md)
 
 ## Historical record
 
