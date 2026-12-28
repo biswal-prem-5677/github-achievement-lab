@@ -2479,3 +2479,15 @@ The live unread notification feed was checked after cleanup and returned no unre
 
 - Screened LiteLLM issue [#41417](https://github.com/BerriAI/litellm/issues/41417). A maintainer confirmed the core fix is already in main/v1.114.2 and invited a narrow regression test for three different custom-header email identities against one cached virtual key. A test was drafted in an isolated worktree, but the targeted pytest suite could not import the repository's native Rust extension (`litellm.rust_bridge._rust`); the available environment also had no `cargo`/`maturin` toolchain or prebuilt extension. The unvalidated test was discarded, the temporary worktree/branch were removed, and no PR was opened. Revisit only after a working LiteLLM Rust build environment is available.
 - No other candidate was converted into a PR without reproducible tests. Current verified daily totals remain **7 / 50 substantive discussion answers (14%)** and **2 / 25 new substantive PRs (8%)**.
+
+## Continued discussion sprint — 2026-12-28 (verified)
+
+- [DeepSeek Harness #16751](https://github.com/deepseek-ai/deepseek-harness/discussions/16751#discussioncomment-20817671): inspected current `master` versions of `skill.ts`, `official-plugins.md`, and `dsh-doc/SKILL.md`; explained the first-party catalog scope gap and proposed separate routing responsibilities plus tests for catalog misses, community discovery, and unavailable search tools.
+- [DeepSeek Harness #16750](https://github.com/deepseek-ai/deepseek-harness/discussions/16750#discussioncomment-20817711): checked current `apps/desktop/src/main.ts`; clarified that Windows ordinary close already hides the window, while Linux compositor close currently follows a separate quit path. Distinguished ordinary close from Windows session shutdown/restart/log-off.
+- [LlamaIndex #24921](https://github.com/run-llama/llama_index/discussions/24921#discussioncomment-20817727): proposed combining text screening with argument-level provenance/taint tracking, approval bound to canonical tool arguments, taint propagation through transformations, and a paired regression matrix.
+
+### Updated verified daily totals — 2026-12-28
+
+- Substantive GitHub Discussion answers: **10 / 50 (20%)**. This includes the earlier 7 verified replies and the three comment URLs listed above. No duplicate reply was posted to already-answered threads.
+- New substantive PRs: **2 / 25 (8%)** — Agentest #1538 and PyTorch #211332. Both are open; neither is claimed as merged. PyTorch #211332 is waiting for maintainer authorization of hosted workflows and for the linked issue to receive the `actionable` label or maintainer support.
+- The broader 100-meaningful-activities stretch count is not certified. Reviews, tests, issue comments, triage and tracker work are recorded as evidence, but are not converted into an unverified aggregate.
