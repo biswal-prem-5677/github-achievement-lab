@@ -3187,3 +3187,28 @@ The previous 42/50 ledger entries remain intact; no comments were counted twice.
 ### Notification and tracker limitation
 - The authenticated notification-list/read mutation endpoints are not exposed by the connected GitHub tool set. The visible screenshot is a time-bounded snapshot, not a complete live inbox. Therefore no notification was marked read and no exact current unread count is claimed. Keep unresolved CI/review notifications actionable.
 - Daily work remains quality-gated; do not pursue the remaining PR target gap by creating speculative or duplicate work. The discussion and PR target counts in the existing ledger are retained as previously verified, not recertified by this API-only pass.
+
+
+## December 28 follow-up — 12:05 IST
+
+### SGLang #62105 contributor response handled
+- Rechecked upstream `python/sglang/srt/entrypoints/openai/serving_completions.py`: streaming selects the first non-`None` routed-expert payload by arrival/insertion order, while the final extension event ID comes from the last `content` item. The buffered path uses `ret[0]` for response-level routed-expert metadata.
+- Replied to @AkiYangDev: [issue #62105 comment](https://github.com/sgl-project/sglang/issues/62105#issuecomment-8141265005), confirming the test matrix: 0→1 and 1→0 delivery orders, event ID and expert payload against buffered output, and no routed-experts field when index 0 has no payload.
+- No patch or PR has been submitted yet. The local `oss-work/sglang` checkout is on an unrelated branch and behind its remote by 7 commits. An isolated upstream fetch has not completed. Do not reuse or alter that branch; create a clean worktree from current upstream main, implement and test the regression, then submit only if tests pass.
+
+### Latest Agentest hosted CI recheck
+- CI, verdict-diff and first-time-contributor are all green for #1579, #1585, #1587, #1588, #1590, #1594, #1595, #1596, #1597, #1598, #1599, #1600 and #1601.
+- #1603 and #1604 still had CI in progress at the latest successful workflow fetch; their verdict-diff and first-time-contributor checks passed.
+- All these PRs remain open, not merged. Green CI does not mean accepted.
+
+### Other reply/triage items
+- PyTorch #211332 already links `Fixes #207915`. Issue #207915 is triaged but lacks the `actionable` label; two prior comments already asked maintainers to consider that label. No third repetitive request was posted. The PR remains low-priority pending maintainer triage/approval.
+- Agentest #1516 is claimed by @shubhranillayek and the maintainer explicitly assigned it to them. No competing PR was opened.
+- SGLang #61321 still requires maintainer-authorized CI; the Dec 24 request is already present. No repetitive follow-up was posted.
+- DeepEval #4370 remains closed as a duplicate of #4349. Agentest #1566 and #1538 are merged; no further action is needed on those threads.
+
+### Daily accounting and limits
+- Substantive discussion answers/comments: **57 / 50 (114%)**, including the new evidence-based SGLang #62105 response. The previous ledger count of 56 is superseded.
+- New substantive PRs opened today: **21 / 25 (84%)**. The remaining four are not to be filled with claimed or duplicate issues; #1516 is already owned by another contributor.
+- 100 meaningful activities remains **not certified**.
+- The connected GitHub integration does not expose the authenticated notification inbox or mark-as-read action. No notification was falsely reported as cleared.
