@@ -17,11 +17,11 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Target | Verified progress | Evidence |
 |---|---:|---|
-| Substantive Discussion answers | **36 / 50 (72%)** | Detailed comment links and evidence are recorded in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md). |
+| Substantive Discussion answers | **37 / 50 (74%)** | Detailed comment links and evidence are recorded in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md). |
 | New substantive PRs | **6 / 25 (24%)** | [Agentest #1538](https://github.com/srpadmanabhuni/agentest/pull/1538) (merged), [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332), [Agentest #1541](https://github.com/srpadmanabhuni/agentest/pull/1541) (merged), [Agentest #1558](https://github.com/srpadmanabhuni/agentest/pull/1558) (merged), and [Agentest #1562](https://github.com/srpadmanabhuni/agentest/pull/1562), and [Agentest #1566](https://github.com/srpadmanabhuni/agentest/pull/1566). |
 | 100 meaningful activities | Not certified | Only individually verified activities are counted; no inflated aggregate. |
 
-**Notification snapshot:** the latest verified unread feed contains three pending items: [Agentest #1562](https://github.com/srpadmanabhuni/agentest/pull/1562) (new PR awaiting CI/review), [SpeechBrain #3174](https://github.com/speechbrain/speechbrain/pull/3174), and [PyTorch #211249](https://github.com/pytorch/pytorch/pull/211249) (both awaiting maintainer authorization of hosted workflows). Completed Agentest #1541 and #1558 notifications were marked read after verification. Recent replies on PyTorch #211247, DeepSeek Harness #16753, #16747, #16766, #16767, #16748, #15744 and #14913, Microsoft Agent Framework #10755, and DeepEval #4337, LlamaIndex #25197, Qdrant #4460, and MLflow #29513 and #24082 were reviewed and answered. SGLang #62105 already has a matching implementation in [PR #62125](https://github.com/sgl-project/sglang/pull/62125), so no duplicate was opened.
+**Notification snapshot:** the latest verified unread feed contains two pending items: [SpeechBrain #3174](https://github.com/speechbrain/speechbrain/pull/3174) and [PyTorch #211249](https://github.com/pytorch/pytorch/pull/211249), both awaiting maintainer authorization of hosted workflows. The Agentest #1562 changelog CI failure notification was reviewed against the logs, traced to the pre-fix BOM, and marked read after the corrected head was confirmed running; the maintainer mention was answered and marked read. The DeepSeek Harness #16686 notification was also reviewed and marked read after the reply. Recent replies on PyTorch #211247, DeepSeek Harness #16753, #16747, #16766, #16767, #16748, #15744, #14913 and #16686, Microsoft Agent Framework #10755, DeepEval #4337, LlamaIndex #25197, Qdrant #4460, and MLflow #29513 and #24082 were reviewed and answered. SGLang #62105 already has a matching implementation in [PR #62125](https://github.com/sgl-project/sglang/pull/62125), so no duplicate was opened.
 
 ### Merged contributions
 
@@ -62,7 +62,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Repository | Pull request | Current focus |
 |---|---|---|
-| Agentest | [#1562](https://github.com/srpadmanabhuni/agentest/pull/1562) | MA-002 second-domain cinema handoff pair; focused test 1 passed; full contribution suite 107 passed, 13 skipped; maintainer's BOM fix request addressed; current head `b89bff9` CI in progress, verdict-diff passed |
+| Agentest | [#1562](https://github.com/srpadmanabhuni/agentest/pull/1562) | MA-002 second-domain cinema handoff pair; focused test 1 passed; full contribution suite 107 passed, 13 skipped; pre-fix CI failed solely on changelog BOM; corrected head `b89bff9` CI in progress, verdict-diff passed |
 | Agentest | [#1566](https://github.com/srpadmanabhuni/agentest/pull/1566) | MA-003 second-domain farm-planning delegation pair; focused test 1 passed; full contribution suite 110 passed, 13 skipped; Ruff and JSON/diff checks passed; hosted checks queued |
 | SpeechBrain | [#3174](https://github.com/speechbrain/speechbrain/pull/3174) | Speaker-level WER reference-count regression; all three workflows remain action_required pending maintainer authorization |
 | SGLang | [#61321](https://github.com/sgl-project/sglang/pull/61321) | Corrected title; fork-originated workflows remain action_required and need maintainer approval for the focused test rerun |
