@@ -19,8 +19,9 @@ These totals come from live GitHub searches scoped to `author:biswal-prem-5677`.
 
 ## Reconciliation notes
 
-- PyTorch #211332 is open at `587f2e10c0c8a7871933361e5b701bff35eabe33`; the parameterized-test review suggestion is addressed, local module validation passed (16 tests), and hosted workflow approvals remain pending.
+- PyTorch #211332 is open at `587f2e10c0c8a7871933361e5b701bff35eabe33`; the parameterized-test review suggestion is addressed, local module validation passed (16 tests), and four hosted workflows remain awaiting approval. The latest upstream automated review has no blocking findings; human maintainer approval is pending.
 - LangChain #42665 remains open but unassigned. PR #42668 was automatically closed for missing assignment; do not reopen or submit replacement work until assignment is confirmed.
+- SGLang #61321 remains open with nine fork-originated workflows in `action_required`; no jobs executed. SGLang #61094 was closed unmerged as superseded.
 - IndicVoiceBench #50 was an incoming community PR and is merged; it is excluded from authored totals.
 - Secure GraphRAG's latest CI Quality Gate run failed in `live-stack-integration`; CodeQL run #10 failed on an earlier commit and is not a current-head result.
 - The Gmail mirror contains 201+ unread GitHub-notification threads (lower-bound estimate); 250 thread records were retrieved and pagination still indicated more. The GitHub unread-notifications endpoint was not available through the connected integration, so the GitHub inbox itself is not certified fully reconciled. No unresolved notifications were marked read.
