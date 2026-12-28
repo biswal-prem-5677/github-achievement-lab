@@ -10,7 +10,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 | Measure | Confirmed count | Notes |
 |---|---:|---|
 | Merged pull requests | **27** | Agentest 11, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1, Offshoring 1, SentinelAI 1, Coding-Journey 1 |
-| Open pull requests | **16** | Verified with GitHub authored-PR search on 28 Dec 2026; includes 2 draft Freelancer Escrow DApp PRs |
+| Open pull requests | **17** | Verified with GitHub authored-PR search on 28 Dec 2026; includes 2 draft Freelancer Escrow DApp PRs |
 | Closed without merge | **10** | Excluded from accepted/merged totals; includes Open WebUI #37179, LangChain #42668 and SGLang #61094, all closed without merge under project constraints |
 
 ## Daily contribution target — 28 December 2026
@@ -18,10 +18,10 @@ This repository is both an engineering toolkit and the canonical public-facing s
 | Target | Verified progress | Evidence |
 |---|---:|---|
 | Substantive Discussion answers | **36 / 50 (72%)** | Detailed comment links and evidence are recorded in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md). |
-| New substantive PRs | **5 / 25 (20%)** | [Agentest #1538](https://github.com/srpadmanabhuni/agentest/pull/1538) (merged), [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332), [Agentest #1541](https://github.com/srpadmanabhuni/agentest/pull/1541) (merged), [Agentest #1558](https://github.com/srpadmanabhuni/agentest/pull/1558) (merged), and [Agentest #1562](https://github.com/srpadmanabhuni/agentest/pull/1562). |
+| New substantive PRs | **6 / 25 (24%)** | [Agentest #1538](https://github.com/srpadmanabhuni/agentest/pull/1538) (merged), [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332), [Agentest #1541](https://github.com/srpadmanabhuni/agentest/pull/1541) (merged), [Agentest #1558](https://github.com/srpadmanabhuni/agentest/pull/1558) (merged), and [Agentest #1562](https://github.com/srpadmanabhuni/agentest/pull/1562), and [Agentest #1566](https://github.com/srpadmanabhuni/agentest/pull/1566). |
 | 100 meaningful activities | Not certified | Only individually verified activities are counted; no inflated aggregate. |
 
-**Notification snapshot:** the latest verified unread feed contains three pending items: [Agentest #1562](https://github.com/srpadmanabhuni/agentest/pull/1562) (new PR awaiting CI/review), [SpeechBrain #3174](https://github.com/speechbrain/speechbrain/pull/3174), and [PyTorch #211249](https://github.com/pytorch/pytorch/pull/211249) (both awaiting maintainer authorization of hosted workflows). Completed Agentest #1541 and #1558 notifications were marked read after verification. Recent replies on PyTorch #211247, DeepSeek Harness #16753, #16747, #16766, #16767, #16748, #15744 and #14913, Microsoft Agent Framework #10755, and DeepEval #4337 LlamaIndex #25197, Qdrant #4460, and MLflow #29513 and #24082 were reviewed and answered. SGLang #62105 already has a matching implementation in [PR #62125](https://github.com/sgl-project/sglang/pull/62125), so no duplicate was opened.
+**Notification snapshot:** the latest verified unread feed contains three pending items: [Agentest #1562](https://github.com/srpadmanabhuni/agentest/pull/1562) (new PR awaiting CI/review), [SpeechBrain #3174](https://github.com/speechbrain/speechbrain/pull/3174), and [PyTorch #211249](https://github.com/pytorch/pytorch/pull/211249) (both awaiting maintainer authorization of hosted workflows). Completed Agentest #1541 and #1558 notifications were marked read after verification. Recent replies on PyTorch #211247, DeepSeek Harness #16753, #16747, #16766, #16767, #16748, #15744 and #14913, Microsoft Agent Framework #10755, and DeepEval #4337, LlamaIndex #25197, Qdrant #4460, and MLflow #29513 and #24082 were reviewed and answered. SGLang #62105 already has a matching implementation in [PR #62125](https://github.com/sgl-project/sglang/pull/62125), so no duplicate was opened.
 
 ### Merged contributions
 
@@ -62,7 +62,8 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Repository | Pull request | Current focus |
 |---|---|---|
-| Agentest | [#1562](https://github.com/srpadmanabhuni/agentest/pull/1562) | MA-002 second-domain cinema handoff pair; focused test 1 passed; full contribution suite 107 passed, 13 skipped; Ruff, fixture JSON and diff checks pass; current head `b89bff9` has CI in progress and verdict-diff passed |
+| Agentest | [#1562](https://github.com/srpadmanabhuni/agentest/pull/1562) | MA-002 second-domain cinema handoff pair; focused test 1 passed; full contribution suite 107 passed, 13 skipped; maintainer's BOM fix request addressed; current head `b89bff9` CI in progress, verdict-diff passed |
+| Agentest | [#1566](https://github.com/srpadmanabhuni/agentest/pull/1566) | MA-003 second-domain farm-planning delegation pair; focused test 1 passed; full contribution suite 110 passed, 13 skipped; Ruff and JSON/diff checks passed; hosted checks queued |
 | SpeechBrain | [#3174](https://github.com/speechbrain/speechbrain/pull/3174) | Speaker-level WER reference-count regression; all three workflows remain action_required pending maintainer authorization |
 | SGLang | [#61321](https://github.com/sgl-project/sglang/pull/61321) | Corrected title; fork-originated workflows remain action_required and need maintainer approval for the focused test rerun |
 | PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177), [#211249](https://github.com/pytorch/pytorch/pull/211249), [#211332](https://github.com/pytorch/pytorch/pull/211332) | native_dropout(p=1), complex/real/Boolean verification, and integer-overflow verification; #211332 has five hosted workflows in `action_required`, and GitHub currently reports mergeability false; issue #207915 still needs actionable triage |
