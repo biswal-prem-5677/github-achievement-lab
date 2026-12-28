@@ -2503,3 +2503,13 @@ The live unread notification feed was checked after cleanup and returned no unre
 - Substantive Discussion answers/comments: **11 / 50 (22%)**. This is 10 earlier verified answers plus the follow-up on DeepSeek Harness #16752.
 - New substantive PRs: **2 / 25 (8%)** — Agentest #1538 and PyTorch #211332.
 - The broader 100-activity stretch total remains unverified and incomplete.
+
+## Further evaluation discussion — 2026-12-28
+
+- [DeepEval #3943](https://github.com/confident-ai/deepeval/discussions/3943#discussioncomment-20817795): gave methodological feedback on effective judge-panel size: separate disagreement from independence, report execution-failure coverage, bootstrap paired test cases, record exact model/prompt identity, and retain deterministic checks as a separate baseline. Suggested synthetic regression panels for correlated and missing judge outcomes.
+
+### Updated verified daily totals — 2026-12-28
+
+- Substantive Discussion answers/comments: **12 / 50 (24%)**.
+- New substantive PRs: **2 / 25 (8%)** — Agentest #1538 and PyTorch #211332.
+- The 100-activity stretch total is still not certified; no unverified aggregate is claimed.
