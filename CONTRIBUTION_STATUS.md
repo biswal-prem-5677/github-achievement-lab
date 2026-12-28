@@ -2464,3 +2464,12 @@ The live unread notification feed was checked after cleanup and returned no unre
 
 - [DeepSeek Harness #16752](https://github.com/deepseek-ai/deepseek-harness/discussions/16752#discussioncomment-20817117): responded to the per-project MCP/plugin isolation request with a layered design separating global installation from project-scoped tool exposure, enforcing global policy as an upper bound, lazy schema loading, explicit workspace selection, and project-versioned caches.
 - Updated verified discussion-answer total for 2026-12-28: **7 / 50 (14%)**. New substantive PR total remains **2 / 25 (8%)**.
+
+
+## Notification and PR triage follow-up — 2026-12-28
+
+- [PyTorch issue #207915](https://github.com/pytorch/pytorch/issues/207915#issuecomment-8137985369): posted the reproduced defect, local validation evidence, and linked [PR #211332](https://github.com/pytorch/pytorch/pull/211332); asked maintainers to mark the already-triaged issue actionable if they agree it is ready for review. PR description now includes `Fixes #207915`.
+- [PyTorch PR #211332](https://github.com/pytorch/pytorch/pull/211332): EasyCLA passed. Dr. CI reports five workflows awaiting maintainer authorization (Auto Request Review, BC Lint, docs-build, Lint, pull) and one active CI SEV. The issue has no `actionable` label yet, so the bot currently flags missing actionable issue. The requested Copilot review could not run because the requesting account had insufficient quota. No hosted CI pass or maintainer approval is claimed.
+- [DeepSeek Harness #16753](https://github.com/deepseek-ai/deepseek-harness/discussions/16753): reviewed a new reply from undohaven that adds the complete removed-package list, root/profile YAML search guidance, preset override semantics, and rollback backup cautions. The reply was useful; no duplicate response was posted.
+- Reviewed the two new unread notifications (DeepSeek Harness #16753 comment and PyTorch #211332 author notification), marked both read, and re-fetched the unread feed. It returned an empty list at the time of verification.
+- Current verified daily headline totals remain **7 / 50 substantive discussion answers (14%)** and **2 / 25 new substantive PRs (8%)**. The 100-activity stretch total is not certified as complete.
