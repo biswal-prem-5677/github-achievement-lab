@@ -33,6 +33,10 @@ Counts are based on live GitHub pull-request search for `author:biswal-prem-5677
 - **vLLM #15670:** the discussion author closed the old thread as resolved; no replacement work is needed there.
 - **LangChain #42665:** remains open and unassigned. A new NFC/NFD equivalence regression for Japanese kana and accented Latin was raised; keep the fork draft unsubmitted until a maintainer assignment is visible.
 
+- **SGLang #62105:** remains open. The issue owner independently reproduced the missing-index-0-payload case and agreed the streaming response should preserve the buffered index-0 contract. The user's proposed scope and regression matrix are recorded on the issue; no PR or resolution is claimed.
+- **EdgarTools #2265:** the discussion author reports incorporating the review into FinAudit-Benchmark v0.9.1, adding filing-level XBRL and empty-control ablations, and acknowledging both reviewers by name in the paper. These are the author's reported results, not independently rerun here.
+- **DeepSeek Harness #16747:** the author clarified that the public default branch and v1.1.4 correspond to commit `1be9375`; no separate branch/commit link was supplied for the later implementation mentioned in the thread, so the stale-callback behavior remains unverified.
+
 ## Documentation map
 
 | Document | What belongs there |
