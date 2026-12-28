@@ -3286,3 +3286,25 @@ The previous 42/50 ledger entries remain intact; no comments were counted twice.
 - Substantive PR target: **22 / 25**; **3 additional substantive PRs remain**. This count is unchanged by this reconciliation. Do not count PR #50 (another contributor's PR merged into the user's repository) or already-open PRs again.
 - No new PR was opened in this pass. The three-PR gap remains intentionally open rather than being filled with speculative, competing, or untested work.
 - Full authenticated GitHub notification inbox access and mark-as-read are still unavailable through the connected GitHub API. Gmail exposed a large recent unread batch and the specific discussion/PR updates above, but that is not proof the complete GitHub inbox has been exhausted.
+
+## December 28, 2026 — evening reconciliation
+
+### IndicVoiceBench incoming PR #48 — merged
+- [PR #48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48) is now **merged** at `c29491ebb7cf24094509371e836b08080ccb576c`. This is an incoming community contribution, not a user-authored PR, and does not change the user's authored-merge totals.
+- Latest maintainer review history ends with approval on head `165230338f5c8485feee0fb130421b83466dfc50`; the preceding requested changes covered JSON-schema alignment, metadata round-trip preservation, hash-safe frozen-dataclass semantics, regression coverage, and Ruff formatting. The approval still required hosted CI authorization/green status before merge. The merged state is now confirmed; remove #48 from active review queues.
+
+### Agentest and other tracked PR notifications
+- Authored-open-PR search still shows the active Agentest PR batch, including #1594–#1604, and PyTorch #211332. The newly observed Copilot review-quota notices are automated capacity messages, not maintainer reviews, code findings, or CI failures.
+- Gmail's recent GitHub notification search surfaced a large SGLang #61094 workflow-email cluster stating **“No jobs were run”** for multiple historical commits/workflows. These are skipped/no-job notifications, not evidence that the patch tests failed. #61094 was already recorded as superseded/closed; no patch or rerun was started.
+- Existing maintainer-gated work remains unchanged unless a substantive review or executed workflow is observed: PyTorch #211177/#211249, SpeechBrain #3174, Ray #69434, SGLang #61321, and other previously tracked PRs. Do not repeat already-posted authorization requests. No new maintainer review or merge was established for those items in this pass.
+- The connected GitHub integration still does not expose a complete authenticated notification-inbox listing/mark-as-read action. Gmail provides a partial notification view only; no claim is made that the full GitHub inbox was enumerated or cleared.
+
+### Best fresh opportunity — EvalForge #18
+- [Issue #18](https://github.com/aat19-06/EvalForge/issues/18), “test: cover invalid UTF-8 input in JSON and JSONL loaders,” was re-fetched and remains **OPEN**, unassigned, with zero comments; an exact repository search found **no open PR**.
+- Source inspection of `src/evalforge/loaders.py` confirms both loader paths already catch `UnicodeDecodeError` and wrap it as a path-bearing `ValueError`; the JSONL path also prefixes the physical line number. Existing `tests/test_loaders.py` has temporary-file coverage for malformed JSON, duplicate keys, and oversized input, but no invalid-UTF-8 cases. The issue explicitly restricts scope to tests and prohibits loader implementation changes or new dependencies.
+- `pyproject.toml` requires Python >=3.11 and declares pytest/Ruff in its dev extra. The user's Python 3.11+ environment is compatible; the tests can use `tmp_path.write_bytes(...)` and the existing loader APIs. A standard-library check confirmed `json.loads()` raises `UnicodeDecodeError` for invalid UTF-8 bytes; the repository's own pytest suite was not run in this reconciliation.
+- **Decision:** this is the single best next opportunity: narrow, deterministic, offline, CPU-only, test-only, and currently unclaimed. Before implementation, recheck issue ownership/open-PR state once more, then add only the two requested regressions (JSON path context; JSONL path plus correct physical line number), run the focused loader tests, full tests, Ruff and diff checks, and submit only with actual passing evidence. No issue claim, comment, branch, patch, or PR was created in this pass.
+
+### Reconciliation integrity
+- Existing records were retained; this section updates the prior #48 pending-CI state to the confirmed merged outcome and records the newly verified EvalForge opportunity without duplicating an existing entry.
+- No unverified test results, maintainer approvals, or accepted discussion answers are claimed.
