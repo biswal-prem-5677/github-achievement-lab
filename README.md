@@ -1,30 +1,21 @@
-
 A practical workspace for making open-source contributions easier to validate, review, and maintain.
-
 This repository is both an engineering toolkit and the canonical public-facing summary of the user's open-source contribution activity. Detailed evidence, review notes, CI results, and handoff history live in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md).
-
 ## Weekly contribution snapshot
-
 **Reporting window:** 18–28 December 2026
-
 | Measure | Confirmed count | Notes |
 |---|---:|---|
-| Merged pull requests | **27** | Agentest 11, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1, Offshoring 1, SentinelAI 1, Coding-Journey 1 |
-| Open pull requests | **18** | Verified with GitHub authored-PR search on 28 Dec 2026; includes 2 draft Freelancer Escrow DApp PRs |
+| Merged pull requests | **28** | Agentest 12, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1, Offshoring 1, SentinelAI 1, Coding-Journey 1 |
+| Open pull requests | **17** | Verified with GitHub authored-PR search on 28 Dec 2026; includes 2 draft Freelancer Escrow DApp PRs |
 | Closed without merge | **10** | Excluded from accepted/merged totals; includes Open WebUI #37179, LangChain #42668 and SGLang #61094, all closed without merge under project constraints |
-
 ## Daily contribution target — 28 December 2026
-
 | Target | Verified progress | Evidence |
 |---|---:|---|
 | Substantive Discussion answers | **42 / 50 (84%)** | Detailed comment links and evidence are recorded in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md). |
-| New substantive PRs | **7 / 25 (28%)** | [Agentest #1538](https://github.com/srpadmanabhuni/agentest/pull/1538) (merged), [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332), [Agentest #1541](https://github.com/srpadmanabhuni/agentest/pull/1541) (merged), [Agentest #1558](https://github.com/srpadmanabhuni/agentest/pull/1558) (merged), and [Agentest #1562](https://github.com/srpadmanabhuni/agentest/pull/1562), [Agentest #1566](https://github.com/srpadmanabhuni/agentest/pull/1566), and [Agentest #1568](https://github.com/srpadmanabhuni/agentest/pull/1568). |
+| New substantive PRs | **7 / 25 (28%)** | [Agentest #1538](https://github.com/srpadmanabhuni/agentest/pull/1538) (merged), [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332), [Agentest #1541](https://github.com/srpadmanabhuni/agentest/pull/1541) (merged), [Agentest #1558](https://github.com/srpadmanabhuni/agentest/pull/1558) (merged), [Agentest #1562](https://github.com/srpadmanabhuni/agentest/pull/1562) (merged), [Agentest #1566](https://github.com/srpadmanabhuni/agentest/pull/1566), and [Agentest #1579](https://github.com/srpadmanabhuni/agentest/pull/1579). #1568 was closed as a duplicate of #1565 and is excluded. |
 | 100 meaningful activities | Not certified | Only individually verified activities are counted; no inflated aggregate. |
-
-**Notification snapshot:** the latest verified unread feed contains four pending items: [Agentest #1566](https://github.com/srpadmanabhuni/agentest/pull/1566) and [Agentest #1568](https://github.com/srpadmanabhuni/agentest/pull/1568) (new PRs awaiting hosted CI/review), [SpeechBrain #3174](https://github.com/speechbrain/speechbrain/pull/3174), and [PyTorch #211249](https://github.com/pytorch/pytorch/pull/211249) (both awaiting upstream workflow authorization). The pre-fix #1562 CI failure and addressed maintainer mention were marked read; the DeepSeek Harness #16686 notification was reviewed and marked read. Recent replies on PyTorch #211247, DeepSeek Harness #16753, #16747, #16766, #16767, #16748, #15744, #14913 and #16686, Microsoft Agent Framework #10755, DeepEval #4337, LlamaIndex #25197, Qdrant #4460, #12407 and #12404, and MLflow #29513, #24082 and #29505, vLLM #15670, and DeepSeek Harness #16771 were reviewed and answered. SGLang #62105 already has a matching implementation in [PR #62125](https://github.com/sgl-project/sglang/pull/62125), so no duplicate was opened.
-
+**Notification snapshot:** three verified unread items remain: [Agentest #1566](https://github.com/srpadmanabhuni/agentest/pull/1566) (maintainer says merge once hosted CI is green), [SpeechBrain #3174](https://github.com/speechbrain/speechbrain/pull/3174), and [PyTorch #211249](https://github.com/pytorch/pytorch/pull/211249), both awaiting upstream workflow authorization. Agentest #1562's successful merge and #1568's duplicate closure were verified and their notification threads marked read.
+Additional verified replies: DeepSeek Harness #16769, #16768, #16736, #16648, #16727, #16699 and #16717; LlamaIndex #25161 and #25152; Qdrant #12415; OpenAI Codex #71317; EdgarTools #2265.
 ### Merged contributions
-
 **Agentest**
 - [#1161 — NT-044](https://github.com/srpadmanabhuni/agentest/pull/1161)
 - [#1326 — T2-004](https://github.com/srpadmanabhuni/agentest/pull/1326)
@@ -37,33 +28,26 @@ This repository is both an engineering toolkit and the canonical public-facing s
 - [#1538 - Agno direct-answer/no-tool and declared-tool-call regression](https://github.com/srpadmanabhuni/agentest/pull/1538)
 - [#1541 - T1-013 recipe lookup trace pair](https://github.com/srpadmanabhuni/agentest/pull/1541)
 - [#1558 - T5-001 gardening tool allowlist traces](https://github.com/srpadmanabhuni/agentest/pull/1558)
-
+- [#1562 - MA-002 cinema handoff trace pair](https://github.com/srpadmanabhuni/agentest/pull/1562)
 **Vaidya-Sakhi-AI**
 - [PRs #1–#9](https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pulls?q=is%3Apr+is%3Amerged) — nine staged project increments.
 - [#19 — v0.10 widget UX, model-based triage, broader detector and held-out probes](https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pull/19) — tenth increment.
-
 **Caladan**
 - [#115 — README/example execution in CI](https://github.com/oakb1ack/caladan/pull/115)
-
 **LLM Guardrail Proxy**
 - [#1 — guarded OpenAI-compatible chat completions proxy](https://github.com/biswal-prem-5677/llm-guardrail-proxy/pull/1)
-
 **GitHub Contribution Lab**
 - [#1 — recognize plural Risks heading in PR-readiness checker](https://github.com/biswal-prem-5677/github-achievement-lab/pull/1)
-
 **Additional repositories**
 - [Offshoring #1 — pin line endings and track local Claude settings](https://github.com/biswal-prem-5677/Offshoring/pull/1)
 - [SentinelAI #1 — add MIT open source license](https://github.com/subhranshuparh/SentinelAI/pull/1)
 - [Coding-Journey #1 — major repository restructure](https://github.com/biswal-prem-5677/Coding-Journey/pull/1)
-
 > Counts are based on confirmed merged states. Closed-but-unmerged work is not counted as accepted.
-
 ## Active pull requests
-
 | Repository | Pull request | Current focus |
 |---|---|---|
-| Agentest | [#1562](https://github.com/srpadmanabhuni/agentest/pull/1562) | MA-002 second-domain cinema handoff pair; focused test 1 passed; full contribution suite 107 passed, 13 skipped; pre-fix CI failed solely on changelog BOM; corrected head `b89bff9` CI in progress, verdict-diff passed |
-| Agentest | [#1566](https://github.com/srpadmanabhuni/agentest/pull/1566) | MA-003 second-domain farm-planning delegation pair; focused test 1 passed; full contribution suite 110 passed, 13 skipped; Ruff/JSON/diff checks passed; BOM fixed in `cf11afdb`; verdict-diff passed, CI queued |\n| Agentest | [#1568](https://github.com/srpadmanabhuni/agentest/pull/1568) | X-022 second-domain restaurant menu correction pair; focused test 1 passed; full contribution suite 110 passed, 13 skipped; Ruff/JSON/diff checks passed; BOM fixed in `afe93e06`; CI queued, verdict-diff in progress |
+| Agentest | [#1566](https://github.com/srpadmanabhuni/agentest/pull/1566) | MA-003 second-domain farm-planning delegation pair; focused test 1 passed; full contribution suite 110 passed, 13 skipped; Ruff/JSON/diff checks passed; BOM fixed in `cf11afdb`; verdict-diff passed, CI queued; maintainer says merge once green |
+| Agentest | [#1579](https://github.com/srpadmanabhuni/agentest/pull/1579) | X-019 second-domain clinic-note canary pair; focused test 1 passed; full contribution suite 111 passed, 13 skipped; changelog tests 2 passed; Ruff, JSON and diff checks passed; hosted checks not yet returned |
 | SpeechBrain | [#3174](https://github.com/speechbrain/speechbrain/pull/3174) | Speaker-level WER reference-count regression; all three workflows remain action_required pending maintainer authorization |
 | SGLang | [#61321](https://github.com/sgl-project/sglang/pull/61321) | Corrected title; fork-originated workflows remain action_required and need maintainer approval for the focused test rerun |
 | PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177), [#211249](https://github.com/pytorch/pytorch/pull/211249), [#211332](https://github.com/pytorch/pytorch/pull/211332) | native_dropout(p=1), complex/real/Boolean verification, and integer-overflow verification; #211332 has five hosted workflows in `action_required`, and GitHub currently reports mergeability false; issue #207915 still needs actionable triage |
@@ -72,14 +56,14 @@ This repository is both an engineering toolkit and the canonical public-facing s
 | IndicVoiceBench | [#24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24), [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46) | Own #24/#46 remain open awaiting independent review. Incoming contributor PR #48 has merged after 35 tests, Ruff, diff checks and hosted CI run #35 passed; #50 is also merged |
 | Ray | [#69434](https://github.com/ray-project/ray/pull/69434) | Gemini review reports no actionable comments; no pull_request workflow run found for current head; human review pending |
 | Freelancer Escrow DApp | [#4](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/4), [#5](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/5) | Draft security hardening; preview deployment is not production verification |
-
 ## Maintainer and community work
-
 - Agentest issue [#1324](https://github.com/srpadmanabhuni/agentest/issues/1324): proposed an explicit policy-denied tool-call outcome contract; maintainer is reviewing schema/docs before implementation.
 - Agentest issue [#1129](https://github.com/srpadmanabhuni/agentest/issues/1129): reproduced the reporter's X-015 trace and confirmed an existing PR covers the observed behavior.
 - Agentest PR [#1333](https://github.com/srpadmanabhuni/agentest/pull/1333): authored by `tondad80-dev`, not by the user; the user's role was independent review only, so it is excluded from merged-PR totals.
 - Agentest PR [#1541](https://github.com/srpadmanabhuni/agentest/pull/1541): merged on 28 Dec after both CI and verdict-diff passed on the exact head; the T1-013 recipe lookup trace pair is now the user's tenth Agentest merge.
 - Agentest PR [#1558](https://github.com/srpadmanabhuni/agentest/pull/1558): merged on 28 Dec after all three hosted workflows passed; the T5-001 gardening tool allowlist pair is now the user's eleventh Agentest merge.
+- Agentest PR [#1562](https://github.com/srpadmanabhuni/agentest/pull/1562): merged on 28 Dec after the changelog BOM was removed and both CI and verdict-diff passed; MA-002 is the user's twelfth Agentest merge.
+- Agentest PR [#1568](https://github.com/srpadmanabhuni/agentest/pull/1568): closed as a duplicate of [#1565](https://github.com/srpadmanabhuni/agentest/pull/1565), which already merged the X-022 pair; excluded from the substantive PR target.
 - IndicVoiceBench incoming contributor PR [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48): merged on 28 Dec after its updated metadata-preserving fixture passed hosted CI run #35; this is a community contribution, not part of the user's authored-merge total.
 - Agentest co-maintainer invitation: invitation received on 25 December 2026 for issue/PR triage and contributor onboarding. A scoped-trial response was posted requesting agreement on responsibilities, time commitment, and least-privilege access. No collaborator access has been accepted.
 - LlamaIndex discussion [#25152](https://github.com/run-llama/llama_index/discussions/25152): posted a substantive retrieval-evaluation methodology answer; not accepted.
@@ -125,56 +109,37 @@ This repository is both an engineering toolkit and the canonical public-facing s
 - Ray issue [#69428](https://github.com/ray-project/ray/issues/69428) now has our open fix PR [#69434](https://github.com/ray-project/ray/pull/69434); the PR is mergeable, DCO passes, and full CI/maintainer review are pending. Ray Discussions are disabled.
 - SpeechBrain PR [#3174](https://github.com/speechbrain/speechbrain/pull/3174) fixes the speaker-level WER reference-count bug in issue #3154; five focused tests and static checks passed. The documentation build succeeded; pre-commit and toolkit CI workflows are currently `action_required` pending repository approval, and human review is pending.
 - Open WebUI PR [#37179](https://github.com/open-webui/open-webui/pull/37179) was automatically closed under CLA, target-branch and eligibility policy. Issue [#37136](https://github.com/open-webui/open-webui/issues/37136) duplicates [#32823](https://github.com/open-webui/open-webui/issues/32823); no replacement PR was opened.
-
 - 27 December 2026: posted **50 verified substantive GitHub Discussion replies** across LlamaIndex, DeepEval, Microsoft Agent Framework, MCP, SGLang, LiteLLM, SpeechBrain and Langfuse. The topic-by-topic ledger is in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md#discussion-contributions-2026-12-27); none is represented as accepted or badge-earning.
 - LangChain issue [#42665](https://github.com/langchain-ai/langchain/issues/42665): the issue reporter approved the boundary-aware mixed-script BM25 tokenizer approach; repository-maintainer assignment is still pending. A corrected implementation is committed locally with 76 focused tests passing; it is not pushed or reopened.
 - IndicVoiceBench incoming contributor PR [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48): after the contributor's assertion cleanup, the exact latest head independently passes 35 tests, Ruff check, Ruff format and diff checks. A fresh approval (`6525376862`) is recorded. Hosted CI is still `action_required`, so merge remains blocked until maintainer authorization and a green run.
-
 ## Quality bar
-
 Every contribution should meet the following standard before submission:
-
 1. Reproduce the issue and verify that it is not already fixed or owned by another contributor.
 2. Inspect repository conventions and relevant implementation paths.
 3. Add focused regression tests and meaningful edge cases.
 4. Run focused tests and relevant broader tests, plus lint, formatting, type checks, and diff checks where applicable.
 5. Inspect CI, review feedback, and maintainer responses before claiming completion.
 6. Never describe a PR as accepted until it is merged.
-
 We prioritize technically substantive work in AI/ML engineering, LLM and agent evaluation, speech/voice systems, multilingual NLP, and developer tooling. We do not create duplicate PRs or optimize for superficial badge counts.
-
 ## Tools
-
 ### Pull request readiness checker
-
 A dependency-free Python CLI that checks whether a pull-request description includes a summary, motivation, testing evidence, and risk/compatibility notes.
-
 The checker is advisory. It does not judge code quality or replace project-specific contribution guidelines.
-
 ## Development
-
 Requires Python 3.10 or newer.
-
 Run the test suite:
-
 ```bash
 python -m unittest discover -s tests -v
 ```
-
 Run the checker:
-
 ```bash
 python tools/pr_readiness.py --help
 ```
-
 ## Project principles
-
 - Prefer standard-library solutions where practical.
 - Make checks deterministic and explain every failure.
 - Keep examples safe to copy and easy to run.
 - Never use automated activity to misrepresent real collaboration.
 - Keep [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md) as the detailed source of truth; update this README snapshot whenever the weekly ledger changes materially.
-
 ## License
-
 MIT. See [LICENSE](LICENSE).
