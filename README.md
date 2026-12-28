@@ -5,7 +5,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 ## Weekly contribution snapshot
 
-**Reporting window:** 18–27 December 2026
+**Reporting window:** 18–28 December 2026
 
 | Measure | Confirmed count | Notes |
 |---|---:|---|
@@ -54,7 +54,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 | PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177), [#211249](https://github.com/pytorch/pytorch/pull/211249) | native_dropout(p=1) semantics; complex/real/Boolean ONNX verification; both workflow queues remain action_required pending maintainer authorization |
 | DeepEval | [#4254](https://github.com/confident-ai/deepeval/pull/4254), [#4370](https://github.com/confident-ai/deepeval/pull/4370) | Citation prompt fix + transcription optimization; Core/Metrics failures reproduce on base SHA, other PR checks pass |
 | ForgeHand | [#24](https://github.com/BehaviorForge/forgehand/pull/24), [#25](https://github.com/BehaviorForge/forgehand/pull/25), [#26](https://github.com/BehaviorForge/forgehand/pull/26) | No pull_request workflow runs found for current heads; #24 environment protection and human review remain pending |
-| IndicVoiceBench | [#24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24), [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46), [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48) | Incoming PR [#50](https://github.com/biswal-prem-5677/indicvoicebench/pull/50) merged after 32 tests and CI passed; #48 needs metadata-contract alignment; own #24/#46 await independent review |
+| IndicVoiceBench | [#24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24), [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46), [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48) | Incoming PR [#50](https://github.com/biswal-prem-5677/indicvoicebench/pull/50) merged after 32 tests and CI passed; #48 approved after hash-safe metadata alignment, but its current hosted CI run is still `action_required`; own #24/#46 await independent review |
 | Ray | [#69434](https://github.com/ray-project/ray/pull/69434) | Gemini review reports no actionable comments; no pull_request workflow run found for current head; human review pending |
 | Freelancer Escrow DApp | [#4](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/4), [#5](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/5) | Draft security hardening; preview deployment is not production verification |
 
@@ -78,7 +78,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 - Vaidya-Sakhi-AI PR [#19](https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pull/19) merged on 27 December 2026 (v0.10 widget UX, model-based triage, broader detector, held-out probes and quality report).
 - Agentest PR [#1479](https://github.com/srpadmanabhuni/agentest/pull/1479) merged on 27 December 2026. The second-domain legal contract-review trace pair passed all eight CI checks and received maintainer approval.
 - IndicVoiceBench PR [#47](https://github.com/biswal-prem-5677/indicvoicebench/pull/47) by an external contributor merged.
-- Incoming PR [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48): latest head a0fc96d; 18 tests passed locally, Ruff check/format passed and hosted CI is green. Re-review reproduced a hashability regression: the new metadata dict is included in the frozen EvaluationRecord hash and hash(record) raises TypeError. Changes requested; after #50 merged, #48 is non-mergeable and needs rebase plus the same hash-safe optional metadata contract. The contributor owns the head branch; no changes were pushed.
+- Incoming PR [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48): contributor rebased onto current main and pushed head `64c1637d8b3ef80f275834e743741a6178dc35fe`. The update adopts #50's `metadata: dict[str, object] | None = field(default=None, hash=False)` contract, preserving absent `None`, explicit `{}`, and record hashability; the fixture test exercises the contract. Contributor reports 35 tests and Ruff check/format passing. I reviewed the updated diff and submitted approval `6525028140`. The current hosted CI run is still `action_required`; do not merge until the workflow is authorized and green. Desktop Commander was offline, so I did not claim an independent local rerun.
 - Incoming PR [#50](https://github.com/biswal-prem-5677/indicvoicebench/pull/50) merged as af2f4c9d07d2bada1a8ec111730f7f17d20e76b1 after 32 tests, Ruff checks and hosted CI run #29 passed. It preserves absent metadata as None and explicit empty metadata as {}; incoming community work, not a user-authored merge.
 - Discussion [#49](https://github.com/biswal-prem-5677/indicvoicebench/discussions/49) now records the v1 metadata contract: language is the primary BCP 47 tag; metadata.code_switch_languages lists additional observed tags; absent means unassessed and an empty list means assessed with no switches. Reply: https://github.com/biswal-prem-5677/indicvoicebench/discussions/49#discussioncomment-20796780.
 - Rechecked earlier targets: MTEB #6460, Agentest #1273, PyTorch #210897 and LiteLLM #60871 are already fixed, merged, or covered by other contributors. Cognee #7419/#7422 have contributor-owned fixes in progress; #7444 has a reporter-prepared fix. No duplicate work was started.
@@ -88,7 +88,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 - 27 December 2026: posted **50 verified substantive GitHub Discussion replies** across LlamaIndex, DeepEval, Microsoft Agent Framework, MCP, SGLang, LiteLLM, SpeechBrain and Langfuse. The topic-by-topic ledger is in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md#discussion-contributions-2026-12-27); none is represented as accepted or badge-earning.
 - LangChain issue [#42665](https://github.com/langchain-ai/langchain/issues/42665): the issue reporter approved the boundary-aware mixed-script BM25 tokenizer approach; repository-maintainer assignment is still pending. A corrected implementation is committed locally with 76 focused tests passing; it is not pushed or reopened.
-- IndicVoiceBench incoming contributor PR [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48): second review requested changes after local verification found that `validate_record()` silently drops the documented optional metadata object. The contributor's updated head passes 16 tests and Ruff; hosted CI is now green, but metadata preservation remains a requested change.
+- IndicVoiceBench incoming contributor PR [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48): the contributor subsequently aligned metadata with #50 and added hashability coverage. The updated head has been approved after diff review; contributor reports 35 tests and Ruff passing. Current hosted CI is `action_required`, so merge remains blocked until authorized and green.
 
 ## Quality bar
 
