@@ -3058,3 +3058,25 @@ The previous 42/50 ledger entries remain intact; no comments were counted twice.
 - Authored merged PRs: **29**. Open authored PRs: **22**. Closed without merge: **13**.
 - Unread notifications: **2** - SpeechBrain #3174 and PyTorch #211249.
 - The 100-meaningful-activities target remains **not certified**.
+
+
+## Anti-duplication gate verification - 2026-12-28
+
+- Updated the daily contribution automation with a mandatory anti-duplication gate. Before every discussion reply or PR, it must search upstream open/closed/merged history, branches/commits where accessible, the user's forks and the canonical tracker; inspect diffs and fixture semantics; and re-check immediately before submission. Renaming a fixture or changing domain nouns does not establish novelty. Equivalent work is skipped and not counted.
+- [Agentest issue #1573](https://github.com/srpadmanabhuni/agentest/issues/1573) (X-009 gym booking) was **skipped** after [Felixaww2 claimed it](https://github.com/srpadmanabhuni/agentest/issues/1573#issuecomment-8140532474). No competing PR was opened.
+- [Agentest issue #1554](https://github.com/srpadmanabhuni/agentest/issues/1554) (BeeAI empty tool-call run) was **skipped** after discovering [PR #1572](https://github.com/srpadmanabhuni/agentest/pull/1572) already implements the exact acceptance criteria, authored by AyushX1602. No duplicate was opened.
+- The MA-004, MA-006, MA-007, MA-008, BF-005 and X-021 work was checked against the relevant upstream issue and PR search before opening #1596, #1594, #1590, #1588, #1585 and #1597 respectively. The X-014 and X-016 pairs were likewise checked before #1595 and #1587. These are distinct check IDs/scopes, not renamed copies of one fixture.
+- [DeepSeek Harness discussion #16753](https://github.com/deepseek-ai/deepseek-harness/discussions/16753#discussioncomment-20820686): responded to the maintainer's new reproduction with a concrete proposal for diagnostics against the effective preset after override resolution, including a read-only migration plan, YAML-path provenance, before/after diff, explicit apply confirmation, backup, idempotence and post-write validation. Its notification was marked read after the reply; no actionable work was cleared.
+
+### Latest hosted CI snapshot - 2026-12-28
+- Agentest #1579: CI, verdict-diff and first-time-contributor all passed.
+- Agentest #1585: CI, verdict-diff and first-time-contributor all passed.
+- Agentest #1587: verdict-diff and first-time-contributor passed; CI queued.
+- Agentest #1588: verdict-diff and first-time-contributor passed; CI queued.
+- Agentest #1590: verdict-diff and first-time-contributor passed; CI queued.
+- Agentest #1594: first-time-contributor passed; CI running and verdict-diff queued.
+- Agentest #1595: verdict-diff and first-time-contributor passed; CI queued.
+- Agentest #1596 and #1597: first-time-contributor passed; CI and verdict-diff queued.
+- Agentest #1566 has merged; its CI was green before merge. #1568 was closed as a duplicate of #1565 and is excluded from contribution totals.
+- Verified authored PR totals: **29 merged, 22 open, 13 closed without merge**. New substantive PRs opened on 28 Dec: **15 / 25**; #1568 is excluded as duplicate.
+- Remaining unread actionable notifications: SpeechBrain #3174 and PyTorch #211249, both waiting for upstream workflow authorization.
