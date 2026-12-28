@@ -3112,3 +3112,16 @@ The previous 42/50 ledger entries remain intact; no comments were counted twice.
 - Authored merged PRs: **29**. Open authored PRs: **26**. Closed without merge: **13**.
 - Unread notifications: **2** - SpeechBrain #3174 and PyTorch #211249.
 - The 100-meaningful-activities target remains **not certified**.
+
+
+## Final reconciliation — 2026-12-28 (live GitHub search)
+
+- Authenticated account: `biswal-prem-5677`.
+- GitHub authored-PR search returned **29 merged, 25 open, 13 closed without merge** at this snapshot. The 25 open items comprise **21 external-project PRs and 4 PRs in repositories owned by this account**.
+- The live open list includes Agentest #1599 and #1600, which were opened after the earlier README snapshot. The Agentest sequence #1538, #1541, #1558, #1562 and #1566 is merged; #1568 and DeepEval #4370/#4254 are closed without merge and excluded from merged totals.
+- Agentest #1598: verdict-diff and first-time-contributor checks passed; CI was queued. #1597: verdict-diff and first-time-contributor passed; CI queued. #1599/#1600: first-time-contributor passed; CI and verdict-diff queued. Other recent Agentest checks were at mixed queued/running states; do not claim all-green.
+- Own-repository open PRs #24/#46 in IndicVoiceBench and draft #4/#5 in freelancer-escrow-dapp are included in the 25 open count but separated from external contributions. Their merge decision/security review remains outstanding.
+- PyTorch #211332 is open and mergeable, but issue triage/supporting maintainer is outstanding; keep low priority. PyTorch #211177/#211249 are drafts. SpeechBrain #3174, Ray #69434 and SGLang #61321 remain open pending review/CI/maintainer action. ForgeHand #24–#26 remain open; no current CI/review resolution asserted.
+- README contribution section was repaired: literal backslash-n sequences were removed, the Markdown table was rebuilt, new #1599/#1600 entries were added, and counts were corrected to 29 merged / 25 open / 13 closed-unmerged.
+- The 100-meaningful-activities target remains **not certified**. No duplicate PR or new discussion reply was created during this reconciliation.
+- Notification inbox cannot be read or mutated by the available connected GitHub API methods in this session. The screenshot shows recent items, but is not a complete current inbox feed. Do not claim unread notifications were cleared. Items requiring direct notification audit remain SpeechBrain #3174, PyTorch #211249 and the newer entries shown in the supplied screenshot.
