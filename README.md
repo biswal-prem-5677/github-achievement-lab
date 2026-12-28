@@ -2,38 +2,36 @@
 
 A practical workspace for planning, validating, and tracking open-source contributions.
 
-This repository has two jobs: provide lightweight contribution-quality tools, and maintain a verifiable contribution dashboard. **This README is intentionally short.** Detailed records are separated into focused documents below.
+This repository has two jobs: provide lightweight contribution-quality tools, and maintain a verifiable contribution dashboard. Detailed records are separated into focused documents below.
 
 ## At a glance
 
-**Last reconciliation:** 28 December 2026 (Asia/Kolkata)
+**Last reconciliation:** 29 December 2026 (Asia/Kolkata)
 
-| Metric | Verified snapshot |
+| Metric | Verified total |
 |---|---:|
-| Authored PRs merged | **44** |
-| Authored PRs open | **13** |
-| Today's substantive PRs opened | **23 / 25** |
-| Today's substantive discussion replies | **63 / 50** |
-| Meaningful activities | **100 / 100** |
+| Authored pull requests merged | **44** |
+| Authored pull requests open | **13** |
 
-Counts exclude incoming community PRs. The daily PR target is not yet complete: two more substantive PRs are needed. Do not create low-quality or duplicate PRs merely to fill the count.
+Counts are based on live GitHub pull-request search for `author:biswal-prem-5677`. Incoming community PRs and closed-unmerged PRs are excluded from the authored totals.
 
 ## Current highlights
 
-- **PyTorch #211332:** corrected and pushed at `587f2e10c0c8a7871933361e5b701bff35eabe33`; 10 focused cases and the full 16-test verification module pass locally. Hosted CI / maintainer review remains pending.
-- **Secure GraphRAG:** CI Quality Gate [run #52347537755](https://github.com/biswal-prem-5677/secure-graphrag-intelligence-system/actions/runs/52347537755) passed all jobs after the Neo4j credential fix.
-- **Agentest:** latest access check returned `READ`, not maintainer. Do not infer elevated access from merged PRs or discussion activity.
-- **Maintainer-dependent items:** SpeechBrain #3174 and PyTorch #211249 need workflow authorization; LangChain #42665 remains unassigned and needs NFC/NFD regression coverage.
+- **PyTorch #211332:** current head `587f2e10c0c8a7871933361e5b701bff35eabe33`. The maintainer's parameterization suggestion was addressed in this commit; the full local verification module passed (16 tests), including 10 integer cases. EasyCLA is green. Four hosted workflows still require approval. The latest upstream automated review reports no blocking findings, with seven non-blocking notes; human maintainer approval is still pending.
+- **LangChain #42665:** a maintainer endorsed the proposed Unicode/CJK tokenizer direction, but the issue remains unassigned. PR #42668 was automatically closed because assignment was missing. Do not reopen or submit another PR until assignment is confirmed; compare against the existing closed implementation first.
+- **IndicVoiceBench #50:** incoming community PR by `stevef24` is merged at `bc42625e63fbf1d49a6f6251bbc7f7cbdfb40f00`. It is not included in authored PR totals.
+- **Secure GraphRAG:** latest CI Quality Gate run #37 failed only in `live-stack-integration`; frontend build, lint, security scan, three Python test jobs, and verifier quality gate succeeded. CodeQL run #10 failed on the earlier commit `91e5047`; its analysis result must not be treated as a current-head result.
+- **Waiting on maintainers:** SpeechBrain #3174 and PyTorch #211249 have fork-originated workflows awaiting approval. PyTorch #211177 remains a draft pending runtime/CI validation. Ray #69434 remains open without a verified hosted PR workflow result.
 
 ## Documentation map
 
 | Document | What belongs there |
 |---|---|
 | [Current status](docs/current-status.md) | Short, authoritative status and key blockers |
-| [Active work](docs/active-work.md) | Open PRs, issues, next action and dependencies |
-| [Daily metrics](docs/daily-metrics.md) | Targets, definitions and count methodology |
+| [Active work](docs/active-work.md) | Open PRs/issues, dependencies and next actions |
+| [Daily metrics](docs/daily-metrics.md) | Targets and counting rules |
 | [Notification policy](docs/notification-policy.md) | Inbox reconciliation and read/unread rules |
-| [Documentation guide](docs/README.md) | How the records are organized and maintained |
+| [Documentation guide](docs/README.md) | Source-of-truth and update workflow |
 | [Contribution status index](CONTRIBUTION_STATUS.md) | Entry point to the current records |
 
 ## Engineering toolkit
@@ -47,4 +45,5 @@ Counts exclude incoming community PRs. The daily PR target is not yet complete: 
 2. Separate authored work from incoming community contributions.
 3. Distinguish local tests, hosted CI, maintainer approval and merge status.
 4. Keep unresolved dependencies visible; never label blocked work complete.
-5. Keep the overview concise and move evidence/history into the appropriate document.
+5. Inspect exact outgoing content and commit metadata before publishing.
+6. Keep the overview concise and move evidence/history into the appropriate document.
