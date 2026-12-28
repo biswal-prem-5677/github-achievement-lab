@@ -3253,3 +3253,36 @@ The previous 42/50 ledger entries remain intact; no comments were counted twice.
 - The 100 meaningful activities target remains completed (user-confirmed). The earlier 57/50 discussion tally is not re-counted in this PR-only reconciliation.
 - Limitation: Gmail notifications are only a partial view of GitHub activity; the connected GitHub API does not expose the full authenticated notifications inbox. No claim is made that the entire inbox is cleared.
 
+
+
+## December 28, 2026 — latest inbox and opportunity reconciliation
+
+### New GitHub email replies reviewed
+- LlamaIndex Discussion [#25197](https://github.com/run-llama/llama_index/discussions/25197): Diting's author replied with implementation details. SSRF/DNS-rebinding protections are said to be enforced at connect time and on redirects; Firecrawl-compatible scrape/search/map are supported, while async crawl polling and pagination are not. The author agreed that standalone v1/v2 contract tests and a minimal LlamaIndex retrieval fixture would be useful and said they plan to add them. Treat this as a roadmap acknowledgement, not a maintainer request for our patch.
+- DeepSeek Harness Discussion [#16751](https://github.com/deepseek-ai/deepseek-harness/discussions/16751): a plugin maintainer clarified that an externally discoverable community plugin can exist while its manifest excludes the current host version. Suggested regression coverage should separate discovery from installation eligibility and explicitly report unknown compatibility.
+- MLflow Discussion [#29505](https://github.com/mlflow/mlflow/discussions/29505): the participant recommended a recovery test that replays a persisted completion twice, then runs the same input again after restore; expected total is two completed calls. This distinguishes delivery replay from a genuinely new execution.
+- Microsoft Agent Framework Discussion [#10755](https://github.com/microsoft/agent-framework/discussions/10755): the participant added a failure case where the provider accepted a send but the receipt store became unavailable before the worker received the result. On resume, the state should remain outcome-unknown and issue zero new sends until the original receipt can be retrieved.
+- DeepEval Discussion [#4337](https://github.com/confident-ai/deepeval/discussions/4337): the author reproduced a scoring edge case involving unfinished Python blocks, decided not to retroactively change the published score, and plans to report unfinished answers alongside `code_valid` in a future run. They prefer plain pytest and welcome a small PR for further edge cases in [Niche-Finetuned-Model](https://github.com/syed-waleed-ahmed/Niche-Finetuned-Model); this is not a specific unclaimed issue, and that repository currently has a substantial open-PR queue, so no PR was started.
+- DeepSeek Harness Discussion [#16761](https://github.com/deepseek-ai/deepseek-harness/discussions/16761): new diagnostic evidence reports typing lag rising around 50–80% context occupancy, no automatic compression at 80%, and smooth operation around 43% under otherwise similar load. This narrows the investigation but does not establish a cause.
+- These substantive threads were left unread for follow-up; the Gmail search is a partial notification view, not the complete GitHub notifications inbox.
+
+### Tracked PR and issue state changes
+- IndicVoiceBench [PR #50](https://github.com/biswal-prem-5677/indicvoicebench/pull/50) is now **merged**. The latest head `bc42625` preserves optional metadata, distinguishes absent metadata from an empty object, and was independently verified by the reviewer with 32 tests, Ruff check/format, and hosted CI run #29 green. The PR is closed as merged; remove it from active review queues.
+- Agentest [PR #1603](https://github.com/srpadmanabhuni/agentest/pull/1603) and [PR #1604](https://github.com/srpadmanabhuni/agentest/pull/1604) remain open and unmerged. Fresh check-run reads show all functional checks completed successfully (Python 3.11/3.12, Windows, OTel conformance, diff, action self-test, failure-lab and PR recording); the welcome workflow was skipped. No new human maintainer review or merge was verified.
+- SGLang [issue #62105](https://github.com/sgl-project/sglang/issues/62105) is no longer an available implementation opportunity: [PR #62125](https://github.com/sgl-project/sglang/pull/62125) by @0xArx is open and implements the agreed choice-0 behavior, including the missing-payload case and regression coverage. Do not create a competing patch; monitor the existing PR only.
+- Agentest [issue #1324](https://github.com/srpadmanabhuni/agentest/issues/1324) already has the maintainer's confirmation of the proposed `agentest.tool.call.outcome` contract (`allowed`, `denied`, `cancelled`, `error`, absence=unknown). No newer maintainer reply was found; wait for schema/docs review before opening implementation work.
+
+### Fresh opportunity validation
+- Best next candidate: EvalForge [issue #18](https://github.com/aat19-06/EvalForge/issues/18), “test: cover invalid UTF-8 input in JSON and JSONL loaders.”
+- Verified current state: issue is open, unassigned, has no comments, and no open PR exists in the repository. It is explicitly test-only and offline, with no new dependency. Current `src/evalforge/loaders.py` already wraps `UnicodeDecodeError` with the source path for JSON and with path plus physical line number for JSONL; the missing work is focused regression coverage in the existing loader test module. `pyproject.toml` requires Python >=3.11 and uses pytest/Ruff; the repo's recent PR #16 merged today, indicating current maintainer activity.
+- This is realistically testable in the user's existing Python 3.11+ environment using temporary files and the project's normal pytest/Ruff checks. No code was changed and no tests were claimed as run in this pass. Confirm the issue is still unclaimed immediately before implementation.
+
+### Excluded opportunities
+- DeepLense-AI-Scientist [issue #1069](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1069): multiple contributors publicly requested assignment and posted overlapping implementation plans. No assignee/PR yet, but it is already claimed in practice; do not compete.
+- Stoobly [issue #1085](https://github.com/Stoobly/stoobly-agent/issues/1085): @wrvnnull has already asked to take it and posted a detailed plan; do not compete.
+
+### Daily target accounting
+- 100 meaningful activities: **completed today** (user-confirmed).
+- Substantive PR target: **22 / 25**; **3 additional substantive PRs remain**. This count is unchanged by this reconciliation. Do not count PR #50 (another contributor's PR merged into the user's repository) or already-open PRs again.
+- No new PR was opened in this pass. The three-PR gap remains intentionally open rather than being filled with speculative, competing, or untested work.
+- Full authenticated GitHub notification inbox access and mark-as-read are still unavailable through the connected GitHub API. Gmail exposed a large recent unread batch and the specific discussion/PR updates above, but that is not proof the complete GitHub inbox has been exhausted.
