@@ -1,0 +1,43 @@
+# Active Work Register
+
+**Snapshot date:** 28 December 2026 (Asia/Kolkata)
+
+This register tracks the highest-priority open items and their next action. Recheck each linked GitHub item before acting; a snapshot is not a live feed.
+
+## External pull requests and issues
+
+| Project | Item | State at last check | Next action / gate |
+|---|---|---|---|
+| PyTorch | [#211332](https://github.com/pytorch/pytorch/pull/211332) | Open, mergeable; corrected head `587f2e10c0c8a7871933361e5b701bff35eabe33). Local 10 focused cases and 16-test module pass. | Await hosted CI and human maintainer review. |
+| PyTorch | [#211249](https://github.com/pytorch/pytorch/pull/211249) | Open; workflows `action_required`. | Maintainer authorization required; full tests were not run locally. |
+| SpeechBrain | [#3174](https://github.com/speechbrain/speechbrain/pull/3174) | Open; workflows `action_required`. | Maintainer authorization required. |
+| LangChain | [#42665](https://github.com/langchain-ai/langchain/issues/42665) | Open, unassigned. | Add NFC/NFD coverage for Japanese kana and accented Latin; wait for maintainer assignment before submission. |
+| SGLang | [#61321](https://github.com/sgl-project/sglang/pull/61321) | Open; focused CI rerun needs maintainer action. | Wait for authorized rerun; don't infer tests passed. |
+| Ray | [#69434](https://github.com/ray-project/ray/pull/69434) | Open; review/CI trigger confirmation pending. | Await maintainer response. |
+| IndicVoiceBench | [#24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24), [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46) | Open owner PRs. | Await independent domain/maintainer review. |
+| ForgeHand | [#24](https://github.com/BehaviorForge/forgehand/pull/24), [#25](https://github.com/BehaviorForge/forgehand/pull/25), [#26](https://github.com/BehaviorForge/forgehand/pull/26) | Previously recorded open; current state not freshly verified. | Recheck PR state and checks before action. |
+| Freelancer Escrow DApp | [#4](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/4), [#5](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/5) | Draft security-hardening work. | Keep draft until end-to-end validation is complete. |
+
+## Repository and CI work
+
+### Secure GraphRAG
+- Fixed CI environment mismatch by adding `SECRET_NEO4J_PASSWORD` alongside the service credential.
+- Commit: `ad8d371b267539b39a474a16a92401d3de06fa2f`.
+- Removed conflicting CodeQL Advanced workflow: `bf52bac6469420596ed14ed1bbe5d93a3c75f979`.
+- Quality Gate [run #52347537755](https://github.com/biswal-prem-5677/secure-graphrag-intelligence-system/actions/runs/52347537755) passed frontend build, lint, Python 3.11/3.12/3.13 unit tests, security scan, live-stack integration and verifier quality gate.
+
+### Agentest
+- PRs [#1585](https://github.com/srpadmanabhuni/agentest/pull/1585), [#1600](https://github.com/srpadmanabhuni/agentest/pull/1600), [#1603](https://github.com/srpadmanabhuni/agentest/pull/1603) and [#1604](https://github.com/srpadmanabhuni/agentest/pull/1604) were confirmed merged.
+- Issue [#1324](https://github.com/srpadmanabhuni/agentest/issues/1324) was completed by external contributor PR [#1620](https://github.com/srpadmanabhuni/agentest/pull/1620); don't count it as authored work.
+- Authenticated GraphQL reported read-only access (`READ`); no maintainer role is confirmed.
+
+## Recently resolved / do not reopen without new evidence
+
+- [Open WebUI #37179](https://github.com/open-webui/open-webui/pull/37179): closed under repository contribution rules; do not reopen without satisfying those rules and an explicit invitation.
+- [DeepSeek Harness #16754](https://github.com/deepseek-ai/deepseek-harness/discussions/16754): author identified stale custom preset references in `cordis.patch.yml` as root cause and reported the fix. Earlier cache hypothesis is superseded.
+- [LlamaIndex #24954](https://github.com/run-llama/llama_index/discussions/24954#discussioncomment-20842571): direct GitHub reply successfully posted.
+- [DeepSeek Harness #16747](https://github.com/deepseek-ai/deepseek-harness/discussions/16747#discussioncomment-20842571): direct GitHub technical reply successfully posted.
+
+## Operating rule
+
+No speculative duplicate PRs. Before opening new work, inspect the issue, existing PRs, ownership/assignment, current base/head and CI. If a maintainer gate blocks progress, record the dependency and move to an independently actionable task.
