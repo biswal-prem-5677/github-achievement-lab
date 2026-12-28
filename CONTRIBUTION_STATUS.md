@@ -2825,3 +2825,20 @@ The live unread notification feed was checked after cleanup and returned no unre
 - All-time authored merged PRs: **27**. Current open authored PR portfolio: **18**.
 - Current known unread GitHub notifications: SpeechBrain #3174 and PyTorch #211249; both await upstream workflow authorization. New PR CI/maintainer events will be checked again.
 - The broader 100-meaningful-activities target remains **not certified**.
+
+
+## Further Qdrant and MLflow discussion contributions - 2026-12-28
+
+- [Qdrant discussion #12407](https://github.com/qdrant/qdrant/discussions/12407#discussioncomment-20819778): added a follow-up on tunnel identity and observation-window filters, distinguishing missing from stale endpoint evidence. Recommended correlating batch-query responses with request keys rather than relying on result ordering.
+- [MLflow discussion #29505](https://github.com/mlflow/mlflow/discussions/29505#discussioncomment-20819779): proposed stable attempt and inference-call IDs, idempotent completion-event replay, and separating exactly-once accounting from exactly-once inference. Recommended parent/child MLflow runs or an artifact-backed event ledger, with per-attempt deltas separate from cumulative metrics and explicit crash/recovery test cases.
+- Both comments were posted successfully and their URLs verified.
+
+### Current verified daily totals - 2026-12-28
+- Substantive GitHub Discussion answers/comments: **39 / 50 (78%)**.
+- New substantive PRs opened today: **7 / 25 (28%)** - Agentest #1538, PyTorch #211332, Agentest #1541, #1558, #1562, #1566 and #1568.
+- All-time authored merged PRs: **27**. Current open authored PR portfolio: **18**.
+- Unread GitHub notifications: **4** - Agentest #1566, Agentest #1568, SpeechBrain #3174 and PyTorch #211249.
+- Agentest #1566: BOM fixed; verdict-diff passed; CI queued.
+- Agentest #1568: BOM fixed; CI queued and verdict-diff in progress.
+- Agentest #1562: fixed-head CI remains in progress; verdict-diff passed.
+- The broader 100-meaningful-activities target remains **not certified**.
