@@ -2749,3 +2749,18 @@ The live unread notification feed was checked after cleanup and returned no unre
 - New substantive PRs opened today: **5 / 25 (20%)**.
 - All-time authored merged PRs: **27**. Current open authored PR portfolio: **16**.
 - The broader 100-meaningful-activities target remains **not certified**. No aggregate is inferred from PR opens, merges, CI runs, reviews, and discussion comments without a separate evidence ledger.
+
+
+## Further discussion contributions - 2026-12-28 (continuation)
+
+- [Qdrant discussion #4460](https://github.com/qdrant/qdrant/discussions/4460#discussioncomment-20819451): clarified that `MAX_SIM` measures whether any stored image matches a query view, not whether all stored views contribute. For strict text-and-image matching, recommended per-modality thresholds and candidate intersection before reranking; also noted vector-model versioning and prefetch recall as evaluation controls.
+- [MLflow discussion #29513](https://github.com/mlflow/mlflow/discussions/29513#discussioncomment-20819437): separated “no deadline supplied” from “deadline ambiguous” despite nullable `due_date`; proposed an explicit status enum, retained candidate dates and source evidence, timezone/date-only semantics, and a workflow verdict distinct from JSON parse success.
+- [MLflow discussion #24082](https://github.com/mlflow/mlflow/discussions/24082#discussioncomment-20819440): clarified that no server-side patch was made; distinguished in-process rate limiter state from Huey subprocesses across ticks, and recommended persistent AIMD state or explicit per-job reset, retry-safe checkpoints, and separate 429/503 handling.
+- These three comments were successfully posted and their comment URLs verified.
+
+### Latest verified daily totals - 2026-12-28
+- Substantive GitHub Discussion answers/comments: **36 / 50 (72%)**.
+- New substantive PRs opened today: **5 / 25 (20%)**.
+- All-time authored merged PRs: **27**. Current open authored PR portfolio: **16**.
+- Unread GitHub notifications: **3** - Agentest #1562, SpeechBrain #3174, and PyTorch #211249. #1562 is preserved because its CI/review remains actionable; the other two require upstream workflow authorization.
+- The broader 100-meaningful-activities target remains **not certified**; only individually verified work is counted.
