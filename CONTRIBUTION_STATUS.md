@@ -3558,3 +3558,9 @@ The previous 42/50 ledger entries remain intact; no comments were counted twice.
 - DeepSeek Harness #16747: a new substantive reply was posted on tombstone enforcement for warm/restored derived-memory indexes, fail-closed retrieval, and logical versus physical deletion: https://github.com/deepseek-ai/deepseek-harness/discussions/16747#discussioncomment-20842571.
 - DeepSeek Harness #16754 was resolved by the author: stale custom preset references in `cordis.patch.yml` caused the garbled titles, not the session index/projection cache. Earlier diagnosis is superseded by the author's confirmed fix. #16753 author reports similar stale preset migration issues and a broader migration inventory.
 - Pending unrelated user-action emails: Google Apps Script authorization failures; InsiderOne application outcomes; IEEE TENSYMP 2027 CFP. No applications or account changes made.
+
+
+### Final 28 December CI verification
+- Secure GraphRAG CI Quality Gate run #52347537755 completed successfully on `ad8d371b267539b39a474a16a92401d3de06fa2f`: frontend build, lint, unit tests on Python 3.11/3.12/3.13, security scan, live Neo4j/PostgreSQL/Redis integration, and verifier quality gate all passed. The previous failure notification for run #52346673820 was marked read after the credential fix was verified green.
+- Current GitHub unread notification feed has six items: OpenAI Evals discussion, PyTorch #211332, Secure GraphRAG old CI failure (cleared), LangChain #42665, SpeechBrain #3174, and PyTorch #211249. After clearing the resolved Secure GraphRAG alert, five actionable notifications remain; preserve them pending response/maintainer action.
+- PyTorch #211332 is still open and mergeable at `587f2e10c0c8a7871933361e5b701bff35eabe33`; local tests pass, hosted approval/review remains pending.
