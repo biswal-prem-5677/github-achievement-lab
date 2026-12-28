@@ -3521,3 +3521,24 @@ The previous 42/50 ledger entries remain intact; no comments were counted twice.
 - Previous sweeps overclaimed completeness and did not re-fetch every newly arriving notification before reporting completion. Going forward, a sweep must reconcile the GitHub inbox and Gmail notification mirror, inspect every new actionable thread, verify repository state after each write, preserve unread items requiring a decision, and mark read only resolved/non-actionable threads.
 - No background/continuous polling is running. A scheduled monitor would be required for genuinely continuous checks; a manual sweep only reflects the time it was run.
 - Enforce the owner's no-AI-footprint policy as a pre-publication gate: no AI co-author/signature/trailer, no AI-branded PR text, no assistant/tool fingerprints, and no AI review requests. Do not alter or conceal upstream review history or required provenance; if an upstream platform automatically adds a bot review, distinguish it clearly from our authored contribution.
+
+
+## 2026-12-28 — automation rule and Agentest access verification
+
+### Permanent contribution rule
+- The existing `Open-source contribution watch` automation was updated and enabled.
+- Automation ID: `6b2c1cb1fa7c8191a45a1d341e403d21`; schedule: every 2 hours, `Asia/Kolkata`; next run reported as 29 Dec 2026, 00:37 IST.
+- Its saved instructions now explicitly prohibit introducing ChatGPT/OpenAI assistant/Copilot/AI-agent/generated-by/co-author/assistant-signature/tool-fingerprint/AI-reviewer attribution into user-authored contributions; prohibit requesting AI reviews; require inspection of outgoing text, diffs, commit metadata and trailers before publication; and forbid falsifying or concealing already-public provenance or required third-party notices.
+- The automation also checks GitHub notifications plus the Gmail mirror, preserves actionable unread items, updates the canonical tracker only on verified changes, and requires authoritative collaborator permission checks before asserting maintainer status.
+- This is periodic scheduled checking, not continuous live monitoring between runs.
+
+### Agentest maintainer status — not verified
+- The authoritative GitHub collaborator-permission endpoint for `srpadmanabhuni/agentest` and `biswal-prem-5677` returned HTTP 403 `Resource not accessible by integration`. The connected GitHub integration therefore cannot establish whether the account has `maintain`, `admin`, `write`, `triage`, or `read` permission.
+- Agentest issue #1324 is closed because external contributor Arxiel's PR #1620 was merged. PR #1620's author is `Arxiel`; merge commit is `3341a0c35ea8d9c2a42f45db082064fcbb979b4e`. This is not evidence that biswal-prem-5677 became a maintainer.
+- Do not infer maintainer status from PR merges, mentions, comments, issue closure, or notification badges. To verify manually: open the Agentest repository → Settings → Collaborators and teams (or organization People/Teams) and check the user's granted role. If the repository settings are not visible, ask a repository admin to confirm.
+
+### Current PyTorch #211332 disposition
+- Re-fetched PR #211332 and confirmed it remains open and mergeable, head `52d4496001de53aeca33b31c856d42494ca894b4`.
+- Four hosted workflows (pull, Lint, BC Lint, docs-build) currently conclude `action_required`; do not report hosted CI passing.
+- The exact patches and current files confirm two blocking issues: the class lacks `@common_utils.instantiate_parametrized_tests`, and float64 conversion can erase int64 differences above 2^53. The current PR description's 7-test result is stale for this head.
+- No untested source change was pushed. Fixes must be implemented and validated in a suitable PyTorch checkout before updating the PR. Keep this PR explicitly blocked until then.
