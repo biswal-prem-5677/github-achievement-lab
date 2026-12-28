@@ -7,7 +7,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 | Measure | Confirmed count | Notes |
 |---|---:|---|
 | Authored merged pull requests | **29** | Includes 13 Agentest PRs; incoming community PRs are excluded. |
-| Authored open pull requests | **28** | Live tracker snapshot; includes four PRs in repositories owned by this account and two Freelancer Escrow drafts. |
+| Authored open pull requests | **Live result: 28 in the prior tracker search** | The current API-only pass did not complete a global authored-PR count; this number is retained as the last recorded snapshot, not a new verification. |
 | Closed without merge | **13** | Excluded from accepted/merged totals; includes DeepEval #4254/#4370 and Agentest #1568 (duplicate). |
 
 ## Daily contribution target — 28 December 2026
