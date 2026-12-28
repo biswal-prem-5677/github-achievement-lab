@@ -5,16 +5,16 @@ This repository is both an engineering toolkit and the canonical public-facing s
 | Measure | Confirmed count | Notes |
 |---|---:|---|
 | Merged pull requests | **28** | Agentest 12, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1, Offshoring 1, SentinelAI 1, Coding-Journey 1 |
-| Open pull requests | **16** | Verified with GitHub authored-PR search on 28 Dec 2026; includes 2 draft Freelancer Escrow DApp PRs |
+| Open pull requests | **15** | Verified with GitHub authored-PR search on 28 Dec 2026; includes 2 draft Freelancer Escrow DApp PRs |
 | Closed without merge | **10** | Excluded from accepted/merged totals; includes Open WebUI #37179, LangChain #42668 and SGLang #61094, all closed without merge under project constraints |
 ## Daily contribution target — 28 December 2026
 | Target | Verified progress | Evidence |
 |---|---:|---|
-| Substantive Discussion answers | **42 / 50 (84%)** | Detailed comment links and evidence are recorded in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md). |
+| Substantive Discussion answers/comments | **56 / 50 (112%)** | Target exceeded by 6; individual discussion links and evidence are recorded in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md). |
 | New substantive PRs | **7 / 25 (28%)** | [Agentest #1538](https://github.com/srpadmanabhuni/agentest/pull/1538) (merged), [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332), [Agentest #1541](https://github.com/srpadmanabhuni/agentest/pull/1541) (merged), [Agentest #1558](https://github.com/srpadmanabhuni/agentest/pull/1558) (merged), [Agentest #1562](https://github.com/srpadmanabhuni/agentest/pull/1562) (merged), [Agentest #1566](https://github.com/srpadmanabhuni/agentest/pull/1566), and [Agentest #1579](https://github.com/srpadmanabhuni/agentest/pull/1579). #1568 was closed as a duplicate of #1565 and is excluded. |
 | 100 meaningful activities | Not certified | Only individually verified activities are counted; no inflated aggregate. |
-**Notification snapshot:** three verified unread items remain: [Agentest #1566](https://github.com/srpadmanabhuni/agentest/pull/1566) (maintainer says merge once hosted CI is green), [SpeechBrain #3174](https://github.com/speechbrain/speechbrain/pull/3174), and [PyTorch #211249](https://github.com/pytorch/pytorch/pull/211249), both awaiting upstream workflow authorization. Agentest #1562's successful merge and #1568's duplicate closure were verified and their notification threads marked read.
-Additional verified replies: DeepSeek Harness #16769, #16768, #16736, #16648, #16727, #16699 and #16717; LlamaIndex #25161 and #25152; Qdrant #12415; OpenAI Codex #71317; EdgarTools #2265.
+**Notification snapshot:** two verified unread items remain: [SpeechBrain #3174](https://github.com/speechbrain/speechbrain/pull/3174) and [PyTorch #211249](https://github.com/pytorch/pytorch/pull/211249), both awaiting upstream workflow authorization. Agentest #1562's successful merge, #1568's duplicate closure, DeepEval #4254/#4370 closures, and the latest DeepEval #4337 reply were reviewed; completed notification threads were marked read.
+Additional verified replies: DeepSeek Harness #16769, #16768, #16736, #16648, #16727, #16699 and #16717; LlamaIndex #25161 and #25152; Qdrant #12415; OpenAI Codex #71317; EdgarTools #2265. DeepEval #4337 (answered the new incomplete-code-fence edge case).
 ### Merged contributions
 **Agentest**
 - [#1161 — NT-044](https://github.com/srpadmanabhuni/agentest/pull/1161)
@@ -46,12 +46,11 @@ Additional verified replies: DeepSeek Harness #16769, #16768, #16736, #16648, #1
 ## Active pull requests
 | Repository | Pull request | Current focus |
 |---|---|---|
-| Agentest | [#1566](https://github.com/srpadmanabhuni/agentest/pull/1566) | MA-003 second-domain farm-planning delegation pair; focused test 1 passed; full contribution suite 110 passed, 13 skipped; Ruff/JSON/diff checks passed; BOM fixed in `cf11afdb`; verdict-diff passed, CI queued; maintainer says merge once green |
+| Agentest | [#1566](https://github.com/srpadmanabhuni/agentest/pull/1566) | MA-003 second-domain farm-planning delegation pair; local suite 110 passed, 13 skipped; changelog BOM fixed in `cf11afdb`; verdict-diff and Python 3.12 passed; Python 3.11 and Windows jobs pending in latest CI run |
 | Agentest | [#1579](https://github.com/srpadmanabhuni/agentest/pull/1579) | X-019 second-domain clinic-note canary pair; focused test 1 passed; full contribution suite 111 passed, 13 skipped; changelog tests 2 passed; Ruff, JSON and diff checks passed; hosted checks not yet returned |
 | SpeechBrain | [#3174](https://github.com/speechbrain/speechbrain/pull/3174) | Speaker-level WER reference-count regression; all three workflows remain action_required pending maintainer authorization |
 | SGLang | [#61321](https://github.com/sgl-project/sglang/pull/61321) | Corrected title; fork-originated workflows remain action_required and need maintainer approval for the focused test rerun |
 | PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177), [#211249](https://github.com/pytorch/pytorch/pull/211249), [#211332](https://github.com/pytorch/pytorch/pull/211332) | native_dropout(p=1), complex/real/Boolean verification, and integer-overflow verification; #211332 has five hosted workflows in `action_required`, and GitHub currently reports mergeability false; issue #207915 still needs actionable triage |
-| DeepEval | [#4254](https://github.com/confident-ai/deepeval/pull/4254), [#4370](https://github.com/confident-ai/deepeval/pull/4370) | Citation prompt fix + transcription optimization; Core/Metrics failures reproduce on base SHA, other PR checks pass |
 | ForgeHand | [#24](https://github.com/BehaviorForge/forgehand/pull/24), [#25](https://github.com/BehaviorForge/forgehand/pull/25), [#26](https://github.com/BehaviorForge/forgehand/pull/26) | No pull_request workflow runs found for current heads; #24 environment protection and human review remain pending |
 | IndicVoiceBench | [#24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24), [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46) | Own #24/#46 remain open awaiting independent review. Incoming contributor PR #48 has merged after 35 tests, Ruff, diff checks and hosted CI run #35 passed; #50 is also merged |
 | Ray | [#69434](https://github.com/ray-project/ray/pull/69434) | Gemini review reports no actionable comments; no pull_request workflow run found for current head; human review pending |
@@ -63,6 +62,8 @@ Additional verified replies: DeepSeek Harness #16769, #16768, #16736, #16648, #1
 - Agentest PR [#1541](https://github.com/srpadmanabhuni/agentest/pull/1541): merged on 28 Dec after both CI and verdict-diff passed on the exact head; the T1-013 recipe lookup trace pair is now the user's tenth Agentest merge.
 - Agentest PR [#1558](https://github.com/srpadmanabhuni/agentest/pull/1558): merged on 28 Dec after all three hosted workflows passed; the T5-001 gardening tool allowlist pair is now the user's eleventh Agentest merge.
 - Agentest PR [#1562](https://github.com/srpadmanabhuni/agentest/pull/1562): merged on 28 Dec after the changelog BOM was removed and both CI and verdict-diff passed; MA-002 is the user's twelfth Agentest merge.
+- DeepEval PR [#4254](https://github.com/confident-ai/deepeval/pull/4254) was closed as a duplicate of #4247; no merge claimed.
+- DeepEval PR [#4370](https://github.com/confident-ai/deepeval/pull/4370) was closed without merge on 28 Dec; no further action.
 - Agentest PR [#1568](https://github.com/srpadmanabhuni/agentest/pull/1568): closed as a duplicate of [#1565](https://github.com/srpadmanabhuni/agentest/pull/1565), which already merged the X-022 pair; excluded from the substantive PR target.
 - IndicVoiceBench incoming contributor PR [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48): merged on 28 Dec after its updated metadata-preserving fixture passed hosted CI run #35; this is a community contribution, not part of the user's authored-merge total.
 - Agentest co-maintainer invitation: invitation received on 25 December 2026 for issue/PR triage and contributor onboarding. A scoped-trial response was posted requesting agreement on responsibilities, time commitment, and least-privilege access. No collaborator access has been accepted.
