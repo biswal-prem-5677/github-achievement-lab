@@ -2930,3 +2930,14 @@ The previous 42/50 ledger entries remain intact; no comments were counted twice.
 - All-time authored merged PRs: **28**.
 - Current open authored PRs: **15**.
 - The 100-meaningful-activities target remains not certified.
+
+
+## Final current-state reconciliation - 2026-12-28
+
+- Verified substantive discussion ledger: **56 / 50 (112%)**. The 55/50 unique-comment ledger is documented above; the additional DeepEval #4337 reply on incomplete Python fences is recorded separately. No duplicate comment IDs were counted.
+- New substantive PRs opened today: **7 / 25 (28%)** - Agentest #1538, PyTorch #211332, Agentest #1541, #1558, #1562, #1566 and #1579. Agentest #1568 is excluded because it was closed as a duplicate of #1565.
+- Authored PR states from GitHub search: **28 merged, 15 open, 13 closed without merge**. DeepEval #4254 and #4370 were closed as duplicates of earlier PRs; #1568 was closed as a duplicate of #1565. None is counted as merged.
+- Agentest #1562 is merged (12th Agentest merge). Agentest #1566 remains open; its BOM-free head has verdict-diff and Python 3.12, OTEL conformance, action self-test and Failure Lab passing, while Python 3.11 and Windows jobs are pending. The maintainer said they will merge once CI is green.
+- Agentest #1579 remains open and mergeable. Its local suite has 111 passed / 13 skipped, changelog tests 2 passed, and Ruff/JSON/diff checks passed. Hosted CI and verdict-diff are queued; first-time-contributor workflow passed.
+- Unread notifications: **2** - SpeechBrain #3174 and PyTorch #211249, both awaiting upstream workflow authorization. Agentest #1566's old failure notification was for the pre-fix BOM head and was marked read after confirming the corrected run; the maintainer mention was answered and marked read. DeepEval duplicate closure notifications and the Agentest #1562/#1568 notifications were cleared after verification.
+- The 100-meaningful-activities target remains **not certified**.
