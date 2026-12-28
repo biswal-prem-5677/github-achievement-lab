@@ -2909,6 +2909,6 @@ The previous 42/50 ledger entries remain intact; no comments were counted twice.
 
 - Substantive GitHub Discussion answers/comments: **55 / 50 (110%)**.
 - New substantive PRs opened today: **7 / 25 (28%)** - Agentest #1538, PyTorch #211332, Agentest #1541, #1558, #1562, #1566 and #1579. #1568 is excluded because it was closed as a duplicate.
-- All-time authored merged PRs: **28**. Current open authored PR portfolio: **17**.
+- All-time authored merged PRs: **28**. Current open authored PR portfolio: **16**.
 - Current unread notifications: **3** - Agentest #1566 (maintainer merge condition/CI), SpeechBrain #3174 and PyTorch #211249 (both awaiting upstream workflow authorization). Completed #1562 and duplicate #1568 notifications were marked read.
 - The broader 100-meaningful-activities target remains **not certified**; do not infer it from discussion comments, PRs, CI jobs or tracker updates without a separate evidence ledger.
