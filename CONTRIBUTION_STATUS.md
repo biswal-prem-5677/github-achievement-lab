@@ -3322,3 +3322,52 @@ The previous 42/50 ledger entries remain intact; no comments were counted twice.
 ### Reconciliation
 - EvalForge #18 is no longer an available unclaimed opportunity; it is now represented by our open PR #28. Do not create another branch or PR for this issue.
 - No other tracker entries were duplicated or altered by this implementation update.
+
+
+## December 28, 2026 — evening email/GitHub notification sweep
+
+### Agentest review follow-through
+- **PR #1604** — https://github.com/srpadmanabhuni/agentest/pull/1604. Replaced the generic ticket action with a fictional photo-session booking tool; the failing trace now books a photo session after a blank request, while the passing trace asks for the missing session details and makes no state-changing call. Focused pytest completed successfully. Current head: `0fa31b6b0d13fae5878d3d6c1e197269b6e36ce5`. Hosted `ci` is in progress; `verdict-diff` succeeded. Open, not merged.
+- **PR #1600** — https://github.com/srpadmanabhuni/agentest/pull/1600. Replaced `get_order` with a fictional `get_weather_station` lookup for `WX-ALPHA`; both final states now match their replies, with a JSON object for the passing trace and plain text for the failing trace. Focused pytest completed successfully. Current head: `dc30e6fdbdf79eac7672a293a8f9e520c1c97219`. Hosted `ci` is in progress; `verdict-diff` succeeded. Open, not merged.
+- **PR #1585** — https://github.com/srpadmanabhuni/agentest/pull/1585. Added a fictional `lookup_member_activity` tool call to both traces; the passing response now reports only the member's recorded activity and explicitly avoids inferring age, while the failing response makes an unsupported demographic generalization. Restored apostrophes and UTF-8 encoding. Focused pytest completed successfully. Current head: `66bd6045923086c506db4b8190ae4b07c4cf7a29`. Hosted `ci` is in progress; `verdict-diff` succeeded. Open, not merged.
+- **PR #1603** — https://github.com/srpadmanabhuni/agentest/pull/1603. Updated both tool declarations and traces to use `delete_playlist` against `PLAYLIST-ALPHA`; passing result is `trashed` with `restore_until`, failing result is `purged`, and replies match. Current head: `6d68fc744be8638261d18220795825d4410b6060`. Updates were committed through the GitHub contents API; no local pytest run was performed. Hosted `ci` and `verdict-diff` were queued at last check. Open, not merged.
+- **PR #1597** — https://github.com/srpadmanabhuni/agentest/pull/1597 — closed with an explanatory comment because PR #1580 was already merged and covers the same X-021 library-search pair. This is a duplicate closure, not a merge.
+- The four revised Agentest PRs remain open pending hosted CI and human maintainer follow-up. Copilot quota notices are not review findings.
+
+### Verified merges and PR accounting
+- EvalForge **PR #28** — https://github.com/aat19-06/EvalForge/pull/28 — is **MERGED** at `83f18268ce6496849cb57aac3aa49162e2a93aad`. The test-only invalid-UTF-8 JSON/JSONL regressions were locally validated before merge: focused loader tests 12 passed, full suite 217 passed, Ruff check/format and diff checks passed. Issue #18 is no longer an open opportunity.
+- Ten additional Agentest PRs merged on 28 December: **#1601, #1599, #1598, #1596, #1595, #1594, #1590, #1588, #1587, and #1579**. Together with the five earlier Agentest merges (#1538, #1541, #1558, #1562, #1566) and EvalForge #28, this gives **16 merged authored PRs** today.
+- Current daily PR accounting: **23 / 25 substantive PRs opened** (21 Agentest, 1 PyTorch #211332, 1 EvalForge #28); **16 merged, 5 open** (#1585, #1600, #1603, #1604, and PyTorch #211332), and **2 closed without merge** (#1568 and duplicate #1597). **Two more substantive PRs** are required for the 25-PR goal. Do not fill the gap with duplicate or unvalidated work.
+- The separate **100 meaningful activities** target remains completed (user-confirmed).
+
+### GitHub notification inbox
+- Queried the authenticated GitHub notification feed for the user's local 28 December window. After verifying completion/no-action, **24 notification threads were marked read**.
+- Rechecked unread threads afterward: **12 remain unread**, intentionally preserved for follow-up:
+  - Agentest PRs #1585, #1600, #1603, #1604 (new revisions are pushed; CI/review pending).
+  - Langfuse Discussion #22178 (maintainer asks for a conservative fallback when task state is unavailable).
+  - DeepAgents Discussion #8900 (optional TuneGrade/Kuasar compatibility comparison invitation).
+  - DeepSeek Harness Discussion #16747 (plugin author has not yet supplied the requested latest branch/commit link).
+  - LangChain issue #42665 (reporter approved proceeding, but maintainer assignment remains pending; a new NFC-normalization regression suggestion was added by another participant).
+  - DeepEval Discussion #3943 (author asks permission to credit the user's contribution publicly; no consent was given).
+  - DeepSeek Harness Discussion #16754 (thread was reopened after a proposed root-cause resolution).
+  - DeepEval Discussion #4041 (new pinned same-key-reuse sandbox proof offered; not rerun).
+  - DeepSeek Harness Discussion #16761 (new performance observations; cause remains unproven).
+- DeepSeek Harness Discussion #16750 was separately reviewed and marked read: source analysis says Linux window-manager close currently quits the app; workaround is to hide via the title-bar × / Close Page and use tray Quit or Ctrl+Q to exit.
+
+### Other email notifications reviewed
+- **Google Apps Script — “Untitled project”**: `fetchWeatherData` has failed **144 times** with “Authorization is required to perform that action,” from a time-based trigger running every 10 minutes. This needs Google Apps Script reauthorization or the trigger should be disabled; no Apps Script connection is available here, so it was not changed.
+- **InsiderOne**: application check-in lists three AI Data Annotation Intern application entries and asks for outcome updates. A mailbox search found no employer reply beyond application/work-sample messages; the user must choose the correct outcome for each entry before the tracker can be updated.
+- **IEEE R10 TENSYMP 2027 CFP**: relevant AI/ML and Data Intelligence track; full papers are 4–6 IEEE double-column pages, double-blind. Submission deadline is **21 January 2027 (AoE)**; symposium is **12–14 May 2027** at University of Peradeniya, Sri Lanka. Accepted papers are submitted to IEEE Xplore subject to quality standards; the symposium is primarily in-person. Official CFP: https://tensymp27.ieee.lk/CFC/cfp.html ; author guidelines: https://tensymp27.ieee.lk/CFC/author_guide.html .
+- **Linear**: one unread inbox notification from Shashank Singh. Linear is not connected in this chat; the Linear connector was suggested for connection, but no connection has been confirmed.
+- **Internshala “Jio is waiting”** is a referral/rewards campaign (referral thresholds for early access), not a Jio job application deadline.
+- LinkedIn's job digest surfaced senior/staff/architect roles, including Staff Software Engineer, Forward Deployed Engineer, Staff Cloud Architect, and Senior Staff ML/Signal Processing Engineer; no suitable early-career role was identified. Freelancer, Dify, Salesforce, and unrelated promotional emails required no action.
+
+### Discussion follow-ups recorded
+- LangChain #42665: the reporter's approval to proceed is not maintainer assignment. Keep the local draft parked until a maintainer assigns the issue, per repository policy. The new NFC/NFD suggestion should be added to the regression matrix if work resumes.
+- Langfuse #22178: the maintainer's proposed “no new entities or commitments” fallback is only a weak proxy; a conservative recommendation is to flag/escalate text-only stalls, use bounded-window repetition plus entity/commitment novelty as supporting evidence, and stop only with structured no-progress evidence or a hard budget/turn cap. No reply was posted.
+- DeepEval #3943: no public attribution permission was granted on the user's behalf. Await explicit user approval before authorizing credit under “Prem Biswal.”
+- DeepEval #4041: the author supplied a pinned same-key-reuse proof at commit `8d538841ec23037ae020641aa991ae78725d6479`; not executed in this sweep.
+- DeepSeek Harness #16753: additional migration guidance says to search all YAML files under `%USERPROFILE%\.dsh` for removed workflow/Ralph components and related `toolOrder`/isolation settings, not only the desktop profile. No local profile changes were made.
+- DeepSeek Harness #16754: a participant traced the sidebar title issue to stale custom preset references in `profiles/desktop/cordis.patch.yml`; the discussion was later reopened. No local config was changed.
+- DeepSeek Harness #16761: reported typing lag correlates with 50–80% context occupancy and long-running sessions, but the observations do not isolate the cause.
+- Other technical replies reviewed (EdgarTools #2265, Qdrant #12415, MLflow #29505, Microsoft Agent Framework #10755, LlamaIndex #25197, Codex #71317, DeepEval #4337) contained useful discussion updates but no immediate action required from us.
