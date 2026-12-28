@@ -2782,3 +2782,24 @@ The live unread notification feed was checked after cleanup and returned no unre
 - Agentest #1562: maintainer's changelog BOM feedback was fixed and acknowledged; CI is in progress on head `b89bff9`, verdict-diff passed.
 - Agentest #1566: hosted checks queued on the new head; maintainer review pending.
 - The broader 100-meaningful-activities target remains **not certified**; only individually verified work is counted.
+
+
+## DeepSeek Harness #16686 follow-up - 2026-12-28
+
+- [Discussion #16686](https://github.com/deepseek-ai/deepseek-harness/discussions/16686#discussioncomment-20819589): followed up on the newly added Linux/bash + gzip reproduction and community request-side NUL guard. Recommended idempotence at the serialized provider boundary, testing actual NUL versus literal escape across all model-visible text roles and streaming/non-streaming paths, hook ordering with other request mutators, and verifying that archived evidence stays recoverable while outbound requests and telemetry contain no raw NUL.
+- The comment was posted and verified. Its notification was marked read after review.
+
+## Agentest PR #1562 CI failure diagnosis - 2026-12-28
+
+- Investigated failed workflow run [#52228144043](https://github.com/srpadmanabhuni/agentest/actions/runs/52228144043) for the pre-fix MA-002 head `2d0dcd2`.
+- Both Linux and Windows full test jobs failed the same changelog collection check because `changelog.d/ma-002-cinema-handoff.md` contained a UTF-8 BOM. The maintainer had already identified this exact issue; the BOM was removed in commit `b89bff9`.
+- Verified new-head run [#52228868827](https://github.com/srpadmanabhuni/agentest/actions/runs/52228868827) is running and verdict-diff [#52228868835](https://github.com/srpadmanabhuni/agentest/actions/runs/52228868835) passed. The old failure notification was marked read because its cause is fixed and the corrected head is running.
+
+### Current verified daily totals - 2026-12-28
+- Substantive GitHub Discussion answers/comments: **37 / 50 (74%)**.
+- New substantive PRs opened today: **6 / 25 (24%)**.
+- All-time authored merged PRs: **27**. Current open authored PR portfolio: **17**.
+- Current unread GitHub notifications: **2** - SpeechBrain #3174 and PyTorch #211249, both awaiting upstream workflow authorization.
+- Agentest #1562 is open and mergeable; fixed-head CI is running and verdict-diff passed.
+- Agentest #1566 is open and mergeable; CI and verdict-diff are running, first-time-contributor workflow passed.
+- The broader 100-meaningful-activities target remains **not certified**.
