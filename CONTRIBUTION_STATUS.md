@@ -2858,3 +2858,20 @@ The live unread notification feed was checked after cleanup and returned no unre
 - Agentest #1566: BOM fixed, verdict-diff passed, CI queued.
 - Agentest #1568: BOM fixed, CI queued, verdict-diff in progress.
 - The broader 100-meaningful-activities target remains **not certified**.
+
+
+## vLLM and DeepSeek Harness discussion contributions - 2026-12-28
+
+- [vLLM discussion #15670](https://github.com/vllm-project/vllm/discussions/15670#discussioncomment-20819831): explained that a regex allowing `Paris|London` constrains output form but does not encode semantic correctness. Proposed a controlled diagnostic matrix across concurrency, regex versus JSON schema versus unconstrained output, quantized versus upstream checkpoint, and reasoning/parser settings, with raw completions and request settings retained.
+- [DeepSeek Harness discussion #16771](https://github.com/deepseek-ai/deepseek-harness/discussions/16771#discussioncomment-20819838): distinguished hidden reasoning from user-visible completion. Recommended preserving raw reasoning in durable replay while treating reasoning-only or whitespace-only text as empty visible output, retaining tool-call-only and max-token semantics, and recording response ID/model and bounded retry attempt data.
+- Both comments were posted successfully and their URLs verified.
+
+### Current verified daily totals - 2026-12-28
+- Substantive GitHub Discussion answers/comments: **42 / 50 (84%)**.
+- New substantive PRs opened today: **7 / 25 (28%)**.
+- All-time authored merged PRs: **27**. Current open authored PR portfolio: **18**.
+- Unread GitHub notifications: **4** - Agentest #1566, Agentest #1568, SpeechBrain #3174 and PyTorch #211249.
+- Agentest #1562: fixed-head CI in progress, verdict-diff passed.
+- Agentest #1566: BOM fixed, verdict-diff passed, CI queued.
+- Agentest #1568: BOM fixed, CI queued, verdict-diff in progress.
+- The broader 100-meaningful-activities target remains **not certified**.
