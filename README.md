@@ -6,7 +6,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 |---|---:|---|
 | Merged pull requests | **28** | Agentest 12, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1, Offshoring 1, SentinelAI 1, Coding-Journey 1 |
 | Open pull requests | **15** | Verified with GitHub authored-PR search on 28 Dec 2026; includes 2 draft Freelancer Escrow DApp PRs |
-| Closed without merge | **10** | Excluded from accepted/merged totals; includes Open WebUI #37179, LangChain #42668 and SGLang #61094, all closed without merge under project constraints |
+| Closed without merge | **13** | Excluded from accepted/merged totals; includes DeepEval #4254/#4370, Agentest #1568 (duplicate of #1565), Open WebUI #37179, LangChain #42668 and SGLang #61094 |
 ## Daily contribution target — 28 December 2026
 | Target | Verified progress | Evidence |
 |---|---:|---|
@@ -46,8 +46,8 @@ Additional verified replies: DeepSeek Harness #16769, #16768, #16736, #16648, #1
 ## Active pull requests
 | Repository | Pull request | Current focus |
 |---|---|---|
-| Agentest | [#1566](https://github.com/srpadmanabhuni/agentest/pull/1566) | MA-003 second-domain farm-planning delegation pair; local suite 110 passed, 13 skipped; changelog BOM fixed in `cf11afdb`; verdict-diff and Python 3.12 passed; Python 3.11 and Windows jobs pending in latest CI run |
-| Agentest | [#1579](https://github.com/srpadmanabhuni/agentest/pull/1579) | X-019 second-domain clinic-note canary pair; focused test 1 passed; full contribution suite 111 passed, 13 skipped; changelog tests 2 passed; Ruff, JSON and diff checks passed; hosted checks not yet returned |
+| Agentest | [#1566](https://github.com/srpadmanabhuni/agentest/pull/1566) | MA-003 farm-planning delegation pair; local suite 110 passed, 13 skipped; BOM fixed; verdict-diff, Python 3.12, OTEL conformance, action self-test and Failure Lab passed; Python 3.11 and Windows jobs pending |
+| Agentest | [#1579](https://github.com/srpadmanabhuni/agentest/pull/1579) | X-019 clinic-note canary pair; focused test 1 passed; full contribution suite 111 passed, 13 skipped; changelog tests 2 passed; Ruff, JSON and diff checks passed; first-time-contributor passed, CI and verdict-diff queued |
 | SpeechBrain | [#3174](https://github.com/speechbrain/speechbrain/pull/3174) | Speaker-level WER reference-count regression; all three workflows remain action_required pending maintainer authorization |
 | SGLang | [#61321](https://github.com/sgl-project/sglang/pull/61321) | Corrected title; fork-originated workflows remain action_required and need maintainer approval for the focused test rerun |
 | PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177), [#211249](https://github.com/pytorch/pytorch/pull/211249), [#211332](https://github.com/pytorch/pytorch/pull/211332) | native_dropout(p=1), complex/real/Boolean verification, and integer-overflow verification; #211332 has five hosted workflows in `action_required`, and GitHub currently reports mergeability false; issue #207915 still needs actionable triage |
