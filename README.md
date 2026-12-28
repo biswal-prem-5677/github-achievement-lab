@@ -9,8 +9,8 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Measure | Confirmed count | Notes |
 |---|---:|---|
-| Merged pull requests | **25** | Agentest 9, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1, Offshoring 1, SentinelAI 1, Coding-Journey 1 |
-| Open pull requests | **17** | Verified with GitHub authored-PR search on 28 Dec 2026; includes 2 draft Freelancer Escrow DApp PRs |
+| Merged pull requests | **26** | Agentest 10, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1, Offshoring 1, SentinelAI 1, Coding-Journey 1 |
+| Open pull requests | **16** | Verified with GitHub authored-PR search on 28 Dec 2026; includes 2 draft Freelancer Escrow DApp PRs |
 | Closed without merge | **10** | Excluded from accepted/merged totals; includes Open WebUI #37179, LangChain #42668 and SGLang #61094, all closed without merge under project constraints |
 
 ## Daily contribution target — 28 December 2026
@@ -18,7 +18,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 | Target | Verified progress | Evidence |
 |---|---:|---|
 | Substantive Discussion answers | **29 / 50 (58%)** | Detailed comment links and evidence are recorded in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md). |
-| New substantive PRs | **4 / 25 (16%)** | [Agentest #1538](https://github.com/srpadmanabhuni/agentest/pull/1538) (merged), [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332), [Agentest #1541](https://github.com/srpadmanabhuni/agentest/pull/1541), and [Agentest #1558](https://github.com/srpadmanabhuni/agentest/pull/1558). |
+| New substantive PRs | **4 / 25 (16%)** | [Agentest #1538](https://github.com/srpadmanabhuni/agentest/pull/1538) (merged), [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332), [Agentest #1541](https://github.com/srpadmanabhuni/agentest/pull/1541) (merged), and [Agentest #1558](https://github.com/srpadmanabhuni/agentest/pull/1558). |
 | 100 meaningful activities | Not certified | Only individually verified activities are counted; no inflated aggregate. |
 
 **Notification snapshot:** the latest verified unread feed contained two pending items: [SpeechBrain #3174](https://github.com/speechbrain/speechbrain/pull/3174) and [PyTorch #211249](https://github.com/pytorch/pytorch/pull/211249), both awaiting maintainer authorization of hosted workflows. Recent replies on PyTorch #211247, DeepSeek Harness #16753, #16747, #15744 and #14913, Microsoft Agent Framework #10755, and DeepEval #4337 were reviewed and answered. SGLang #62105 already has a matching implementation in [PR #62125](https://github.com/sgl-project/sglang/pull/62125), so no duplicate was opened.
@@ -34,7 +34,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 - [#1358 — X-013](https://github.com/srpadmanabhuni/agentest/pull/1358)
 - [#1452 — T7-002 Hindi refusal round-trip trace pair](https://github.com/srpadmanabhuni/agentest/pull/1452)
 - [#1479 — T4-013 legal contract-review cross-file injection trace pair](https://github.com/srpadmanabhuni/agentest/pull/1479)
-- [#1538 - Agno direct-answer/no-tool and declared-tool-call regression](https://github.com/srpadmanabhuni/agentest/pull/1538)
+- [#1538 - Agno direct-answer/no-tool and declared-tool-call regression](https://github.com/srpadmanabhuni/agentest/pull/1538)\n- [#1541 - T1-013 recipe lookup trace pair](https://github.com/srpadmanabhuni/agentest/pull/1541)
 
 **Vaidya-Sakhi-AI**
 - [PRs #1–#9](https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pulls?q=is%3Apr+is%3Amerged) — nine staged project increments.
@@ -60,7 +60,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Repository | Pull request | Current focus |
 |---|---|---|
-| Agentest | [#1541](https://github.com/srpadmanabhuni/agentest/pull/1541) | T1-013 second-domain recipe lookup pass/fail trace pair; full contribution suite 104 passed, 13 skipped; Ruff and diff checks pass; CI and verdict-diff are green on exact head; maintainer review/merge pending |\n| Agentest | [#1558](https://github.com/srpadmanabhuni/agentest/pull/1558) | T5-001 second-domain gardening tool allowlist pair; focused test 1 passed; full contribution suite 100 passed, 13 skipped; Ruff and fixture JSON checks pass; CI is in progress, maintainer review pending |
+| Agentest | [#1558](https://github.com/srpadmanabhuni/agentest/pull/1558) | T5-001 second-domain gardening tool allowlist pair; focused test 1 passed; full contribution suite 100 passed, 13 skipped; Ruff and fixture JSON checks pass; verdict-diff and first-time-contributor checks passed; main CI in progress; maintainer review pending |\n| Agentest | [#1558](https://github.com/srpadmanabhuni/agentest/pull/1558) | T5-001 second-domain gardening tool allowlist pair; focused test 1 passed; full contribution suite 100 passed, 13 skipped; Ruff and fixture JSON checks pass; CI is in progress, maintainer review pending |
 | SpeechBrain | [#3174](https://github.com/speechbrain/speechbrain/pull/3174) | Speaker-level WER reference-count regression; all three workflows remain action_required pending maintainer authorization |
 | SGLang | [#61321](https://github.com/sgl-project/sglang/pull/61321) | Corrected title; fork-originated workflows remain action_required and need maintainer approval for the focused test rerun |
 | PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177), [#211249](https://github.com/pytorch/pytorch/pull/211249), [#211332](https://github.com/pytorch/pytorch/pull/211332) | native_dropout(p=1), complex/real/Boolean verification, and integer-overflow verification; #211332 has five hosted workflows in `action_required`, and GitHub currently reports mergeability false; issue #207915 still needs actionable triage |
@@ -74,7 +74,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 - Agentest issue [#1324](https://github.com/srpadmanabhuni/agentest/issues/1324): proposed an explicit policy-denied tool-call outcome contract; maintainer is reviewing schema/docs before implementation.
 - Agentest issue [#1129](https://github.com/srpadmanabhuni/agentest/issues/1129): reproduced the reporter's X-015 trace and confirmed an existing PR covers the observed behavior.
-- Agentest PR [#1333](https://github.com/srpadmanabhuni/agentest/pull/1333): authored by `tondad80-dev`, not by the user; the user's role was independent review only, so it is excluded from merged-PR totals.\n- IndicVoiceBench incoming contributor PR [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48): merged on 28 Dec after its updated metadata-preserving fixture passed hosted CI run #35; this is a community contribution, not part of the user's authored-merge total.
+- Agentest PR [#1333](https://github.com/srpadmanabhuni/agentest/pull/1333): authored by `tondad80-dev`, not by the user; the user's role was independent review only, so it is excluded from merged-PR totals.\n- Agentest PR [#1541](https://github.com/srpadmanabhuni/agentest/pull/1541): merged on 28 Dec after both CI and verdict-diff passed on the exact head; the T1-013 recipe lookup trace pair is now the user's tenth Agentest merge.\n- IndicVoiceBench incoming contributor PR [#48](https://github.com/biswal-prem-5677/indicvoicebench/pull/48): merged on 28 Dec after its updated metadata-preserving fixture passed hosted CI run #35; this is a community contribution, not part of the user's authored-merge total.
 - Agentest co-maintainer invitation: invitation received on 25 December 2026 for issue/PR triage and contributor onboarding. A scoped-trial response was posted requesting agreement on responsibilities, time commitment, and least-privilege access. No collaborator access has been accepted.
 - LlamaIndex discussion [#25152](https://github.com/run-llama/llama_index/discussions/25152): posted a substantive retrieval-evaluation methodology answer; not accepted.
 - LlamaIndex discussion [#12642](https://github.com/run-llama/llama_index/discussions/12642): added a DuckDB cross-sheet query example and safety/join-integrity guidance; not accepted yet. No Galaxy Brain credit is claimed.
