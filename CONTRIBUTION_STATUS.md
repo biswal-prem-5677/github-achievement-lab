@@ -2523,3 +2523,14 @@ The live unread notification feed was checked after cleanup and returned no unre
 - Substantive Discussion answers/comments: **13 / 50 (26%)**.
 - New substantive PRs: **2 / 25 (8%)** — Agentest #1538 and PyTorch #211332.
 - The 100-activity stretch total is not certified. No PR target is claimed complete.
+
+## Arabic RAG evaluation follow-up — 2026-12-28
+
+- [DeepEval #4360](https://github.com/confident-ai/deepeval/discussions/4360#discussioncomment-20817861): followed up on a new claim-level analysis by proposing a three-way supported/contradicted/not-supported annotation scheme, separate MSA/dialect/mixed-register reporting, paired end-to-end versus fixed-claim judge experiments, and prompt/truth/claim/verdict artifacts for diagnosis.
+- Reviewed the new activity on [DeepSeek Harness #16752](https://github.com/deepseek-ai/deepseek-harness/discussions/16752); the latest thread entries were our already-handled compatibility clarification and the maintainer's plugin recommendation. Marked its notification read after checking.
+
+### Latest verified daily totals — 2026-12-28
+
+- Substantive Discussion answers/comments: **14 / 50 (28%)**.
+- New substantive PRs: **2 / 25 (8%)** — Agentest #1538 and PyTorch #211332.
+- Broader 100-activity stretch total remains unverified and incomplete.
