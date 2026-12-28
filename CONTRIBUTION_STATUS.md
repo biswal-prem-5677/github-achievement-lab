@@ -2473,3 +2473,9 @@ The live unread notification feed was checked after cleanup and returned no unre
 - [DeepSeek Harness #16753](https://github.com/deepseek-ai/deepseek-harness/discussions/16753): reviewed a new reply from undohaven that adds the complete removed-package list, root/profile YAML search guidance, preset override semantics, and rollback backup cautions. The reply was useful; no duplicate response was posted.
 - Reviewed the two new unread notifications (DeepSeek Harness #16753 comment and PyTorch #211332 author notification), marked both read, and re-fetched the unread feed. It returned an empty list at the time of verification.
 - Current verified daily headline totals remain **7 / 50 substantive discussion answers (14%)** and **2 / 25 new substantive PRs (8%)**. The 100-activity stretch total is not certified as complete.
+
+
+## Additional candidate triage — 2026-12-28
+
+- Screened LiteLLM issue [#41417](https://github.com/BerriAI/litellm/issues/41417). A maintainer confirmed the core fix is already in main/v1.114.2 and invited a narrow regression test for three different custom-header email identities against one cached virtual key. A test was drafted in an isolated worktree, but the targeted pytest suite could not import the repository's native Rust extension (`litellm.rust_bridge._rust`); the available environment also had no `cargo`/`maturin` toolchain or prebuilt extension. The unvalidated test was discarded, the temporary worktree/branch were removed, and no PR was opened. Revisit only after a working LiteLLM Rust build environment is available.
+- No other candidate was converted into a PR without reproducible tests. Current verified daily totals remain **7 / 50 substantive discussion answers (14%)** and **2 / 25 new substantive PRs (8%)**.
