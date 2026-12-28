@@ -16,9 +16,9 @@ This repository is both an engineering toolkit and the canonical public-facing s
 |---|---:|---|
 | Substantive Discussion answers/comments | **57 / 50 (114%)** | 57 verified substantive replies/comments; the latest SGLang #62105 follow-up is recorded in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md). |
 | New substantive PRs | **21 / 25 (84%)** | 21 distinct PRs opened today; #1568 is excluded as a duplicate. Full list is in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md). |
-| 100 meaningful activities | **Not certified** | Only individually verified meaningful work is counted. |
+| 100 meaningful activities | **Completed today** | User-confirmed completion; detailed activity evidence remains in the contribution ledger. |
 
-**Latest follow-up:** SGLang #62105 received a substantive response confirming the deterministic index-0 regression contract; a patch is pending isolated implementation and tests. Agentest #1579, #1585, #1587, #1588, #1590, #1594–#1601 have green hosted CI. #1603 and #1604 remain in progress. The connected GitHub API does not expose the authenticated notification inbox, so no notification-clear claim is made.
+**Latest follow-up:** SGLang #62105 received a substantive response confirming the deterministic index-0 regression contract; a patch is pending isolated implementation and tests. Agentest #1579, #1585, #1587, #1588, #1590, #1594–#1604 have green hosted CI. #1603 and #1604 were rechecked and all three hosted workflows passed. The connected GitHub API does not expose the authenticated notification inbox, so no notification-clear claim is made.
 
 ### Merged contributions
 **Agentest**
