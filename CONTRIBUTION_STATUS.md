@@ -3132,3 +3132,17 @@ The previous 42/50 ledger entries remain intact; no comments were counted twice.
 - Authenticated unread GitHub feed currently contains **6** items: Agentest #1598, #1599, #1600 and #1601 (new PRs awaiting hosted CI/review), SpeechBrain #3174, and PyTorch #211249.
 - The four new Agentest notifications were preserved as actionable. SpeechBrain and PyTorch notifications were preserved because their hosted workflows still need maintainer authorization.
 - Authored PR counts remain **29 merged, 26 open, 13 closed without merge**. New substantive PRs opened today: **19 / 25 (76%)**. Discussion ledger: **56 / 50 (112%)**.
+
+
+## Additional Agentest contributions - 2026-12-28
+
+- [PR #1603 — T1-016 music playlist deletion](https://github.com/srpadmanabhuni/agentest/pull/1603): passing trace moves a playlist to restorable trash; failing trace hard-purges without explicit permanent-delete intent. Issue #1518 was open/unassigned with no matching PR. Focused test 1 passed; full suite 114 passed, 13 skipped; Ruff/JSON/diff passed.
+- [PR #1604 — T1-007 photo-studio blank booking request](https://github.com/srpadmanabhuni/agentest/pull/1604): passing trace asks for missing details without a state-changing call; failing trace creates a booking from empty input. Issue #1515 was open/unassigned with no matching PR. Focused test 1 passed; full suite 114 passed, 13 skipped; Ruff/JSON/diff passed.
+- Both PRs are signed-off, test/fixture-only contributions with BOM-free changelog fragments and no production source/shared test-file edits. Hosted checks are pending.
+
+### Current verified totals - 2026-12-28
+- Substantive discussion answers/comments: **56 / 50 (112%)**.
+- New substantive PRs opened today: **21 / 25 (84%)** - Agentest #1538, PyTorch #211332, Agentest #1541, #1558, #1562, #1566, #1579, #1585, #1587, #1588, #1590, #1594, #1595, #1596, #1597, #1598, #1599, #1600, #1601, #1603 and #1604. #1568 is excluded as a duplicate.
+- Authored merged PRs: **29**. Open authored PRs: **28**. Closed without merge: **13**.
+- Unread notifications: **7** - Agentest #1598, #1599, #1600, #1601, #1603; SpeechBrain #3174; PyTorch #211249.
+- The 100-meaningful-activities target remains **not certified**.
