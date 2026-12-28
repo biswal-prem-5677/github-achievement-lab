@@ -26,4 +26,14 @@ These totals come from live GitHub searches scoped to `author:biswal-prem-5677`.
 - Secure GraphRAG's latest CI Quality Gate run failed in `live-stack-integration` because the configured Neo4j endpoint rejected authentication; the Redis integration test passed. CodeQL run #10 failed on an earlier commit and is not a current-head result.
 - The Gmail mirror contains 201+ unread GitHub-notification threads (lower-bound estimate); 250 thread records were retrieved and pagination still indicated more. The GitHub unread-notifications endpoint was not available through the connected integration, so the GitHub inbox itself is not certified fully reconciled. No unresolved notifications were marked read.
 
+
+## New verified follow-ups — 29 December 2026
+
+- Langfuse #22178: the author responded to the proposed task-state design; the latest user reply commits to progressing / stalled / unknown state, a confidence-limited novelty fallback, and flag/escalate for text-only stalls. The v0.2 implementation and evaluation are still outstanding.
+- DeepEval #4041: the author supplied a pinned same-key retry proof at `8d538841ec23037ae020641aa991ae78725d6479`. It is not a user-run validation result; independent rerun remains optional follow-up.
+- DeepAgents #8900: client recreation was tested on v0.4.0 Stable, but service restart was not established. The proposed changed-file-content reread case remains unverified.
+- vLLM #15670 was closed by its discussion author as resolved.
+- LangChain #42665 remains open and unassigned. Add NFC/NFD equivalence coverage for Japanese kana and accented Latin to the held draft; do not submit until a maintainer assignment is visible.
+- Gmail's unread GitHub-notification search estimated **201+** threads. The first 100 thread summaries were retrieved across two pages in this run; more pages remain. Relevant selected threads were opened in full. The connected GitHub integration still has no unread-inbox listing operation, so complete GitHub inbox coverage cannot be certified.
+
 The former 3,567-line running ledger is preserved in Git history at [the 28 December pre-restructure snapshot](https://github.com/biswal-prem-5677/github-achievement-lab/blob/42a04b22da905fc03526a562f4ef23f01f55726b/CONTRIBUTION_STATUS.md). That snapshot is historical and must not be treated as current without re-verification.
