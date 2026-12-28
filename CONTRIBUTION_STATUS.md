@@ -2491,3 +2491,15 @@ The live unread notification feed was checked after cleanup and returned no unre
 - Substantive GitHub Discussion answers: **10 / 50 (20%)**. This includes the earlier 7 verified replies and the three comment URLs listed above. No duplicate reply was posted to already-answered threads.
 - New substantive PRs: **2 / 25 (8%)** — Agentest #1538 and PyTorch #211332. Both are open; neither is claimed as merged. PyTorch #211332 is waiting for maintainer authorization of hosted workflows and for the linked issue to receive the `actionable` label or maintainer support.
 - The broader 100-meaningful-activities stretch count is not certified. Reviews, tests, issue comments, triage and tracker work are recorded as evidence, but are not converted into an unverified aggregate.
+
+## Follow-up and notification reconciliation — 2026-12-28
+
+- [DeepSeek Harness #16752](https://github.com/deepseek-ai/deepseek-harness/discussions/16752#discussioncomment-20817757): after the author recommended `dsh-prompt-scope`, checked its current README and manifest. Added a compatibility caveat: the published manifest currently caps DSH at `<0.4.0`, and the README lists unsupported OAuth and `${...}` expansion; advised confirming compatibility before installing on DSH 0.4.0-rc.1.
+- Marked the handled DeepSeek Harness #16752 notification read after reviewing the author's recommendation and posting the version-compatibility clarification.
+- Re-fetched the unread notifications feed. Only SpeechBrain #3174 and PyTorch #211249 remain unread; both are preserved because their upstream CI workflows still need maintainer authorization.
+
+### Latest verified headline totals — 2026-12-28
+
+- Substantive Discussion answers/comments: **11 / 50 (22%)**. This is 10 earlier verified answers plus the follow-up on DeepSeek Harness #16752.
+- New substantive PRs: **2 / 25 (8%)** — Agentest #1538 and PyTorch #211332.
+- The broader 100-activity stretch total remains unverified and incomplete.
