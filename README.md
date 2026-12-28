@@ -10,7 +10,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 | Measure | Confirmed count | Notes |
 |---|---:|---|
 | Merged pull requests | **24** | Agentest 8, Vaidya-Sakhi-AI 10, Caladan 1, LLM Guardrail Proxy 1, GitHub Contribution Lab 1, Offshoring 1, SentinelAI 1, Coding-Journey 1 |
-| Open pull requests | **14** | Verified with GitHub authored-PR search on 27 Dec 2026; includes 2 draft Freelancer Escrow DApp PRs |
+| Open pull requests | **15** | Verified with GitHub authored-PR search on 28 Dec 2026; includes 2 draft Freelancer Escrow DApp PRs |
 | Closed without merge | **10** | Excluded from accepted/merged totals; includes Open WebUI #37179, LangChain #42668 and SGLang #61094, all closed without merge under project constraints |
 
 ### Merged contributions
@@ -49,6 +49,7 @@ This repository is both an engineering toolkit and the canonical public-facing s
 
 | Repository | Pull request | Current focus |
 |---|---|---|
+| Agentest | [#1538](https://github.com/srpadmanabhuni/agentest/pull/1538) | Offline Agno direct-answer/no-tool and declared-tool-call regression; 5 focused tests and Ruff checks pass; hosted CI running |
 | SpeechBrain | [#3174](https://github.com/speechbrain/speechbrain/pull/3174) | Speaker-level WER reference-count regression; all three workflows remain action_required pending maintainer authorization |
 | SGLang | [#61321](https://github.com/sgl-project/sglang/pull/61321) | Corrected title; fork-originated workflows remain action_required and need maintainer approval for the focused test rerun |
 | PyTorch | [#211177](https://github.com/pytorch/pytorch/pull/211177), [#211249](https://github.com/pytorch/pytorch/pull/211249) | native_dropout(p=1) semantics; complex/real/Boolean ONNX verification; both workflow queues remain action_required pending maintainer authorization |
