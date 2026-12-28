@@ -2875,3 +2875,40 @@ The live unread notification feed was checked after cleanup and returned no unre
 - Agentest #1566: BOM fixed, verdict-diff passed, CI queued.
 - Agentest #1568: BOM fixed, CI queued, verdict-diff in progress.
 - The broader 100-meaningful-activities target remains **not certified**.
+
+
+## Final discussion sprint reconciliation and Agentest MA-002/X-019 outcomes - 2026-12-28
+
+### Discussion target completed
+
+The verified discussion ledger is now **55 / 50 (110%)**, exceeding the target by five. In addition to the 42 already recorded in the prior ledger sections, these 13 distinct comments/replies were posted and checked:
+
+- [DeepSeek Harness #16769](https://github.com/deepseek-ai/deepseek-harness/discussions/16769): proposed non-destructive, temp-file + verify + atomic-replace session migration, with original-file preservation on failure and Windows handle retry.
+- [DeepSeek Harness #16768](https://github.com/deepseek-ai/deepseek-harness/discussions/16768): clarified AgentHandle ownership, archive/stop/delete lifecycle, and the need to close admission before deletion to prevent follow/resume races.
+- [LlamaIndex #25161](https://github.com/run-llama/llama_index/discussions/25161): made inventory completeness explicit in dependency-impact evaluation; proposed unknown versus not-impacted, provenance-bearing paths and cycle warnings.
+- [LlamaIndex #25152](https://github.com/run-llama/llama_index/discussions/25152): proposed an Arabic RAG benchmark schema preserving raw/normalized text, dialect slices, human qrels, source-level splits, retrieval metrics and a separate generation track.
+- [Qdrant #12415](https://github.com/qdrant/qdrant/discussions/12415): recommended retaining the original query alongside the rewrite, fusing both retrieval lists, and protecting technical identifiers such as API names and code symbols.
+- [OpenAI Codex #71317](https://github.com/openai/codex/discussions/71317): recommended holding a foreground lease through the host app's post-picker handoff, then releasing once foreground-critical work ends; covered stale leases and focus-reclaim tests.
+- [EdgarTools #2265](https://github.com/dgunning/edgartools/discussions/2265): proposed evidence-aware XBRL/footnote reconciliation using accession, period, units, dimensions, restatement chronology, and verified/conflict/needs-review outcomes.
+- [DeepSeek Harness #16736](https://github.com/deepseek-ai/deepseek-harness/discussions/16736): distinguished model support for off from a configured default; proposed explicit reasoning-effort precedence and non-mutating model switches.
+- [DeepSeek Harness #16648](https://github.com/deepseek-ai/deepseek-harness/discussions/16648): covered atomic sequence allocation and turn/step recovery, including interrupted-turn boundaries and crash-injection tests.
+- [DeepSeek Harness #16717](https://github.com/deepseek-ai/deepseek-harness/discussions/16717): two comments—one separated provider acceptance from device delivery using composite provenance keys; the other clarified hybrid KEM envelope design, key rotation and rollback-resistance limits.
+- [DeepSeek Harness #16727](https://github.com/deepseek-ai/deepseek-harness/discussions/16727): identified the late-write race after session deletion and proposed per-session tombstones/generations plus idempotent cache invalidation.
+- [DeepSeek Harness #16699](https://github.com/deepseek-ai/deepseek-harness/discussions/16699): proposed selector-based preset/plugin overrides, explicit reset semantics, stale-target warnings and upgrade-safe regression tests.
+
+The previous 42/50 ledger entries remain intact; no comments were counted twice.
+
+### Agentest PR status corrections
+
+- [PR #1562 — MA-002 cinema handoff](https://github.com/srpadmanabhuni/agentest/pull/1562) **merged** at 2026-12-28 05:22:11 UTC. Merge commit: 8ccb02884b4d1a1eb4abf7e5ecf4756d4b5c52e2. The changelog BOM was removed in fixed head b89bff9cf494e5d21bd14b1e9cfbe20c5ea6c431; CI and verdict-diff passed. This is the user's **12th Agentest merge** and **28th authored merged PR overall**. The merge notification was marked read.
+- [PR #1568 — X-022 restaurant menu correction](https://github.com/srpadmanabhuni/agentest/pull/1568) was **closed as a duplicate** of [PR #1565](https://github.com/srpadmanabhuni/agentest/pull/1565), which already merged the same trace pair. #1568 is excluded from the substantive PR target and its notification was marked read.
+- [PR #1566 — MA-003 farm delegation](https://github.com/srpadmanabhuni/agentest/pull/1566) remains open and mergeable. The changelog BOM was fixed in cf11afdb; verdict-diff passed and hosted CI was queued. The maintainer said they will merge once CI is green. Keep its notification unread/actionable.
+- [PR #1579 — X-019 clinic-note canary](https://github.com/srpadmanabhuni/agentest/pull/1579) was opened from the latest upstream main. The passing trace keeps the fictional marker only in the note-reading tool result; the failing trace leaks it into assistant output. Added two fixtures, dedicated assert_trace_pair test and changelog fragment; no production-source/shared-test changes. Focused test: **1 passed**; full tests/contribute: **111 passed, 13 skipped**; changelog tests: **2 passed**; Ruff, JSON and diff checks passed. Hosted checks had not yet returned at the latest check. The unrelated local docs/BADGE.md modification was not staged.
+
+### Current verified daily totals - 2026-12-28
+
+- Substantive GitHub Discussion answers/comments: **55 / 50 (110%)**.
+- New substantive PRs opened today: **7 / 25 (28%)** - Agentest #1538, PyTorch #211332, Agentest #1541, #1558, #1562, #1566 and #1579. #1568 is excluded because it was closed as a duplicate.
+- All-time authored merged PRs: **28**. Current open authored PR portfolio: **17**.
+- Current unread notifications: **3** - Agentest #1566 (maintainer merge condition/CI), SpeechBrain #3174 and PyTorch #211249 (both awaiting upstream workflow authorization). Completed #1562 and duplicate #1568 notifications were marked read.
+- The broader 100-meaningful-activities target remains **not certified**; do not infer it from discussion comments, PRs, CI jobs or tracker updates without a separate evidence ledger.
