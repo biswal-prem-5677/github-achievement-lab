@@ -2534,3 +2534,24 @@ The live unread notification feed was checked after cleanup and returned no unre
 - Substantive Discussion answers/comments: **14 / 50 (28%)**.
 - New substantive PRs: **2 / 25 (8%)** — Agentest #1538 and PyTorch #211332.
 - Broader 100-activity stretch total remains unverified and incomplete.
+
+
+## Notification and reply reconciliation — 2026-12-28 (continued)
+
+### New replies and responses handled
+- [PyTorch issue #211247](https://github.com/pytorch/pytorch/issues/211247#issuecomment-8118673977): the reporter confirmed the overwrite-mode analysis but explicitly wants to implement the fix themselves after maintainer confirmation. Replied that we will not open a competing PR and offered to review their eventual patch: https://github.com/pytorch/pytorch/issues/211247#issuecomment-8138510952.
+- [DeepSeek Harness Discussion #16753](https://github.com/deepseek-ai/deepseek-harness/discussions/16753#discussioncomment-20817098): reviewed undohaven's detailed migration corrections: all four removed package IDs, stale `toolOrder` and `workflowEngine` references, root-level `.dsh` YAML, whole-block preset override semantics, and backup/rollback safety. Posted a substantive follow-up incorporating these points and recommending a read-only migration preview: https://github.com/deepseek-ai/deepseek-harness/discussions/16753#discussioncomment-20818036.
+- [LangChain issue #42665](https://github.com/langchain-ai/langchain/issues/42665): reporter agrees with the proposed CJK/Unicode tokenizer direction but is waiting for a maintainer assignment. No competing PR opened; keep the tested local approach parked until maintainer action.
+- [SGLang issue #62105](https://github.com/sgl-project/sglang/issues/62105): reporter agreed with the choice-0 response contract. A separate contributor already opened [PR #62125](https://github.com/sgl-project/sglang/pull/62125); inspected its diff and tests. It documents choice 0, aligns the streamed `sglext` event with buffered output, and tests three arrival orders with and without choice-0 routing data. PR is open and mergeable; hosted CI / preview still needs maintainer approval. Do not duplicate.
+- [Pipecat issue #7265 / PR #7605](https://github.com/pipecat-ai/pipecat/pull/7605): verified our PR was intentionally closed as superseded by upstream PR #7451, which merged and moved language handling into the transform pipeline. No follow-up needed.
+- LangChain #42603, #42622, #42639, #42651, #42662, #42547, #42567 and #42488 were screened. Existing contributor claims, prepared fixes, competing branches/PRs, or explicit assignment requests make them unavailable; no duplicate work started.
+- Transformers #52411 already has PR #52412; #51158 is fixed by PR #51483; #52403 has PR #52431; #52175 has active contributor coordination. No duplicate PRs opened.
+
+### Notification inbox snapshot
+- Re-fetched the authenticated unread feed during this pass. **Two unread notifications remain**: SpeechBrain PR #3174 and PyTorch PR #211249. Both are preserved because their hosted CI workflows still require maintainer authorization; neither has a new human maintainer response in the inspected recent thread activity.
+- Reviewed recent read/unread activity including DeepSeek Harness #16753, DeepEval #4337 and #4360, LangChain #42665, PyTorch #211247, SGLang #62105, and the tracked PRs above. Do not claim the entire historical inbox is empty.
+
+### Updated verified daily target totals — 2026-12-28
+- Substantive GitHub Discussion answers/comments: **15 / 50 (30%)**. This includes the 14 previously recorded and the new substantive follow-up on DeepSeek Harness #16753.
+- New substantive PRs: **2 / 25 (8%)** — Agentest #1538 and PyTorch #211332. No new PR was opened in this pass because the best candidates were already claimed or had matching PRs.
+- The 100-meaningful-activities stretch total is not independently certified. No speculative work or duplicate PRs are counted.
