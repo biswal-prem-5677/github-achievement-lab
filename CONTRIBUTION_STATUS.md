@@ -3308,3 +3308,17 @@ The previous 42/50 ledger entries remain intact; no comments were counted twice.
 ### Reconciliation integrity
 - Existing records were retained; this section updates the prior #48 pending-CI state to the confirmed merged outcome and records the newly verified EvalForge opportunity without duplicating an existing entry.
 - No unverified test results, maintainer approvals, or accepted discussion answers are claimed.
+
+## December 28, 2026 — EvalForge #18 implementation and PR #28
+
+### EvalForge #18 completed as PR #28
+- Rechecked [issue #18](https://github.com/aat19-06/EvalForge/issues/18) immediately before implementation: still open, unassigned, zero comments, and no matching open PR at that time.
+- Added two test-only regressions in `tests/test_loaders.py`: invalid UTF-8 JSON raises a path-bearing `ValueError`; invalid UTF-8 JSONL raises a `ValueError` containing the path and physical line 3 after a blank line and valid trace record. No production code, existing fixture, or dependency changed.
+- Local validation on Python 3.13.12: focused loader suite **12 passed**; full repository suite **217 passed**; `ruff check .` passed; `ruff format --check .` passed; `git diff --check` passed. Pytest emitted an existing pytest-asyncio configuration deprecation warning. Mypy was not run because it is not installed in the environment; this is disclosed in the PR.
+- Commit: `ab44678449d246daf98ef90643173839dbeaddbc` (`test: cover invalid UTF-8 loader input`). Created fork `biswal-prem-5677/EvalForge` and pushed branch `test/invalid-utf8-loader-regressions`.
+- Opened [PR #28](https://github.com/aat19-06/EvalForge/pull/28), titled “test: cover invalid UTF-8 input in JSON and JSONL loaders,” closing issue #18 on merge. PR is **OPEN**, mergeable, not merged; no maintainer review yet.
+- First hosted workflow-run lookup for head commit `ab44678449d246daf98ef90643173839dbeaddbc` returned no runs. Do not describe hosted CI as passed; recheck for workflow runs and maintainer review later.
+
+### Reconciliation
+- EvalForge #18 is no longer an available unclaimed opportunity; it is now represented by our open PR #28. Do not create another branch or PR for this issue.
+- No other tracker entries were duplicated or altered by this implementation update.
