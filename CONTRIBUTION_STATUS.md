@@ -3409,3 +3409,45 @@ The previous 42/50 ledger entries remain intact; no comments were counted twice.
 - Substantive PRs opened: **23 / 25** (**16 merged, 5 open, 2 closed without merge**). Two more are still required; they were not fabricated because the screened candidates were already owned or maintainer-gated.
 - Meaningful activities: **100 / 100 complete** (user-confirmed).
 - This reconciliation does not count blocked CI as passing, drafts as review-ready, external PRs as authored, or unmerged work as accepted.
+
+
+## 2026-12-28 — post-notification reconciliation (22:05 IST)
+
+### Verified contribution outcomes
+- Global GitHub search for PRs authored on 28 December returns **23 substantive PRs**: 21 Agentest, one PyTorch (#211332), and one EvalForge (#28).
+- Updated exact outcome accounting: **20 merged, 1 open, 2 closed without merge**. The 20 merges are Agentest #1538, #1541, #1558, #1562, #1566, #1579, #1585, #1587, #1588, #1590, #1594, #1595, #1596, #1598, #1599, #1600, #1601, #1603, #1604, plus EvalForge #28. The two non-merged closures are Agentest #1568 (overlap/duplicate) and #1597 (duplicate of #1580). PyTorch #211332 remains open.
+- Agentest #1585, #1600, #1603, and #1604 have now all merged. This supersedes the earlier note that they were awaiting maintainer review. #1585 had a co-maintainer approval and all seven checks passed before merge.
+- Daily PR target remains **23 / 25**; two more substantive PRs are still required. Do not count duplicates, external PRs, or unvalidated work to fill the gap.
+- Meaningful activities remain **100 / 100** (user-confirmed); discussion/issue replies remain **63 / 50** based on the last verified authored-reply tally.
+
+### PyTorch #211332 — reviewer feedback applied
+- PR: https://github.com/pytorch/pytorch/pull/211332
+- Reviewer `Skylion007` suggested replacing the manual `subTest` loop with parameterized tests.
+- Updated `test/onnx/exporter/test_verification.py` on branch `fix/onnx-integer-verification` to use PyTorch's `@parametrize` helper while preserving all five integer dtype cases.
+- Commit: `52d4496001de53aeca33b31c856d42494ca894b4`.
+- Posted a response acknowledging the suggestion and identifying the exact commit. Current PR head is the new commit and GitHub reports mergeable=true. Hosted CI is rerunning; no post-change test/CI pass is claimed yet.
+- Issue #207915 is open and triaged, but currently lacks the `actionable` label. The PR bot's “missing actionable issue” status remains a maintainer-priority blocker; do not add labels or claim maintainer sponsorship without authorization.
+
+### IndicVoiceBench — community contribution status
+- Repository: https://github.com/biswal-prem-5677/indicvoicebench
+- External contributor PRs #47, #48, and #50 are now merged. In particular, #48 is no longer awaiting hosted CI: it is merged. #50's metadata-preserving JSONL reader is merged after 32 tests, Ruff checks, and hosted CI run #29 passed.
+- Current owner-authored PRs #24 and #46 remain open. #46's documentation/source-positioning review has been answered with explicit maintainer/domain-owner scope confirmation, but Copilot's comments are automated and do not substitute for an independent human review. #24 has no new substantive review feedback; do not merge either solely on automated review messages.
+- Latest repository metadata: public, 3 forks, 0 stars, 41 open issues. This is an early community foothold, not yet broad contributor traction. Continue maintaining useful, scoped issues and welcoming external PRs; do not inflate issue counts with low-value tasks.
+
+### Research and technical discussion responses
+- EdgarTools Discussion #2265: the author implemented the review feedback in FinAudit-Benchmark v0.9.1, added reproducible filing-level XBRL audit and the two proposed ablation conditions, and explicitly acknowledged both reviewers by name in the paper. This confirms named acknowledgment in the manuscript, not co-authorship or publication/acceptance. Publication status remains unverified.
+- DeepEval Discussion #3943: the user consented to public credit under the name **Priyabrata Biswal**; the discussion comment was updated. This is attribution for the proposed synthetic test panels, not a claim of paper authorship.
+- DeepEval #4041 same-key retry proof was already rerun from the pinned clean-clone revision with 15 checks passing, and the scoped result was posted; do not rerun without a new change.
+- Langfuse #22178, DeepAgents #8900, DeepSeek Harness #16766/#16747/#16754/#16771, Codex #71317, Qdrant #12415, MLflow #29505, Microsoft Agent Framework #10755, DeepEval #4337/#4360, and OpenAI Evals #1879 responses were reviewed. Most are acknowledgments, additional evidence, or follow-up design suggestions; no new upstream PR is justified without a concrete scoped task and duplicate check. Keep future replies focused on evidence and reproducible test cases.
+- LangChain #42665 remains open and unassigned. The additional NFC/NFD composed/decomposed Japanese kana case is now part of the expected regression scope. The local implementation remains unpushed pending maintainer assignment.
+
+### Newly reviewed non-GitHub email
+- Google Apps Script “Untitled project”: `fetchWeatherData` has failed 144 times with “Authorization is required to perform that action” on a 10-minute time trigger. Reauthorize the script in its Google account or disable the trigger if the project is obsolete. No connected Apps Script tool is available here, so no setting was changed.
+- IEEE R10 TENSYMP 2027: relevant AI/ML/Data Intelligence track; official CFP currently lists 4–6 IEEE double-column pages, double-blind review, deadline **21 January 2027 (AoE)**, and symposium 12–14 May 2027 at University of Peradeniya. Initial submissions must omit author identity and acknowledgements; accepted/presented papers are submitted to IEEE Xplore subject to quality standards. Primarily in-person attendance is expected. Official sources: https://tensymp27.ieee.lk/CFC/cfp.html and https://tensymp27.ieee.lk/CFC/author_guide.html.
+- InsiderOne application check-in: three AI Data Annotation Intern application records request an outcome update. The email presents interview / offer / rejected / no-reply choices, but no employer reply was established from this message. Do not select an outcome without the user's confirmation.
+- Apps Script, InsiderOne, and IEEE CFP messages remain user-action items. The Internshala Maxgen email is a listing digest (MERN/Python roles, 6 months, ₹5,000–₹12,000/month; not automatically applied); the Jio email is a referral-rewards campaign, not a job offer. LinkedIn senior/staff roles and Freelancer project digests were not treated as suitable applications. Linear has one unread notification but no Linear connector is connected.
+
+### Notification handling
+- Reviewed the 44 unread GitHub notification emails received in the last 24 hours, including merged PR events and discussion/issue replies. Resolved merge/duplicate/answered threads can be marked read after review; preserve actionable threads for PyTorch #211332 (review feedback and triage), LangChain #42665 (maintainer assignment), DeepSeek Harness #16754 (reopened discussion), and any other thread where a new author question or requested validation remains outstanding.
+- The Gmail search also surfaced 20 unread non-GitHub emails in the last 24 hours. Promotional/news digests do not require action; keep Apps Script, InsiderOne outcomes, IEEE CFP, and the Linear notification available until handled.
+- This section supersedes earlier status lines above where they say Agentest #1585/#1600/#1603/#1604 are open, IndicVoiceBench #48 is awaiting CI, or the daily PR distribution is 16 merged / 5 open. Historical entries are retained for auditability.
