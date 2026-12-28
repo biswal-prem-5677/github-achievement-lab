@@ -3212,3 +3212,24 @@ The previous 42/50 ledger entries remain intact; no comments were counted twice.
 - New substantive PRs opened today: **21 / 25 (84%)**. The remaining four are not to be filled with claimed or duplicate issues; #1516 is already owned by another contributor.
 - 100 meaningful activities remains **not certified**.
 - The connected GitHub integration does not expose the authenticated notification inbox or mark-as-read action. No notification was falsely reported as cleared.
+
+
+## December 28 follow-up — latest pass
+
+### Profile README formatting fixed
+- Corrected Markdown parsing boundaries around standalone HTML image and break elements so bold Markdown in the profile section renders instead of showing literal asterisks.
+- Repaired literal escaped newline sequences in the open-PR table and separated the profile callout blocks with blank lines.
+- Refreshed Agentest #1603 and #1604 rows after checking hosted workflows.
+- Profile README commits: [20153a8](https://github.com/biswal-prem-5677/biswal-prem-5677/commit/20153a8fd1d48a1737b692c984b65db7f0222dc2), [9bc2e0d](https://github.com/biswal-prem-5677/biswal-prem-5677/commit/9bc2e0d740eef408ad4238dce64d6614d2444c1a), [ed5cbdf](https://github.com/biswal-prem-5677/biswal-prem-5677/commit/ed5cbdfff68a792e0b3ff369b0f3af9b1c8b97c5).
+
+### New reply and CI checks
+- SGLang #62105: @AkiYangDev's latest reproducer confirmed that prompt 0 having no routed-expert payload must keep the response-level field absent in both arrival orders. We replied on the issue with the agreed regression matrix. The code fix is still pending; no untested patch was submitted.
+- PyTorch #211247: @timenoing confirmed they intend to implement the fix themselves after maintainer confirmation. We replied that we will not open a competing PR and offered to review their patch. No implementation should be started by us unless ownership changes or the maintainer asks.
+- Agentest #1603 and #1604: all three hosted workflows (ci, verdict-diff, and Welcome first-time contributors) now pass. Both PRs remain open and mergeable; CI green is not a merge.
+- Agentest #1603/#1604 Copilot quota messages are automated review-quota notices, not code findings or failed tests.
+- PyTorch #211332 still has the bot's missing actionable issue notice; #207915 lacks the actionable label. The two previous requests are already present, so no repetitive third request was posted.
+- SpeechBrain #3174 and Ray #69434 have no new maintainer review comments in the latest fetched timelines; existing workflow/maintainer dependencies remain.
+
+### Notification access and target accounting
+- The connected GitHub integration still exposes no authenticated notification inbox listing or mark-as-read operation. We checked recent issue/PR activity as a substitute, but this is not equivalent to reading the complete notifications inbox. No notifications were marked read.
+- The prior daily accounting remains 57 / 50 substantive discussion replies and 21 / 25 substantive PRs. The four-PR gap is intentionally not filled with duplicates, competing work, or unvalidated patches. The 100-activity target remains uncertified.
