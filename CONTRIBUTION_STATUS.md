@@ -3155,3 +3155,35 @@ The previous 42/50 ledger entries remain intact; no comments were counted twice.
 - Seven unread notifications remain: Agentest #1598, #1599, #1600, #1601, #1603, SpeechBrain #3174, and PyTorch #211249. Preserved all seven because they represent new PR activity or unresolved upstream CI authorization.
 - Latest authored-PR search: **29 merged, 28 open, 13 closed without merge**. Today's substantive PR count is **21 / 25 (84%)**; #1568 remains excluded as a duplicate. Discussion ledger is **56 / 50 (112%)**.
 - The remaining four-PR gap is intentionally not filled with speculative or duplicate work; the active Agentest queue is already substantial and is awaiting maintainer review/CI.
+
+
+## December 28 live reconciliation — 11:38 IST
+
+### Confirmed PR outcomes
+- Agentest [#1538](https://github.com/srpadmanabhuni/agentest/pull/1538), [#1541](https://github.com/srpadmanabhuni/agentest/pull/1541), [#1558](https://github.com/srpadmanabhuni/agentest/pull/1558), [#1562](https://github.com/srpadmanabhuni/agentest/pull/1562), and [#1566](https://github.com/srpadmanabhuni/agentest/pull/1566) are merged. #1566 was merged after the UTF-8 BOM fix; the maintainer explicitly confirmed CI green.
+- Agentest [#1568](https://github.com/srpadmanabhuni/agentest/pull/1568) is closed unmerged as a duplicate of #1565; exclude it from contribution totals.
+- DeepEval [#4370](https://github.com/confident-ai/deepeval/pull/4370) is closed unmerged as a duplicate of #4349; no further action.
+
+### Agentest live CI snapshot
+- [#1598](https://github.com/srpadmanabhuni/agentest/pull/1598): verdict-diff and first-time-contributor passed; CI running.
+- [#1599](https://github.com/srpadmanabhuni/agentest/pull/1599): verdict-diff and first-time-contributor passed; CI running.
+- [#1600](https://github.com/srpadmanabhuni/agentest/pull/1600): verdict-diff and first-time-contributor passed; CI running.
+- [#1601](https://github.com/srpadmanabhuni/agentest/pull/1601): verdict-diff and first-time-contributor passed; CI running.
+- [#1603](https://github.com/srpadmanabhuni/agentest/pull/1603): CI, verdict-diff and first-time-contributor queued at the last checked head.
+- [#1594](https://github.com/srpadmanabhuni/agentest/pull/1594), [#1595](https://github.com/srpadmanabhuni/agentest/pull/1595), [#1596](https://github.com/srpadmanabhuni/agentest/pull/1596), [#1597](https://github.com/srpadmanabhuni/agentest/pull/1597), [#1604](https://github.com/srpadmanabhuni/agentest/pull/1604): remain open; their newest hosted CI status was not available in the latest successful check set.
+- Copilot review-quota notices on several Agentest PRs are automated quota notices, not maintainer review findings or test failures.
+
+### New actionable technical feedback
+- SGLang [issue #62105](https://github.com/sgl-project/sglang/issues/62105): contributor @AkiYangDev agreed that streaming response-level routed-expert metadata should match the buffered path's deterministic `ret[0]` source. They recommend checking event ID and expert payload against buffered output for both 0→1 and 1→0 order, and ensuring the field stays absent when index 0 has no payload. Next action: prepare a focused fix only after checking current source and existing PRs; no response or patch has been made in this pass.
+- SGLang [PR #61321](https://github.com/sgl-project/sglang/pull/61321): corrected title is present, but the fork test rerun is blocked by repository permissions; maintainer must run the authorized CI command. No duplicate request posted.
+- DeepSeek Harness #16753: the available issue-comments endpoint returned 404 because this is a Discussion, not an Issue/PR; do not treat the screenshot/old summary as a fresh fetched comment or claim a new reply was sent in this pass.
+- DeepEval #4370: maintainer's comment says duplicate of #4349, close unmerged.
+
+### Other tracked work
+- IndicVoiceBench [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46) and [#24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24) remain open and mergeable in the live check; no new review threads were verified in this pass. These are owner merge/review decisions, not external contributions.
+- Freelancer Escrow DApp [#4](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/4) and [#5](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/5) remain draft PRs. #5 explicitly still requires real multipart upload and end-to-end wallet/escrow regression testing; neither should be marked ready yet.
+- Agentest issues #1324 and #1129 remain open with no new reply in the live issue search; do not treat them as newly resolved.
+
+### Notification and tracker limitation
+- The authenticated notification-list/read mutation endpoints are not exposed by the connected GitHub tool set. The visible screenshot is a time-bounded snapshot, not a complete live inbox. Therefore no notification was marked read and no exact current unread count is claimed. Keep unresolved CI/review notifications actionable.
+- Daily work remains quality-gated; do not pursue the remaining PR target gap by creating speculative or duplicate work. The discussion and PR target counts in the existing ledger are retained as previously verified, not recertified by this API-only pass.
