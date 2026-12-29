@@ -151,3 +151,12 @@ The previous 3,567-line running ledger is preserved in Git history. View the pre
 - Read the shared Moby/Docker AI policy and `moby/moby/CONTRIBUTING.md`. AI-assisted work is permitted only with disclosure, human review, tests, and the required DCO sign-off; the policy explicitly forbids contribution farming, speculative AI-originated PRs without an issue approval gate, and cosmetic/generated activity. No Moby issue was selected or modified.
 - Read `electron/electron/CONTRIBUTING.md` and Electron's AI Tool Policy. AI assistance is permitted with a human reviewing, understanding, and taking responsibility for every submitted line; disclosure is encouraged for code contributions. The current search for open `help wanted` and `triaged` bug issues returned no eligible candidate. No Electron issue, comment, branch, or PR was created.
 - No new PRs or discussion replies were created in this pass. Existing active PRs and desktop sessions were left untouched. The daily targets remain incomplete; do not manufacture activity to fill them.
+
+
+## 29 December author-credit verification and Docker Compose candidate screen
+
+- Reviewed the screenshot of EdgarTools / CompanyFacts vs. Footnote Prose issue #2265. Author robertmtolan explicitly confirmed the acknowledgement reads **Priyabrata Biswal (ORCID 0009-0008-0605-4292)**, linked to the ORCID record, in the GitHub paper, the author's website, and the Hugging Face dataset card. The author also confirmed the user is listed in Zenodo metadata so the ORCID will attach to the next archived release. This is acknowledgement/contributor credit, not authorship.
+- Screened Docker Compose's AI contribution policy and `AGENTS.md`. AI-assisted PRs require disclosure, a `status/approved` issue, full local tests/lint/format/E2E as relevant, DCO sign-off, human review, and an `AI_AGENT_DISCLOSURE.md` file when an agent is asked to create a PR.
+- `docker/compose#14439` was marked `status/approved`, but it is already addressed by open PR #14441. No duplicate work was started.
+- `docker/compose#14447` is already addressed by open PR #14658. `docker/compose#14589` is already covered by open PR #14628 and related PR #14590. `#14636` and `#14535` are assigned to a maintainer. These were excluded.
+- No source branch, commit, issue comment, or PR was created in this pass. Existing work and AURA desktop sessions remain untouched.
