@@ -34,15 +34,15 @@ Other open/draft PRs are listed in the [active-work register](active-work.md). T
 - Rechecked the 13 open authored PRs and sampled the active maintainer-gated threads. No new maintainer request requiring an immediate code change was found in the checked threads.
 - Reviewed [Predict-then-Compile #109](https://github.com/sudheervallandas/predict-then-compile/issues/109), its implementation, regression tests, changelog, contribution guide, and related PR history. A proposed branch creation against the upstream repository returned HTTP 403 `Resource not accessible by integration`; no source files were changed and no PR was opened.
 - Confirmed that the connected desktop has active AURA work sessions. Left those sessions untouched.
-- GitHub search for authored PRs created on 29 December returned no records. The discussion and meaningful-activity totals remain unverified.
+- GitHub search for authored PRs created on 29 December returned no records. Nine substantive discussion replies/comments are verified; the 100 meaningful-activity tally remains unverified.
 
 ## Verified completed work
 
 - Secure GraphRAG CI Quality Gate [run #52347537755](https://github.com/biswal-prem-5677/secure-graphrag-intelligence-system/actions/runs/52347537755): all jobs passed after fixing the Neo4j credential environment mismatch.
-- PyTorch #211332: pushed correction commit `587f2e10c0c8a7871933361e5b701bff35eabe33`; 10 focused integer cases and the complete verification module (16 tests) passed locally; Ruff, formatting and diff checks passed.
+- PyTorch #211332: the initial integer-overflow correction at `587f2e10` was extended in the latest head `7bd2a26a` to cover both verification and InputObserver paths. Current test and hosted-CI evidence is recorded below.
 - LlamaIndex #24954: reply posted directly on GitHub after email delivery failed.
 - DeepSeek Harness #16747: technical follow-up posted directly on GitHub.
-- Agentest PRs #1585, #1600, #1603 and #1604: merged.
+- Agentest PRs #1585, #1600, #1601, #1603 and #1604: merged.
 - Agentest #1324: resolved by external contributor PR #1620; excluded from authored totals.
 
 ## Permissions and gates
@@ -67,7 +67,7 @@ Other open/draft PRs are listed in the [active-work register](active-work.md). T
 ## 29 December open-PR audit
 
 - Rechecked all 13 currently open authored PRs. No new authored PR was created on 29 December.
-- [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332) remains open and mergeable. Automated review comments contain non-blocking style/test/performance suggestions; no maintainer review or new CI result was found in the latest timeline. Do not treat bot advisories as resolved without checking each item.
+- [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332) remains open and mergeable. The prior automated review was attached to the older `587f2e10` head, not the current `7bd2a26a` head. No human maintainer review or new hosted CI result is present; the four required workflows remain `action_required`.
 - [PyTorch #211177](https://github.com/pytorch/pytorch/pull/211177), [#211249](https://github.com/pytorch/pytorch/pull/211249), [SpeechBrain #3174](https://github.com/speechbrain/speechbrain/pull/3174), and [SGLang #61321](https://github.com/sgl-project/sglang/pull/61321) remain blocked or awaiting maintainer-side CI/review; SGLang currently reports non-mergeable.
 - [Ray #69434](https://github.com/ray-project/ray/pull/69434) remains mergeable; automated review reported no actionable code comments, and maintainer confirmation of CI trigger is still pending.
 - [IndicVoiceBench #46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46) remains awaiting independent review after domain-owner clarification. #24 and the two Freelancer Escrow security PRs remain open/mergeable without new human review in the latest fetched timelines.
