@@ -10,7 +10,7 @@ This file is an index, not a running diary. The concise status below is authorit
 - Authored open PRs: **13**
 - 29 December sprint: target remains 25 substantive PRs, 50 substantive discussion replies, and 100 meaningful activities.
 - Verified new PRs opened on 29 December in the connected GitHub search: **0**.
-- Discussion-reply and activity totals for 29 December are **not verified**; do not infer them from notifications or previous-day totals.
+- Verified substantive discussion replies/comments on 29 December: **9**. New authored PRs: **0**. Meaningful-activity count remains unverified; do not infer it from notifications or previous-day totals.
 
 Counts exclude community-authored PRs, duplicates and closed-unmerged work.
 
@@ -18,7 +18,7 @@ Counts exclude community-authored PRs, duplicates and closed-unmerged work.
 
 | Item | Verified state | Next action |
 |---|---|---|
-| [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332) | Open, mergeable; corrected commit `587f2e10`; local 16-test module passes | Await hosted CI and human review |
+| [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332) | Open, mergeable; head `7bd2a26a`; `test_verification.py` 16 passed; focused InputObserver test 1 passed (3 subcases) | Four hosted workflows `action_required`; full InputObserver module not run (pandas unavailable); await authorization and human review |
 | [PyTorch #211249](https://github.com/pytorch/pytorch/pull/211249) | Open; hosted workflows require maintainer authorization | Wait for maintainer action; do not claim CI passed |
 | [SpeechBrain #3174](https://github.com/speechbrain/speechbrain/pull/3174) | Open; hosted workflows require maintainer authorization | Wait for maintainer action |
 | [LangChain #42665](https://github.com/langchain-ai/langchain/issues/42665) | Open, unassigned | Include NFC/NFD Japanese and accented-Latin regression; await assignment |
@@ -61,7 +61,7 @@ Other open/draft PRs are listed in the [active-work register](active-work.md). T
 ## 29 December additional work
 
 - [Langfuse #23022](https://github.com/langfuse/langfuse/issues/23022): posted two source-backed investigation comments tracing the missing PagerDuty recovery to the monitor state machine's `SHOW_NO_DATA` transition path. Flagged the need to distinguish `ALERT -> NO_DATA -> OK` from `UNKNOWN -> NO_DATA -> OK` before changing recovery behavior.
-- [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332): updated the existing PR branch with four commits addressing automated-review feedback: documented float64 precision limits, gave parameterized cases explicit names, made numeric assertions exact, and replaced a temporary allocation with in-place masking. Posted a detailed follow-up comment. Latest head: `b3294bea456edaa7a204b2d7f0003d7a815d6c54`. Hosted workflows remain `action_required`; local/full suite not run here.
+- [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332): fast-forwarded the local checkout to the current fork head and extended the fix to the second affected path, `InputObserver.check_discrepancies`, where integer subtraction also wrapped. Added regression cases for int8, uint8 and adjacent int64 values above 2^53. Latest head: `7bd2a26a1efa297fc1595e1af3a85e15b8673f6c`. `test_verification.py`: 16 passed; focused InputObserver regression: 1 passed (3 subcases). The full InputObserver module was not run because pandas is unavailable. Ruff checks and diff checks passed. Four hosted workflows remain `action_required`; no hosted CI pass or human maintainer approval is claimed.
 - Attempted to submit a review on SpeechBrain #3131 identifying a zero/negative chunk-size validation edge case, but GitHub returned 403 for the upstream review/comment endpoint. No review was posted.
 
 ## 29 December open-PR audit
@@ -83,9 +83,17 @@ Other open/draft PRs are listed in the [active-work register](active-work.md). T
 - DeepSeek Harness #16629: responded to the author's reproduced exception/retraction state bugs and task-boundary question. Recommended explicit request/task/permanent scopes, stable task IDs across compactions and session restarts, explicit terminal events, and clarification rather than inferring task completion from idle/compaction.
 - LangChain #42665 remains pending maintainer assignment; do not reopen or push the draft until assignment is visible.
 - SpeechBrain #3174 and PyTorch #211249 remain blocked on maintainer approval of fork-originated workflows. Preserve these as pending; do not claim CI passed.
-- Marked the unrelated DeepSeek Harness #16396 notification as read after review. Three notifications remain unread because they represent actionable/pending work: LangChain #42665, SpeechBrain #3174, and PyTorch #211249.
+- Marked the unrelated DeepSeek Harness #16396 notification as read after review. In the 29 December follow-up inbox sweep, verified Agentest #1585, #1600, #1601, #1603 and #1604 as merged (already included in the 44 authored-merged total); #1620 is an external contributor's merge. Cleared the six resolved Agentest notifications and one self-generated PyTorch #211332 comment notification. Corrected the malformed punctuation in the latest LangChain #42665 comment. One unread notification remains: LangChain #42665, pending maintainer assignment. PyTorch #211332 still awaits workflow authorization and human review, but no new external review arrived in this sweep.
 - Secure GraphRAG CI failure notification was superseded by passing run #52347537755. The CodeQL failure was caused by default setup conflicting with advanced configuration; the conflicting workflow was removed.
 
 ## Historical record
 
 The previous 3,567-line running ledger is preserved in Git history. View the pre-restructure snapshot at [commit `42a04b2`](https://github.com/biswal-prem-5677/github-achievement-lab/blob/42a04b22da905fc03526a562f4ef23f01f55726b/CONTRIBUTION_STATUS.md). Do not use that historical snapshot as current status without reconciling it against GitHub.
+
+
+## 29 December candidate screening
+
+- PyTorch #211556 is a duplicate of #208949; no duplicate contribution was opened. PyTorch #211482 was not treated as a ready fix without a validated reproduction.
+- LangChain #42689 already has two competing closed PRs (#42690 and #42691), both blocked by the repository's issue-assignment policy; no replacement PR was opened.
+- Ray #69426 already has two open competing PRs (#69427 and #69473), and #69444 has an existing PR (#69451); no duplicate was opened.
+- Ray #69452 (large JSONL type-inference inconsistency) and #69414 (Decimal standard-deviation precision) remain possible research candidates. They need source-level reproduction and the appropriate Ray/PyArrow test environment before implementation; no issue claim or PR was created.
