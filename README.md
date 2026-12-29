@@ -45,6 +45,7 @@ Counts are based on live GitHub pull-request search for `author:biswal-prem-5677
 - **DeepSeek Harness #16750:** source review found the Linux window-manager close path exits the app while the title-bar dismiss path hides/minimizes it. Another participant independently reported the same behavior; no local Wayland reproduction is claimed.
 - **DeepSeek Harness #16761:** the author reports no lag around 43% context, progressive lag around 50–80%, and no automatic compression at 80%. Process uptime and context pressure remain confounded; a controlled capture is still pending.
 - **LlamaIndex #25197 / Diting:** the maintainer reports four fixes landed on main at 0b5ab9ae with CI green and invited a small deterministic test contribution for citation survival and table-header coverage. No PR has been opened from this invitation.
+- **Microsoft Agent Framework #10755:** the user agreed to a fictional delivery-receipt test with TimeLayer-OS. The proposed pair uses identical Q-042.pdf metadata and filenames but changes quantity 12 to 21; the signed receipt is still pending from the collaborator. No fixture has been shared and no test result is claimed.
 
 
 ## Contribution and notification reconciliation — 29 December 2026
