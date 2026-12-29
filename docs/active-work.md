@@ -16,7 +16,7 @@ This register tracks the highest-priority open items and their next action. Rech
 | Ray | [#69434](https://github.com/ray-project/ray/pull/69434) | Open; review/CI trigger confirmation pending. | Await maintainer response. |
 | IndicVoiceBench | [#24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24), [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46) | Open owner PRs. | Await independent domain/maintainer review. |
 | ForgeHand | [#24](https://github.com/BehaviorForge/forgehand/pull/24), [#25](https://github.com/BehaviorForge/forgehand/pull/25), [#26](https://github.com/BehaviorForge/forgehand/pull/26) | Previously recorded open; current state not freshly verified. | Recheck PR state and checks before action. |
-| Freelancer Escrow DApp | [#4](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/4), [#5](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/5) | Draft security-hardening work. | Keep draft until end-to-end validation is complete. |
+| Freelancer Escrow DApp | [#4](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/4), [#5](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/5) | #4 closed unmerged; #5 open draft. | Keep #5 draft until end-to-end validation is complete; do not count #4 as open. |
 
 ### New candidate reviewed — no PR opened
 
