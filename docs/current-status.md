@@ -58,6 +58,12 @@ Other open/draft PRs are listed in the [active-work register](active-work.md). T
 - [Notification reconciliation rules](notification-policy.md)
 - [Documentation structure](README.md)
 
+## 29 December additional work
+
+- [Langfuse #23022](https://github.com/langfuse/langfuse/issues/23022): posted two source-backed investigation comments tracing the missing PagerDuty recovery to the monitor state machine's `SHOW_NO_DATA` transition path. Flagged the need to distinguish `ALERT -> NO_DATA -> OK` from `UNKNOWN -> NO_DATA -> OK` before changing recovery behavior.
+- [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332): updated the existing PR branch with four commits addressing automated-review feedback: documented float64 precision limits, gave parameterized cases explicit names, made numeric assertions exact, and replaced a temporary allocation with in-place masking. Posted a detailed follow-up comment. Latest head: `b3294bea456edaa7a204b2d7f0003d7a815d6c54`. Hosted workflows remain `action_required`; local/full suite not run here.
+- Attempted to submit a review on SpeechBrain #3131 identifying a zero/negative chunk-size validation edge case, but GitHub returned 403 for the upstream review/comment endpoint. No review was posted.
+
 ## 29 December open-PR audit
 
 - Rechecked all 13 currently open authored PRs. No new authored PR was created on 29 December.
