@@ -1,6 +1,6 @@
 # Active Work Register
 
-**Snapshot date:** 28 December 2026 (Asia/Kolkata)
+**Snapshot date:** 29 December 2026 (Asia/Kolkata)
 
 This register tracks the highest-priority open items and their next action. Recheck each linked GitHub item before acting; a snapshot is not a live feed.
 
@@ -17,6 +17,12 @@ This register tracks the highest-priority open items and their next action. Rech
 | IndicVoiceBench | [#24](https://github.com/biswal-prem-5677/indicvoicebench/pull/24), [#46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46) | Open owner PRs. | Await independent domain/maintainer review. |
 | ForgeHand | [#24](https://github.com/BehaviorForge/forgehand/pull/24), [#25](https://github.com/BehaviorForge/forgehand/pull/25), [#26](https://github.com/BehaviorForge/forgehand/pull/26) | Previously recorded open; current state not freshly verified. | Recheck PR state and checks before action. |
 | Freelancer Escrow DApp | [#4](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/4), [#5](https://github.com/biswal-prem-5677/freelancer-escrow-dapp/pull/5) | Draft security-hardening work. | Keep draft until end-to-end validation is complete. |
+
+### New candidate reviewed — no PR opened
+
+- [Predict-then-Compile #109](https://github.com/sudheervallandas/predict-then-compile/issues/109): expand `audit-mcp` broad-path detection for `$HOME`, `${HOME}`, `/root`, `%USERPROFILE%`, and Windows user-profile paths while keeping nested project directories unflagged.
+- Inspected `predict_then_compile/audit_mcp.py`, `tests/test_audit_mcp.py`, `CHANGELOG.md`, `CONTRIBUTING.md`, and related PR #69.
+- Attempted to create a feature branch against upstream `main`; GitHub returned HTTP 403 `Resource not accessible by integration`. No branch, commit, file update, or PR was created. Continue only after an authorized fork/branch path is available.
 
 ## Repository and CI work
 
@@ -37,6 +43,13 @@ This register tracks the highest-priority open items and their next action. Rech
 - [DeepSeek Harness #16754](https://github.com/deepseek-ai/deepseek-harness/discussions/16754): author identified stale custom preset references in `cordis.patch.yml` as root cause and reported the fix. Earlier cache hypothesis is superseded.
 - [LlamaIndex #24954](https://github.com/run-llama/llama_index/discussions/24954#discussioncomment-20842571): direct GitHub reply successfully posted.
 - [DeepSeek Harness #16747](https://github.com/deepseek-ai/deepseek-harness/discussions/16747#discussioncomment-20842571): direct GitHub technical reply successfully posted.
+
+## 29 December sprint reconciliation
+
+- Author search `author:biswal-prem-5677 created:2026-12-29` returned no newly authored PRs.
+- The checked maintainer-gated PRs remain blocked on approval/CI/review; no duplicate comments or unauthorized workflow commands were sent.
+- The connected desktop had active AURA sessions, so it was not used for GitHub CLI work.
+- No GitHub notification-list or clear action is exposed by the connected GitHub toolset; notification cleanup remains outstanding.
 
 ## Operating rule
 
