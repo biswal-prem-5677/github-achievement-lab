@@ -6,11 +6,11 @@
 
 | Measure | Target | Verified result | Status |
 |---|---:|---:|---|
-| Substantive discussion replies/comments | 50 | 8 verified substantive follow-ups/comments posted today | In progress |
+| Substantive discussion replies/comments | 50 | 9 verified substantive follow-ups/comments posted today | In progress |
 | Substantive PRs opened | 25 | 0 returned by today's authored-PR search | Not met yet |
 | Meaningful activities | 100 | Not verified | Open |
 
-No new authored PR was returned by the 29 December GitHub author search. The existing PyTorch #211332 branch was updated with four commits in response to automated review feedback. Eight substantive follow-ups/comments are verified today: the six previously recorded replies, two source-backed comments on Langfuse #23022, and a detailed follow-up on PyTorch #211332. The PyTorch follow-up is a PR comment, not a new PR. Do not count tracker maintenance, notification review, or activity from 28 December toward today's upstream contribution targets. The 100 meaningful-activity total remains unverified.
+No new authored PR was returned by the 29 December GitHub author search. The existing PyTorch #211332 branch was updated with four commits in response to automated review feedback. Nine substantive follow-ups/comments are verified today: the six previously recorded replies, two source-backed comments on Langfuse #23022, and a detailed follow-up on PyTorch #211332. The PyTorch follow-up is a PR comment, not a new PR. Do not count tracker maintenance, notification review, or activity from 28 December toward today's upstream contribution targets. The 100 meaningful-activity total remains unverified.
 
 ## Definitions
 
