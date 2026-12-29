@@ -97,3 +97,19 @@ The previous 3,567-line running ledger is preserved in Git history. View the pre
 - LangChain #42689 already has two competing closed PRs (#42690 and #42691), both blocked by the repository's issue-assignment policy; no replacement PR was opened.
 - Ray #69426 already has two open competing PRs (#69427 and #69473), and #69444 has an existing PR (#69451); no duplicate was opened.
 - Ray #69452 (large JSONL type-inference inconsistency) and #69414 (Decimal standard-deviation precision) remain possible research candidates. They need source-level reproduction and the appropriate Ray/PyArrow test environment before implementation; no issue claim or PR was created.
+
+
+## 29 December Ray #69414 investigation
+
+- Rechecked [Ray #69414](https://github.com/ray-project/ray/issues/69414) against current `master` and `releases/2.62.0`. GitHub search for open PRs matching the decimal/Std area returned no open PR; the related vectorization PR #68471 is already merged.
+- Confirmed the source defect in `python/ray/data/_internal/table_block.py`: `TableBlockAccessor.sum_of_squared_diffs_from_mean` accepts `mean` but calls the column accessor without forwarding it. `Std.aggregate_block` computes and passes a block mean, so Arrow Decimal columns recompute a scale-rounded mean instead.
+- Reproduced with the device's installed PyArrow: Decimal `[1, 2]` gives M2 `1.0` instead of `0.5` when the mean is dropped; forwarding `Decimal('1.5')` gives M2 `0.5`. For two blocks `[1, 2]` and `[3, 4]`, the current float-M2/Decimal-mean accumulator raises the reported `TypeError`; normalizing the stored means to float yields sample std `1.290994...`.
+- Found the existing test `test_decimal_pre_aggregates_on_python_engine` in `test_hash_shuffle_v2.py` explicitly expects the Decimal Std `TypeError`. A proper fix must change that expectation and add Dataset-level coverage, including one/two blocks and grouped/global aggregation. Decimal precision-38 behavior remains a separate edge case to investigate before implementation.
+- The device has PyArrow, pandas and pytest, but no installed `ray` package. The existing `ray-69428` checkout is on a separate branch; it was left untouched. No new clone, package install, source edit, commit or PR was made because the required Ray tests could not be run locally.
+- Ray's repository contribution policy requires relevant local tests and an explicit statement that AI assistance was used in an AI-assisted PR. No PR will be opened without meeting those requirements and reviewing the precision-38 edge case.
+
+## 29 December latest notification snapshot
+
+- The latest authenticated CLI snapshot contains six unread threads: PyTorch #211332 (self-comment notification), LlamaIndex discussion #25197, Microsoft Agent Framework discussion #10755, LangChain #42665, SpeechBrain #3174 and PyTorch #211249.
+- Re-fetched the full timelines for SpeechBrain #3174, PyTorch #211249 and LangChain #42665. The two discussion timelines could not be retrieved through the available GitHub interface in this pass, so their notifications were left unread. LangChain #42665 remains unassigned; no duplicate reply or PR was created.
+- PyTorch #211249 remains open but currently reports non-mergeable; its four hosted workflows are `action_required`. SpeechBrain #3174 remains open; its three hosted workflows are `action_required`. PyTorch #211332 remains open/mergeable; its four hosted workflows are `action_required`. None of these states is a CI pass or a human approval.
