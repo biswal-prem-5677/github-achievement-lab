@@ -8,7 +8,7 @@ This register tracks the highest-priority open items and their next action. Rech
 
 | Project | Item | State at last check | Next action / gate |
 |---|---|---|---|
-| PyTorch | [#211332](https://github.com/pytorch/pytorch/pull/211332) | Open, mergeable; corrected head `587f2e10c0c8a7871933361e5b701bff35eabe33). Local 10 focused cases and 16-test module pass. | Await hosted CI and human maintainer review. |
+| PyTorch | [#211332](https://github.com/pytorch/pytorch/pull/211332) | Open, mergeable; head `7bd2a26a1efa297fc1595e1af3a85e15b8673f6c`. `test_verification.py`: 16 passed; focused InputObserver regression: 1 passed (3 subcases). | Four hosted workflows `action_required`; full InputObserver module not run (pandas unavailable); await authorization and human review. |
 | PyTorch | [#211249](https://github.com/pytorch/pytorch/pull/211249) | Open; workflows `action_required`. | Maintainer authorization required; full tests were not run locally. |
 | SpeechBrain | [#3174](https://github.com/speechbrain/speechbrain/pull/3174) | Open; workflows `action_required`. | Maintainer authorization required. |
 | LangChain | [#42665](https://github.com/langchain-ai/langchain/issues/42665) | Open, unassigned. | Add NFC/NFD coverage for Japanese kana and accented Latin; wait for maintainer assignment before submission. |
@@ -85,5 +85,15 @@ No speculative duplicate PRs. Before opening new work, inspect the issue, existi
 ## 29 December additional upstream work
 
 - [Langfuse #23022](https://github.com/langfuse/langfuse/issues/23022): posted two evidence-backed comments identifying the `SHOW_NO_DATA` state-machine branch as the likely missing-recovery path and proposing transition-specific regression coverage.
-- [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332): pushed four follow-up commits to the existing fork branch, addressing documentation, parameter naming, exact assertions and allocation feedback; added a summary comment. Latest head `b3294bea456edaa7a204b2d7f0003d7a815d6c54`. Hosted checks still require approval.
+- [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332): pushed the fifth follow-up commit, `7bd2a26a1efa297fc1595e1af3a85e15b8673f6c`, extending the integer-overflow fix to `InputObserver.check_discrepancies` and adding three regression subcases (int8, uint8, adjacent int64 above 2^53). `test_verification.py`: 16 passed; focused InputObserver regression: 1 passed (3 subcases). Ruff checks and `git diff --check` passed. The full InputObserver module was not run because pandas is unavailable. Four hosted workflows remain `action_required`; maintainer authorization and human review are pending.
 - Attempted a review on SpeechBrain #3131 for invalid `max_chunk_size` inputs; GitHub integration returned 403, so no review was posted.
+
+
+## 29 December notification reconciliation — latest sweep
+
+- Re-fetched the authenticated GitHub notification feed. Five authored Agentest PR notifications (#1585, #1600, #1601, #1603, #1604) were confirmed merged; their merges were already included in the verified 44 authored-merged total. Agentest #1620 was an external merge and was excluded from authored totals.
+- Cleared those six resolved Agentest notification threads and the self-generated PyTorch #211332 comment notification after checking their full PR timelines. One unread thread remains: LangChain #42665, where maintainer assignment is still pending.
+- Corrected the malformed punctuation in the latest LangChain #42665 comment. No duplicate PR or repeated reply was created.
+- PyTorch #211332 now points to `7bd2a26a1efa297fc1595e1af3a85e15b8673f6c`; its four required hosted workflows are `action_required`, not failed. No human maintainer review is present.
+- Candidate screen: PyTorch #211556 duplicates #208949; LangChain #42689 has competing closed PRs #42690/#42691; Ray #69426 has competing open PRs #69427/#69473; Ray #69444 already has PR #69451. These were not duplicated.
+- Ray #69452 (JSONL schema inference) and #69414 (Decimal standard-deviation precision) are held for source-level reproduction and a suitable Ray/PyArrow test environment. No claim or PR was opened.
