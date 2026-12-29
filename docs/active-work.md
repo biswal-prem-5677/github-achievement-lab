@@ -80,3 +80,10 @@ No speculative duplicate PRs. Before opening new work, inspect the issue, existi
 - PyTorch #211177 and #211249, SpeechBrain #3174, and SGLang #61321 still need maintainer-side CI/review. SGLang #61321 currently reports non-mergeable.
 - Ray #69434 remains mergeable with no actionable automated review comment; maintainer CI-trigger confirmation remains pending.
 - IndicVoiceBench #46 awaits independent review after the domain-owner clarification. Other owner PRs and Forgehand PRs #24–#26 remain open; latest fetched timelines show no new human review.
+
+
+## 29 December additional upstream work
+
+- [Langfuse #23022](https://github.com/langfuse/langfuse/issues/23022): posted two evidence-backed comments identifying the `SHOW_NO_DATA` state-machine branch as the likely missing-recovery path and proposing transition-specific regression coverage.
+- [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332): pushed four follow-up commits to the existing fork branch, addressing documentation, parameter naming, exact assertions and allocation feedback; added a summary comment. Latest head `b3294bea456edaa7a204b2d7f0003d7a815d6c54`. Hosted checks still require approval.
+- Attempted a review on SpeechBrain #3131 for invalid `max_chunk_size` inputs; GitHub integration returned 403, so no review was posted.
