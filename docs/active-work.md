@@ -134,3 +134,9 @@ No speculative duplicate PRs. Before opening new work, inspect the issue, existi
 - Compared `stream_with_context` on current `main` with `3.1.3`. The current implementation enters the combined `AppContext` before yielding its setup sentinel; `3.1.3` captured the contexts first and pushed them only after the sentinel when the response stream was iterated. This supports the issue's reported failure when a view creates the wrapper and aborts before returning it.
 - Regression test design: reproduce the issue through `app.test_client().get('/')`; assert the 400 response, that teardown has already run, and that `has_request_context()` is false. Keep the existing successful streaming and session-preservation tests passing.
 - No code or PR yet. Local Flask/Werkzeug dependencies are absent, network clone is blocked, the user has no Flask fork, and the available GitHub integration cannot create forks or push to upstream. Do not create an untested PR. Next gate is an authorized fork plus a test-capable environment.
+
+
+## Pallets Flask #6208 — STOP: project AI policy
+
+- The Pallets LLM/AI policy explicitly states that AI-generated contributions are closed on sight and obfuscation may result in account blocking; it covers code, tests, PR text, comments, and other interactions. Source: https://palletsprojects.com/contributing/llm-ai
+- Before discovering this policy, a two-commit branch `fix-stream-with-context-aborted-view` was created in `biswal-prem-5677/flask` with a proposed lifecycle fix and regression test. No PR or issue comment was submitted and no tests were run. Do not submit, clean up, or reuse this AI-assisted branch for Pallets. Stop work on Flask #6208 and screen policies before any future code changes.
