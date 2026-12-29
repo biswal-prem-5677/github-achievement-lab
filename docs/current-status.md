@@ -58,6 +58,18 @@ Other open/draft PRs are listed in the [active-work register](active-work.md). T
 - [Notification reconciliation rules](notification-policy.md)
 - [Documentation structure](README.md)
 
+## 29 December notification reconciliation
+
+- Reviewed the GitHub notification inbox through the authenticated CLI; inspected discussion threads, replies, and both previously flagged failed workflow notifications.
+- Posted four substantive follow-ups: EdgarTools #2265 (paper acknowledgement; supplied ORCID as an acknowledgement/contributor identifier, explicitly not requesting authorship), LlamaIndex #24954 (gold-evidence relabeling after chunk splits), LangChain #42665 (NFC normalization regression), and DeepSeek Harness #16747 (fail-closed handling when tombstone storage is unavailable).
+- Confirmed DeepEval #3943: Toshikatsu credited **Priyabrata Biswal** in `DETAILS.md`, incorporated the suggested missing-verdict failure modes, and released the updated version. This is a project/spec credit, not paper authorship.
+- Confirmed replies from maintainers/authors on DeepSeek Harness #16748, Microsoft Agent Framework #10842, LlamaIndex #25033, OpenAI Evals #1874/#1673/#1879, DeepAgents #8900, Langfuse #22178, EdgarTools #2265, and DeepEval #4337. No additional response was warranted on each.
+- DeepSeek Harness #16766: our provider-capability/aborted-turn question remains awaiting the plugin author's response.
+- LangChain #42665 remains pending maintainer assignment; do not reopen or push the draft until assignment is visible.
+- SpeechBrain #3174 and PyTorch #211249 remain blocked on maintainer approval of fork-originated workflows. Preserve these as pending; do not claim CI passed.
+- Marked the unrelated DeepSeek Harness #16396 notification as read after review. Three notifications remain unread because they represent actionable/pending work: LangChain #42665, SpeechBrain #3174, and PyTorch #211249.
+- Secure GraphRAG CI failure notification was superseded by passing run #52347537755. The CodeQL failure was caused by default setup conflicting with advanced configuration; the conflicting workflow was removed.
+
 ## Historical record
 
 The previous 3,567-line running ledger is preserved in Git history. View the pre-restructure snapshot at [commit `42a04b2`](https://github.com/biswal-prem-5677/github-achievement-lab/blob/42a04b22da905fc03526a562f4ef23f01f55726b/CONTRIBUTION_STATUS.md). Do not use that historical snapshot as current status without reconciling it against GitHub.
