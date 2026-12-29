@@ -48,9 +48,24 @@ This register tracks the highest-priority open items and their next action. Rech
 
 - Author search `author:biswal-prem-5677 created:2026-12-29` returned no newly authored PRs.
 - The checked maintainer-gated PRs remain blocked on approval/CI/review; no duplicate comments or unauthorized workflow commands were sent.
-- The connected desktop had active AURA sessions, so it was not used for GitHub CLI work.
-- No GitHub notification-list or clear action is exposed by the connected GitHub toolset; notification cleanup remains outstanding.
+- The connected desktop's GitHub CLI was used read-only for inbox retrieval and for four targeted discussion/issue replies; no AURA sessions were touched.
+- Notification inbox reviewed. One unrelated unread notification (#16396) was marked read; three actionable/pending notifications remain unread: LangChain #42665, SpeechBrain #3174, and PyTorch #211249.
 
 ## Operating rule
 
 No speculative duplicate PRs. Before opening new work, inspect the issue, existing PRs, ownership/assignment, current base/head and CI. If a maintainer gate blocks progress, record the dependency and move to an independently actionable task.
+
+
+## 29 December notification follow-ups
+
+- [EdgarTools #2265](https://github.com/dgunning/edgartools/discussions/2265): replied to the paper acknowledgement, supplied ORCID, and clarified that the acknowledgement is not a request for authorship.
+- [LlamaIndex #24954](https://github.com/run-llama/llama_index/discussions/24954): answered how to reconcile gold evidence when one old chunk splits into multiple descendants.
+- [LangChain #42665](https://github.com/langchain-ai/langchain/issues/42665): acknowledged the NFC/NFD regression and committed to include canonical-normalization tests in the held draft; awaiting maintainer assignment.
+- [DeepSeek Harness #16747](https://github.com/deepseek-ai/deepseek-harness/discussions/16747): followed up on the fail-open risk when tombstone storage is unreadable; recommended explicit unavailable state and fail-closed retrieval/dispatch.
+- [DeepEval #3943](https://github.com/confident-ai/deepeval/discussions/3943): author confirmed name credit in `DETAILS.md`, implementation of the suggested missing-verdict taxonomy, and updated release.
+- [DeepSeek Harness #16748](https://github.com/deepseek-ai/deepseek-harness/discussions/16748): author confirmed the durable pause regression now preserves unrelated inbox messages; no further response needed.
+- [Microsoft Agent Framework #10842](https://github.com/microsoft/agent-framework/discussions/10842), [LlamaIndex #25033](https://github.com/run-llama/llama_index/discussions/25033), [OpenAI Evals #1874](https://github.com/openai/evals/discussions/1874), [DeepAgents #8900](https://github.com/langchain-ai/deepagents/discussions/8900), [OpenAI Evals #1673/#1879](https://github.com/openai/evals/discussions/1673): read latest author/contributor replies; no additional reply required.
+- [Langfuse #22178](https://github.com/orgs/langfuse/discussions/22178): author accepted the task-state/unknown/fallback recommendations for v0.2.
+- [DeepEval #4337](https://github.com/confident-ai/deepeval/discussions/4337): reviewed follow-up scorer findings; no further response required.
+- [DeepSeek Harness #16766](https://github.com/deepseek-ai/deepseek-harness/discussions/16766): our question about preserving native reasoning and limiting the guard to aborted turns remains pending.
+- [SpeechBrain #3174](https://github.com/speechbrain/speechbrain/pull/3174) and [PyTorch #211249](https://github.com/pytorch/pytorch/pull/211249): no new human review; required hosted workflows remain `action_required`.
