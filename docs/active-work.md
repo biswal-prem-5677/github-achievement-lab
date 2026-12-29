@@ -72,3 +72,11 @@ No speculative duplicate PRs. Before opening new work, inspect the issue, existi
 
 
 - [DeepSeek Harness #16629](https://github.com/deepseek-ai/deepseek-harness/discussions/16629#discussioncomment-20857260): replied to the author's new task-boundary question. Recommended explicit request/task/permanent scopes, stable task IDs across compactions and restarts, explicit completion/cancellation, and no expiry inferred from idle time or compaction.
+
+## 29 December open-PR audit
+
+- Rechecked all 13 open authored PRs; no new authored PR today.
+- PyTorch #211332 is still open/mergeable. Automated review observations are advisory and need deliberate assessment; no new maintainer review was found.
+- PyTorch #211177 and #211249, SpeechBrain #3174, and SGLang #61321 still need maintainer-side CI/review. SGLang #61321 currently reports non-mergeable.
+- Ray #69434 remains mergeable with no actionable automated review comment; maintainer CI-trigger confirmation remains pending.
+- IndicVoiceBench #46 awaits independent review after the domain-owner clarification. Other owner PRs and Forgehand PRs #24–#26 remain open; latest fetched timelines show no new human review.
