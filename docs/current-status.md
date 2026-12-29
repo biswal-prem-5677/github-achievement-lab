@@ -7,7 +7,7 @@ This file is an index, not a running diary. The concise status below is authorit
 ## Snapshot
 
 - Authored merged PRs: **44**
-- Authored open PRs: **13**
+- Authored open PRs: **12**
 - 29 December sprint: target remains 25 substantive PRs, 50 substantive discussion replies, and 100 meaningful activities.
 - Verified new PRs opened on 29 December in the connected GitHub search: **0**.
 - Verified substantive discussion replies/comments on 29 December: **9**. New authored PRs: **0**. Meaningful-activity count remains unverified; do not infer it from notifications or previous-day totals.
@@ -128,3 +128,5 @@ The previous 3,567-line running ledger is preserved in Git history. View the pre
 - Rechecked Aegis Stack issue #2551 (distinct no-Message-ID email identity regression). The issue is open, unassigned, and no matching PR was found. Read the repository's CONTRIBUTING.md and the exact source/test files. The project requires an explicit claim comment before work and a generated-app test run. No claim or source edit was made because a suitable local checkout/test environment is not currently available; do not count it as a PR or activity.
 - The Ray Decimal Std investigation remains research-only: no validated precision-38 implementation and no source PR.
 - No maintainer-only CI command was retried, no speculative discussion reply was posted, and no AURA desktop session was touched.
+
+- The current open-PR search returns 12 authored open PRs. Freelancer Escrow #4 is now closed unmerged (still draft); #5 remains open draft.
