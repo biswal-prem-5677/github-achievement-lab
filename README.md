@@ -24,7 +24,6 @@ Counts are based on live GitHub pull-request search for `author:biswal-prem-5677
 - **Secure GraphRAG:** latest CI Quality Gate run #37 failed only in `live-stack-integration` because the configured Neo4j endpoint rejected authentication; the Redis integration test passed. Frontend build, lint, security scan, three Python test jobs, and verifier quality gate succeeded. CodeQL run #10 failed on the earlier commit `91e5047`; its analysis result must not be treated as a current-head result.
 - **Waiting on maintainers:** SpeechBrain #3174 and PyTorch #211249 have fork-originated workflows awaiting approval. PyTorch #211177 remains a draft pending runtime/CI validation. Ray #69434 remains open.
 
-
 ## Recent discussion follow-ups — 29 December 2026
 
 - **Langfuse #22178:** the discussion author responded to the task-state proposal. The latest design separates progressing / stalled / unknown state, treats missing telemetry as unknown, uses entity/commitment novelty only as a confidence-limited fallback, and reserves stopping for structured no-progress evidence or hard budgets. A v0.2 implementation and evaluation results remain a follow-up, not completed work.
@@ -32,10 +31,22 @@ Counts are based on live GitHub pull-request search for `author:biswal-prem-5677
 - **DeepAgents #8900:** the author added a client-recreation test on v0.4.0 Stable. It does not establish service-restart equivalence. A fixed-filename / changed-content reread check was suggested and remains unverified.
 - **vLLM #15670:** the discussion author closed the old thread as resolved; no replacement work is needed there.
 - **LangChain #42665:** remains open and unassigned. A new NFC/NFD equivalence regression for Japanese kana and accented Latin was raised; keep the fork draft unsubmitted until a maintainer assignment is visible.
-
 - **SGLang #62105:** remains open. The issue owner independently reproduced the missing-index-0-payload case and agreed the streaming response should preserve the buffered index-0 contract. The user's proposed scope and regression matrix are recorded on the issue; no PR or resolution is claimed.
 - **EdgarTools #2265:** the discussion author reports incorporating the review into FinAudit-Benchmark v0.9.1, adding filing-level XBRL and empty-control ablations, and acknowledging both reviewers by name in the paper. These are the author's reported results, not independently rerun here.
 - **DeepSeek Harness #16747:** the author clarified that the public default branch and v1.1.4 correspond to commit `1be9375`; no separate branch/commit link was supplied for the later implementation mentioned in the thread, so the stale-callback behavior remains unverified.
+- **DeepSeek Harness #16748:** the discussion author reports that the proposed durable pause now preserves unrelated inbox messages and has a regression assertion for that behavior. A formal PR has not been opened; implementation state remains on the author's branch.
+- **DeepSeek Harness #16754:** the author identified stale custom preset entries as the root cause of garbled sidebar titles and reported a working configuration fix. The earlier cache/index hypotheses were not the root cause.
+- **Microsoft Agent Framework #10842:** a follow-up clarified that retry attempts must remain separately traceable and evidence must be attached to the accepted attempt, not pooled across retries.
+- **LlamaIndex #25033:** a new negative control swaps values between rows while preserving the retrieved string set, checking cell-level attribution rather than bag-of-markers presence.
+- **OpenAI Evals #1874:** a numeric-format control distinguishes JSON integers from decimal/exponent spellings, alongside separate answer and evidence checks.
+
+## Contribution and notification reconciliation — 29 December 2026
+
+- **Agentest #1479, #1541, #1558 and #1562:** all four authored PRs are verified merged. Maintainer comments confirm the merge; #1541 and #1558 had green hosted workflows on the exact reported heads, and #1562 had green CI and verdict-diff including Windows validation.
+- **Open WebUI #37179:** automatically closed by repository policy checks. The bot cited missing CLA text, incorrect base branch (`main` instead of `dev`), and missing maintainer-invitation/localization eligibility confirmation. The bot explicitly stated that it was not a maintainer invitation. Leave closed; do not reopen or create a replacement without satisfying the policy and having the required authorization.
+- **PyTorch #211249:** remains draft. Four workflows are `action_required`; no repository-level CI pass is claimed. Full local module validation is still outstanding.
+- **Gmail:** the unread GitHub-notification query currently estimates 201 threads and returns a continuation token. Selected new substantive threads were fetched in full, but the full unread set has not been exhausted. The GitHub unread-inbox listing operation is unavailable through the connected integration.
+- **GitHub security:** an email reported creation of a fine-grained personal access token named `dinvela` on 26 December. Whether the user recognizes this token has not been established. Review the token and security log before treating this event as benign.
 
 ## Documentation map
 
