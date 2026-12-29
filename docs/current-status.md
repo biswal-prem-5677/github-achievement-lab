@@ -58,6 +58,15 @@ Other open/draft PRs are listed in the [active-work register](active-work.md). T
 - [Notification reconciliation rules](notification-policy.md)
 - [Documentation structure](README.md)
 
+## 29 December open-PR audit
+
+- Rechecked all 13 currently open authored PRs. No new authored PR was created on 29 December.
+- [PyTorch #211332](https://github.com/pytorch/pytorch/pull/211332) remains open and mergeable. Automated review comments contain non-blocking style/test/performance suggestions; no maintainer review or new CI result was found in the latest timeline. Do not treat bot advisories as resolved without checking each item.
+- [PyTorch #211177](https://github.com/pytorch/pytorch/pull/211177), [#211249](https://github.com/pytorch/pytorch/pull/211249), [SpeechBrain #3174](https://github.com/speechbrain/speechbrain/pull/3174), and [SGLang #61321](https://github.com/sgl-project/sglang/pull/61321) remain blocked or awaiting maintainer-side CI/review; SGLang currently reports non-mergeable.
+- [Ray #69434](https://github.com/ray-project/ray/pull/69434) remains mergeable; automated review reported no actionable code comments, and maintainer confirmation of CI trigger is still pending.
+- [IndicVoiceBench #46](https://github.com/biswal-prem-5677/indicvoicebench/pull/46) remains awaiting independent review after domain-owner clarification. #24 and the two Freelancer Escrow security PRs remain open/mergeable without new human review in the latest fetched timelines.
+- [Forgehand #24–#26](https://github.com/BehaviorForge/forgehand/pulls) remain open/mergeable; latest fetched timelines show no new maintainer feedback, and earlier environment protection/quota blockers remain the relevant dependencies.
+
 ## 29 December notification reconciliation
 
 - Reviewed the GitHub notification inbox through the authenticated CLI; inspected discussion threads, replies, and both previously flagged failed workflow notifications.
