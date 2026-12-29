@@ -26,6 +26,7 @@ Counts are based on live GitHub pull-request search for `author:biswal-prem-5677
 - **Freelancer Escrow DApp #5:** open draft. Real upload and wallet-flow tests, server-side user authentication, dependency remediation and durable rate limiting remain outstanding. Do not promote or deploy to production.
 - **Agentest #1612:** maintainer approved an opt-in verification check proposal; the required attributes and evidence contract are defined, but implementation has not started in this run.
 - **Agentest #1659:** detailed packaging/catalog-discovery issue with a reproducible target-directory install failure. The maintainer invited regression coverage and promised personal review; no patch was created in this run.
+- **Agentest #1602 (incoming community PR):** remains a draft. The maintainer asked the contributor to wait for registry PRs #432 and #433, then merge `main` and run the two named registry/failure-lab tests before requesting review. The contributor acknowledged; this is not authored work and requires no user-side branch action.
 
 ## Recent discussion follow-ups — 29 December 2026
 
@@ -45,7 +46,7 @@ Counts are based on live GitHub pull-request search for `author:biswal-prem-5677
 - **DeepSeek Harness #16750:** source review found the Linux window-manager close path exits the app while the title-bar dismiss path hides/minimizes it. Another participant independently reported the same behavior; no local Wayland reproduction is claimed.
 - **DeepSeek Harness #16761:** the author reports no lag around 43% context, progressive lag around 50–80%, and no automatic compression at 80%. Process uptime and context pressure remain confounded; a controlled capture is still pending.
 - **LlamaIndex #25197 / Diting:** the maintainer reports four fixes landed on main at 0b5ab9ae with CI green and invited a small deterministic test contribution for citation survival and table-header coverage. No PR has been opened from this invitation.
-- **Microsoft Agent Framework #10755:** the user agreed to a fictional delivery-receipt test with TimeLayer-OS. The proposed pair uses identical Q-042.pdf metadata and filenames but changes quantity 12 to 21; the signed receipt is still pending from the collaborator. No fixture has been shared and no test result is claimed.
+- **Microsoft Agent Framework #10755:** the user verified the two fictional Q-042.pdf candidates have the same filename, size (2,336 bytes), title, creation/modification dates and PDF document IDs; only quantity 12 vs 21 differs. The signed receipt is still pending. The user will compare receipt-only and receipt-plus-original-PDF setups with identical prompts/tools, scoring prior delivery, receipt match and zero resends separately. No Q-042 experiment has run.
 
 
 ## Contribution and notification reconciliation — 29 December 2026
