@@ -9,8 +9,8 @@ This register tracks the highest-priority open items and their next action. Rech
 | Project | Item | State at last check | Next action / gate |
 |---|---|---|---|
 | PyTorch | [#211332](https://github.com/pytorch/pytorch/pull/211332) | Open, mergeable; head `7bd2a26a1efa297fc1595e1af3a85e15b8673f6c`. `test_verification.py`: 16 passed; focused InputObserver regression: 1 passed (3 subcases). | Four hosted workflows `action_required`; full InputObserver module not run (pandas unavailable); await authorization and human review. |
-| PyTorch | [#211249](https://github.com/pytorch/pytorch/pull/211249) | Open; workflows `action_required`. | Maintainer authorization required; full tests were not run locally. |
-| SpeechBrain | [#3174](https://github.com/speechbrain/speechbrain/pull/3174) | Open; workflows `action_required`. | Maintainer authorization required. |
+| PyTorch | [#211249](https://github.com/pytorch/pytorch/pull/211249) | Open, currently non-mergeable; four hosted workflows `action_required`. | Resolve mergeability and await maintainer authorization; full tests were not run locally. |
+| SpeechBrain | [#3174](https://github.com/speechbrain/speechbrain/pull/3174) | Open; three hosted workflows `action_required`. | Maintainer authorization required. |
 | LangChain | [#42665](https://github.com/langchain-ai/langchain/issues/42665) | Open, unassigned. | Add NFC/NFD coverage for Japanese kana and accented Latin; wait for maintainer assignment before submission. |
 | SGLang | [#61321](https://github.com/sgl-project/sglang/pull/61321) | Open; focused CI rerun needs maintainer action. | Wait for authorized rerun; don't infer tests passed. |
 | Ray | [#69434](https://github.com/ray-project/ray/pull/69434) | Open; review/CI trigger confirmation pending. | Await maintainer response. |
@@ -97,3 +97,12 @@ No speculative duplicate PRs. Before opening new work, inspect the issue, existi
 - PyTorch #211332 now points to `7bd2a26a1efa297fc1595e1af3a85e15b8673f6c`; its four required hosted workflows are `action_required`, not failed. No human maintainer review is present.
 - Candidate screen: PyTorch #211556 duplicates #208949; LangChain #42689 has competing closed PRs #42690/#42691; Ray #69426 has competing open PRs #69427/#69473; Ray #69444 already has PR #69451. These were not duplicated.
 - Ray #69452 (JSONL schema inference) and #69414 (Decimal standard-deviation precision) are held for source-level reproduction and a suitable Ray/PyArrow test environment. No claim or PR was opened.
+
+
+### Ray #69414 — source-level reproduction
+
+- [Issue #69414](https://github.com/ray-project/ray/issues/69414) has no matching open PR in the current search.
+- Root cause confirmed: `TableBlockAccessor.sum_of_squared_diffs_from_mean` drops the supplied mean; Decimal Std also mixes float M2 values with Decimal means during combine.
+- PyArrow-only reproduction confirms both the single-block precision error and the multi-block TypeError. A candidate fix needs to forward the mean and normalize the Decimal mean in the Std accumulator, with Dataset-level regression coverage. Decimal precision-38 behavior still needs separate analysis.
+- No code change or PR was made: the device lacks the Ray package needed to run the relevant Ray tests. Existing `ray-69428` worktree was not touched.
+- Next gate: use a suitable existing Ray development environment, read the precise decimal-precision behavior, then implement and run `test_hash_shuffle_v2.py` plus Dataset aggregation tests. Follow Ray's contribution policy, including its required AI-assistance disclosure.
