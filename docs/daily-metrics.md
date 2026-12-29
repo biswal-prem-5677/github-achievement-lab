@@ -6,11 +6,11 @@
 
 | Measure | Target | Verified result | Status |
 |---|---:|---:|---|
-| Substantive discussion replies/comments | 50 | Not verified | Open |
+| Substantive discussion replies/comments | 50 | 4 substantive follow-ups posted today | In progress |
 | Substantive PRs opened | 25 | 0 returned by today's authored-PR search | Not met yet |
 | Meaningful activities | 100 | Not verified | Open |
 
-No new authored PR was returned by the 29 December GitHub author search. Do not count tracker maintenance, repeated comments, notifications, or activity from 28 December toward today's upstream contribution targets.
+No new authored PR was returned by the 29 December GitHub author search. Four substantive follow-ups were posted today in EdgarTools #2265, LlamaIndex #24954, LangChain #42665, and DeepSeek Harness #16747. Do not count tracker maintenance, notification review, or activity from 28 December toward today's upstream contribution targets. The 100 meaningful-activity total remains unverified.
 
 ## Definitions
 
