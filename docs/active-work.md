@@ -127,3 +127,10 @@ No speculative duplicate PRs. Before opening new work, inspect the issue, existi
 - Excluded candidate issues when a competing PR already existed, an author had declared intent to implement, an issue was assigned, or the repository's contribution policy required maintainer approval / restricted external PRs.
 - Next candidate for independent investigation: [pallets/flask#6208](https://github.com/pallets/flask/issues/6208). No assignee, issue comments, or matching PR were found at the time of the check. It concerns a possible context leak when a view creates a `stream_with_context` generator and subsequently raises. Before coding, confirm the lifecycle behavior and design a regression test; this is not yet claimed or implemented.
 - No GitHub mutation was made in this sweep. Existing PRs were left untouched.
+
+
+## Flask #6208 — lifecycle analysis and execution gate (29 December)
+
+- Compared `stream_with_context` on current `main` with `3.1.3`. The current implementation enters the combined `AppContext` before yielding its setup sentinel; `3.1.3` captured the contexts first and pushed them only after the sentinel when the response stream was iterated. This supports the issue's reported failure when a view creates the wrapper and aborts before returning it.
+- Regression test design: reproduce the issue through `app.test_client().get('/')`; assert the 400 response, that teardown has already run, and that `has_request_context()` is false. Keep the existing successful streaming and session-preservation tests passing.
+- No code or PR yet. Local Flask/Werkzeug dependencies are absent, network clone is blocked, the user has no Flask fork, and the available GitHub integration cannot create forks or push to upstream. Do not create an untested PR. Next gate is an authorized fork plus a test-capable environment.
