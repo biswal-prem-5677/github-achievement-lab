@@ -147,3 +147,10 @@ The previous 3,567-line running ledger is preserved in Git history. View the pre
 - Existing `TestStreaming` coverage verifies successful iteration and closure, but does not cover a view that creates a wrapped stream and then aborts. Proposed regression: perform the reported `test_client().get()` scenario, assert the 400 response, assert request teardown has run before returning, and assert `has_request_context()` is false; retain existing streaming/session tests as compatibility coverage.
 - No code edit or PR was made. The connected execution environment lacks Flask and Werkzeug, outbound GitHub clone/network access is unavailable, and no `biswal-prem-5677/flask` fork exists. The GitHub integration has no fork-creation action, and upstream branch writes are not authorized. Do not submit an untested or unauthorized PR.
 - Next gate: create/authorize a fork and provide a test-capable checkout (or restore an approved development environment), then implement the lifecycle change and run the focused streaming tests plus the full relevant test module. The daily 25-PR target is not complete.
+
+
+## 29 December Pallets Flask policy stop — 13:42 Asia/Kolkata
+
+- Confirmed the Pallets LLM/AI policy at https://palletsprojects.com/contributing/llm-ai and the contributor quick reference: AI-generated PRs are closed on sight, and attempts to obfuscate AI involvement can result in account blocking. The policy applies to code, tests, PR descriptions, comments, and all other project interactions.
+- A two-commit investigation branch, `fix-stream-with-context-aborted-view`, was created in the user's existing `biswal-prem-5677/flask` fork before the policy was discovered. It contains a proposed `stream_with_context` lifecycle change and regression test. No PR was opened, no issue comment was posted, and no CI claim was made. Do not submit, clean up, or reuse this AI-assisted work for Pallets; leave it unsubmitted and stop all interactions on this issue.
+- This contribution is disqualified by project policy despite the plausible technical diagnosis. Future candidates must be screened for project AI policies before any source writes.
