@@ -1,16 +1,16 @@
 # Daily Contribution Metrics
 
-**Snapshot date:** 28 December 2026
+**Snapshot date:** 29 December 2026
 
-## Target dashboard
+## Target dashboard — 29 December
 
 | Measure | Target | Verified result | Status |
 |---|---:|---:|---|
-| Substantive discussion replies/comments | 50 | 63 | Exceeded |
-| Substantive PRs opened | 25 | 23 | 2 short |
-| Meaningful activities | 100 | 100 | Complete (user-confirmed) |
+| Substantive discussion replies/comments | 50 | Not verified | Open |
+| Substantive PRs opened | 25 | 0 returned by today's authored-PR search | Not met yet |
+| Meaningful activities | 100 | Not verified | Open |
 
-PR breakdown: 20 merged, one open (PyTorch #211332), and two closed without merge (#1568 and #1597). Incoming community PRs and duplicates are excluded from authored totals.
+No new authored PR was returned by the 29 December GitHub author search. Do not count tracker maintenance, repeated comments, notifications, or activity from 28 December toward today's upstream contribution targets.
 
 ## Definitions
 
@@ -22,7 +22,7 @@ PR breakdown: 20 merged, one open (PyTorch #211332), and two closed without merg
 
 ## Portfolio snapshot
 
-At the last recorded GitHub author search on 28 December:
+At the latest reconciled GitHub author search on 29 December:
 - 44 authored merged PRs.
 - 13 authored open PRs.
 - 13 authored PRs closed without merge in the historical search snapshot.
