@@ -65,6 +65,7 @@ Other open/draft PRs are listed in the [active-work register](active-work.md). T
 - Confirmed DeepEval #3943: Toshikatsu credited **Priyabrata Biswal** in `DETAILS.md`, incorporated the suggested missing-verdict failure modes, and released the updated version. This is a project/spec credit, not paper authorship.
 - Confirmed replies from maintainers/authors on DeepSeek Harness #16748, Microsoft Agent Framework #10842, LlamaIndex #25033, OpenAI Evals #1874/#1673/#1879, DeepAgents #8900, Langfuse #22178, EdgarTools #2265, and DeepEval #4337. No additional response was warranted on each.
 - DeepSeek Harness #16766: our provider-capability/aborted-turn question remains awaiting the plugin author's response.
+- DeepSeek Harness #16629: responded to the author's reproduced exception/retraction state bugs and task-boundary question. Recommended explicit request/task/permanent scopes, stable task IDs across compactions and session restarts, explicit terminal events, and clarification rather than inferring task completion from idle/compaction.
 - LangChain #42665 remains pending maintainer assignment; do not reopen or push the draft until assignment is visible.
 - SpeechBrain #3174 and PyTorch #211249 remain blocked on maintainer approval of fork-originated workflows. Preserve these as pending; do not claim CI passed.
 - Marked the unrelated DeepSeek Harness #16396 notification as read after review. Three notifications remain unread because they represent actionable/pending work: LangChain #42665, SpeechBrain #3174, and PyTorch #211249.
