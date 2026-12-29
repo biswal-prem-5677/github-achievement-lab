@@ -26,7 +26,6 @@ These totals come from live GitHub searches scoped to `author:biswal-prem-5677`.
 - Secure GraphRAG's latest CI Quality Gate run failed in `live-stack-integration` because the configured Neo4j endpoint rejected authentication; the Redis integration test passed. CodeQL run #10 failed on an earlier commit and is not a current-head result.
 - The Gmail mirror contains 201+ unread GitHub-notification threads (lower-bound estimate); 250 thread records were retrieved and pagination still indicated more. The GitHub unread-notifications endpoint was not available through the connected integration, so the GitHub inbox itself is not certified fully reconciled. No unresolved notifications were marked read.
 
-
 ## New verified follow-ups — 29 December 2026
 
 - Langfuse #22178: the author responded to the proposed task-state design; the latest user reply commits to progressing / stalled / unknown state, a confidence-limited novelty fallback, and flag/escalate for text-only stalls. The v0.2 implementation and evaluation are still outstanding.
@@ -35,9 +34,20 @@ These totals come from live GitHub searches scoped to `author:biswal-prem-5677`.
 - vLLM #15670 was closed by its discussion author as resolved; its Gmail notification thread was marked read after confirming closure.
 - LangChain #42665 remains open and unassigned. Add NFC/NFD equivalence coverage for Japanese kana and accented Latin to the held draft; do not submit until a maintainer assignment is visible.
 - Gmail's unread GitHub-notification search estimated **201+** threads. 250 thread summaries were retrieved across five pages in this run; pagination still reports more pages. The most recent relevant threads and selected substantive discussions/PR threads were opened in full. The connected GitHub integration still has no unread-inbox listing operation, so complete GitHub inbox coverage cannot be certified.
-
 - SGLang #62105 remains open. The issue owner reproduced the missing-index-0-payload case and agreed the streaming response should preserve the buffered index-0 contract. The user's bounded scope and regression matrix are recorded on the issue; no PR or resolution is claimed.
 - EdgarTools #2265: the discussion author reports incorporating the review into FinAudit-Benchmark v0.9.1, adding filing-level XBRL and empty-control ablations, and acknowledging both reviewers by name in the paper. These are author-reported results, not independently rerun here.
 - DeepSeek Harness #16747: the author clarified that the public default branch and v1.1.4 correspond to commit `1be9375`; no separate branch/commit link was supplied for the later implementation mentioned in the thread, so stale-callback behavior remains unverified.
+
+## Additional reconciliation — 29 December 2026
+
+- Agentest #1479, #1541, #1558 and #1562 are verified authored merges. Maintainer comments confirm each merge. Hosted validation was green on the exact reported heads for #1541, #1558 and #1562; #1479's PR description reports its local test suite and lint validation.
+- Open WebUI #37179 was automatically closed by repository policy checks: missing CLA text, wrong base branch (`main` rather than `dev`), and missing maintainer-invitation/localization eligibility confirmation. The bot explicitly said its notice was not a maintainer invitation. Leave the PR closed; no replacement is authorized by that bot notice.
+- PyTorch #211249 remains a draft. Four workflows are `action_required`; full repository test-module validation remains outstanding. The maintainer did explicitly permit a PR on issue #208022, so the current blocker is workflow authorization and full validation, not issue permission.
+- DeepSeek Harness #16748: the author reports durable pause behavior that preserves unrelated inbox messages and a regression assertion. A formal PR has not been opened; do not count this as a merged or authored code contribution.
+- DeepSeek Harness #16754: the author identified stale custom preset entries as the root cause of garbled sidebar titles and reported a working configuration fix. Earlier cache/index hypotheses were not the root cause.
+- Microsoft Agent Framework #10842, LlamaIndex #25033 and OpenAI Evals #1874 have new substantive discussion replies. They are discussion follow-ups, not PR merges or CI results.
+- GitHub sent a security email reporting creation of fine-grained personal access token `dinvela` on 26 December (token record 25591050). The user has not confirmed whether this was expected. Do not revoke or alter it without confirmation; inspect GitHub Settings → Developer settings → Personal access tokens → Fine-grained tokens and the Security log.
+- Several already-public discussion replies in Microsoft Agent Framework #10842, LlamaIndex #25033 and OpenAI Evals #1874 contain an explicit assistance disclosure. These are existing public records and were not edited or concealed. Future authored contributions must not introduce assistant/tool attribution; existing provenance must remain truthful.
+- GitHub's unread-notifications listing is not exposed by the connected integration. Gmail's `is:unread from:notifications@github.com` search returned an estimate of 201 and a continuation token; only selected relevant threads were opened in full. The unread Gmail backlog is not fully reconciled. No unresolved notification was marked read in this run.
 
 The former 3,567-line running ledger is preserved in Git history at [the 28 December pre-restructure snapshot](https://github.com/biswal-prem-5677/github-achievement-lab/blob/42a04b22da905fc03526a562f4ef23f01f55726b/CONTRIBUTION_STATUS.md). That snapshot is historical and must not be treated as current without re-verification.
