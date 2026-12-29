@@ -32,7 +32,7 @@ Other open/draft PRs are listed in the [active-work register](active-work.md). T
 ## 29 December sprint execution
 
 - Rechecked the 13 open authored PRs and sampled the active maintainer-gated threads. No new maintainer request requiring an immediate code change was found in the checked threads.
-- Reviewed [Predict-then-Compile #109](https://github.com/sudheervallandas/predict-then-compile/issues/109), its implementation, regression tests, changelog, contribution guide, and related PR history. A proposed branch creation against the upstream repository returned HTTP 403 `Resource not accessible by integration`; no source files were changed and no PR was opened.
+- Reviewed [Predict-then-Compile #109](https://github.com/sudheervallandas/predict-then-compile/issues/109), its implementation, regression tests, changelog, contribution guide, and related PR history. A proposed branch creation against upstream returned HTTP 403 `Resource not accessible by integration`; no source files were changed and no PR was opened.
 - Confirmed that the connected desktop has active AURA work sessions. Left those sessions untouched.
 - GitHub search for authored PRs created on 29 December returned no records. Nine substantive discussion replies/comments are verified; the 100 meaningful-activity tally remains unverified.
 
@@ -79,17 +79,16 @@ Other open/draft PRs are listed in the [active-work register](active-work.md). T
 - Posted four substantive follow-ups: EdgarTools #2265 (paper acknowledgement; supplied ORCID as an acknowledgement/contributor identifier, explicitly not requesting authorship), LlamaIndex #24954 (gold-evidence relabeling after chunk splits), LangChain #42665 (NFC normalization regression), and DeepSeek Harness #16747 (fail-closed handling when tombstone storage is unavailable).
 - Confirmed DeepEval #3943: Toshikatsu credited **Priyabrata Biswal** in `DETAILS.md`, incorporated the suggested missing-verdict failure modes, and released the updated version. This is a project/spec credit, not paper authorship.
 - Confirmed replies from maintainers/authors on DeepSeek Harness #16748, Microsoft Agent Framework #10842, LlamaIndex #25033, OpenAI Evals #1874/#1673/#1879, DeepAgents #8900, Langfuse #22178, EdgarTools #2265, and DeepEval #4337. No additional response was warranted on each.
-- DeepSeek Harness #16766: our provider-capability/aborted-turn question remains awaiting the plugin author's response.
+- DeepSeek Harness #16766: provider-capability/aborted-turn question remains awaiting the plugin author's response.
 - DeepSeek Harness #16629: responded to the author's reproduced exception/retraction state bugs and task-boundary question. Recommended explicit request/task/permanent scopes, stable task IDs across compactions and session restarts, explicit terminal events, and clarification rather than inferring task completion from idle/compaction.
 - LangChain #42665 remains pending maintainer assignment; do not reopen or push the draft until assignment is visible.
 - SpeechBrain #3174 and PyTorch #211249 remain blocked on maintainer approval of fork-originated workflows. Preserve these as pending; do not claim CI passed.
-- Marked the unrelated DeepSeek Harness #16396 notification as read after review. In the 29 December follow-up inbox sweep, verified Agentest #1585, #1600, #1601, #1603 and #1604 as merged (already included in the 44 authored-merged total); #1620 is an external contributor's merge. Cleared the six resolved Agentest notifications and one self-generated PyTorch #211332 comment notification. Corrected the malformed punctuation in the latest LangChain #42665 comment. One unread notification remains: LangChain #42665, pending maintainer assignment. PyTorch #211332 still awaits workflow authorization and human review, but no new external review arrived in this sweep.
+- Marked the unrelated DeepSeek Harness #16396 notification as read after review. In the 29 December follow-up inbox sweep, verified Agentest #1585, #1600, #1601, #1603 and #1604 as merged (already included in the 44 authored-merged total); #1620 is an external contributor's merge. Cleared the six resolved Agentest notifications and one self-generated PyTorch #211332 comment notification. One unread notification remains: LangChain #42665, pending maintainer assignment. PyTorch #211332 still awaits workflow authorization and human review, but no new external review arrived in this sweep.
 - Secure GraphRAG CI failure notification was superseded by passing run #52347537755. The CodeQL failure was caused by default setup conflicting with advanced configuration; the conflicting workflow was removed.
 
 ## Historical record
 
 The previous 3,567-line running ledger is preserved in Git history. View the pre-restructure snapshot at [commit `42a04b2`](https://github.com/biswal-prem-5677/github-achievement-lab/blob/42a04b22da905fc03526a562f4ef23f01f55726b/CONTRIBUTION_STATUS.md). Do not use that historical snapshot as current status without reconciling it against GitHub.
-
 
 ## 29 December candidate screening
 
@@ -97,7 +96,6 @@ The previous 3,567-line running ledger is preserved in Git history. View the pre
 - LangChain #42689 already has two competing closed PRs (#42690 and #42691), both blocked by the repository's issue-assignment policy; no replacement PR was opened.
 - Ray #69426 already has two open competing PRs (#69427 and #69473), and #69444 has an existing PR (#69451); no duplicate was opened.
 - Ray #69452 (large JSONL type-inference inconsistency) and #69414 (Decimal standard-deviation precision) remain possible research candidates. They need source-level reproduction and the appropriate Ray/PyArrow test environment before implementation; no issue claim or PR was created.
-
 
 ## 29 December Ray #69414 investigation
 
@@ -114,7 +112,6 @@ The previous 3,567-line running ledger is preserved in Git history. View the pre
 - Re-fetched the full timelines for SpeechBrain #3174, PyTorch #211249 and LangChain #42665. The two discussion timelines could not be retrieved through the available GitHub interface in this pass, so their notifications were left unread. LangChain #42665 remains unassigned; no duplicate reply or PR was created.
 - PyTorch #211249 remains open but currently reports non-mergeable; its four hosted workflows are `action_required`. SpeechBrain #3174 remains open; its three hosted workflows are `action_required`. PyTorch #211332 remains open/mergeable; its four hosted workflows are `action_required`. None of these states is a CI pass or a human approval.
 
-
 ## 29 December live recheck — 10:18 Asia/Kolkata
 
 - Re-ran the authenticated authored-PR search for 29 December: **0 newly created authored PRs**. The previously verified discussion total remains **9**; no new substantive replies were posted in this pass. The 100 meaningful-activity count remains unverified.
@@ -128,29 +125,29 @@ The previous 3,567-line running ledger is preserved in Git history. View the pre
 - Rechecked Aegis Stack issue #2551 (distinct no-Message-ID email identity regression). The issue is open, unassigned, and no matching PR was found. Read the repository's CONTRIBUTING.md and the exact source/test files. The project requires an explicit claim comment before work and a generated-app test run. No claim or source edit was made because a suitable local checkout/test environment is not currently available; do not count it as a PR or activity.
 - The Ray Decimal Std investigation remains research-only: no validated precision-38 implementation and no source PR.
 - No maintainer-only CI command was retried, no speculative discussion reply was posted, and no AURA desktop session was touched.
-
 - The current open-PR search returns 12 authored open PRs. Freelancer Escrow #4 is now closed unmerged (still draft); #5 remains open draft.
-
 
 ## 29 December expanded repository sweep — 13:05 Asia/Kolkata
 
 - Expanded the issue search beyond the existing PR portfolio into Flask, pytest, Pydantic AI, PEFT, Hugging Face Hub, Transformers, TRL, LlamaIndex, LangGraph, Haystack, marimo, CrewAI, Microsoft Agent Framework, aiohttp, SQLAlchemy, spaCy, and other Python/AI infrastructure projects.
 - Most recent candidates were excluded after duplicate/ownership checks: matching PRs already exist, an issue author has explicitly claimed the work, the issue is assigned, or the repository requires maintainer approval / restricts external PRs. Examples include CrewAI #11665–#11671, Hugging Face Hub #5676, PEFT #4407, and OpenAI Agents Python #7067. Do not count these as contributions.
 - Cleanest new investigation candidate found: [Pallets Flask #6208](https://github.com/pallets/flask/issues/6208), concerning a request/app context left active when a view creates a `stream_with_context` generator and then raises. At the time checked, it had no assignee, no comments, and no matching PR. Root-cause/test analysis is still required; it is a candidate, not a claimed or implemented fix.
-- No new PR or issue comment was created during this search pass. Daily verified totals are unchanged: 0 new PRs, 9 substantive replies; 100 meaningful activities remains unverified.
-
 
 ## 29 December Flask #6208 lifecycle investigation — 13:35 Asia/Kolkata
 
 - Re-fetched [pallets/flask#6208](https://github.com/pallets/flask/issues/6208): still open, unassigned, zero comments. No matching PR was identified in the checked search.
-- Compared current `main` source with Flask `3.1.3`. The older implementation captures the request and app contexts before its sentinel yield, but enters `with app_ctx, req_ctx` only after the stream is iterated. Current `main` enters `with ctx` before the sentinel yield. This is a strong regression hypothesis: creating a stream that is never returned can leave the context pushed while the wrapper generator is abandoned.
+- Compared current `main` source with Flask 3.1.3. The older implementation captures the request and app contexts before its sentinel yield, but enters `with app_ctx, req_ctx` only after the stream is iterated. Current `main` enters `with ctx` before the sentinel yield. This is a strong regression hypothesis: creating a stream that is never returned can leave the context pushed while the wrapper generator is abandoned.
 - Existing `TestStreaming` coverage verifies successful iteration and closure, but does not cover a view that creates a wrapped stream and then aborts. Proposed regression: perform the reported `test_client().get()` scenario, assert the 400 response, assert request teardown has run before returning, and assert `has_request_context()` is false; retain existing streaming/session tests as compatibility coverage.
 - No code edit or PR was made. The connected execution environment lacks Flask and Werkzeug, outbound GitHub clone/network access is unavailable, and no `biswal-prem-5677/flask` fork exists. The GitHub integration has no fork-creation action, and upstream branch writes are not authorized. Do not submit an untested or unauthorized PR.
 - Next gate: create/authorize a fork and provide a test-capable checkout (or restore an approved development environment), then implement the lifecycle change and run the focused streaming tests plus the full relevant test module. The daily 25-PR target is not complete.
-
 
 ## 29 December Pallets Flask policy stop — 13:42 Asia/Kolkata
 
 - Confirmed the Pallets LLM/AI policy at https://palletsprojects.com/contributing/llm-ai and the contributor quick reference: AI-generated PRs are closed on sight, and attempts to obfuscate AI involvement can result in account blocking. The policy applies to code, tests, PR descriptions, comments, and all other project interactions.
 - A two-commit investigation branch, `fix-stream-with-context-aborted-view`, was created in the user's existing `biswal-prem-5677/flask` fork before the policy was discovered. It contains a proposed `stream_with_context` lifecycle change and regression test. No PR was opened, no issue comment was posted, and no CI claim was made. Do not submit, clean up, or reuse this AI-assisted work for Pallets; leave it unsubmitted and stop all interactions on this issue.
-- This contribution is disqualified by project policy despite the plausible technical diagnosis. Future candidates must be screened for project AI policies before any source writes.
+
+## 29 December additional policy screening — 13:xx Asia/Kolkata
+
+- Read the shared Moby/Docker AI policy and `moby/moby/CONTRIBUTING.md`. AI-assisted work is permitted only with disclosure, human review, tests, and the required DCO sign-off; the policy explicitly forbids contribution farming, speculative AI-originated PRs without an issue approval gate, and cosmetic/generated activity. No Moby issue was selected or modified.
+- Read `electron/electron/CONTRIBUTING.md` and Electron's AI Tool Policy. AI assistance is permitted with a human reviewing, understanding, and taking responsibility for every submitted line; disclosure is encouraged for code contributions. The current search for open `help wanted` and `triaged` bug issues returned no eligible candidate. No Electron issue, comment, branch, or PR was created.
+- No new PRs or discussion replies were created in this pass. Existing active PRs and desktop sessions were left untouched. The daily targets remain incomplete; do not manufacture activity to fill them.
