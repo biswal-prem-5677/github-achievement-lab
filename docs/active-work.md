@@ -69,3 +69,6 @@ No speculative duplicate PRs. Before opening new work, inspect the issue, existi
 - [DeepEval #4337](https://github.com/confident-ai/deepeval/discussions/4337): reviewed follow-up scorer findings; no further response required.
 - [DeepSeek Harness #16766](https://github.com/deepseek-ai/deepseek-harness/discussions/16766): our question about preserving native reasoning and limiting the guard to aborted turns remains pending.
 - [SpeechBrain #3174](https://github.com/speechbrain/speechbrain/pull/3174) and [PyTorch #211249](https://github.com/pytorch/pytorch/pull/211249): no new human review; required hosted workflows remain `action_required`.
+
+
+- [DeepSeek Harness #16629](https://github.com/deepseek-ai/deepseek-harness/discussions/16629#discussioncomment-20857260): replied to the author's new task-boundary question. Recommended explicit request/task/permanent scopes, stable task IDs across compactions and restarts, explicit completion/cancellation, and no expiry inferred from idle time or compaction.
