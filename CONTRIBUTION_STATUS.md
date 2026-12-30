@@ -160,3 +160,14 @@ The historical 3,567-line ledger is preserved in Git history at [the 28 December
 - DeepSeek Harness #16629, #16750, #16748, #16754, #16755 and #16699 received additional community evidence or technical discussion. No user-owned patch or upstream merge is claimed for these threads.
 - MerchantAce #1 remains draft and #2 is merged. Run #52600263917 failed at dependency upgrade; all later validation steps were skipped. No rerun or fix is claimed.
 - Gmail's unread GitHub-notification query returned 48 threads. Relevant actionable threads were inspected; not every body was fetched. The GitHub unread-notifications endpoint is unavailable through the connected integration. No unread state was changed.
+
+
+## Reconciliation — 30 December 2026, 08:44 IST
+
+- Current GitHub author search surfaced MerchantAce #2 as merged (29 December), MerchantAce #1 open draft, Escrow #5 open draft, LangChain #42668 closed unmerged, DeepEval #4254 closed unmerged, and Agentest #1585, #1600, #1601, #1603 and #1604 merged. These are separate from incoming community PRs and bot events.
+- PyTorch #211332 remains open at `7bd2a26a1efa297fc1595e1af3a85e15b8673f6c`. The latest full PR timeline contains seven review threads, including user responses from 29 December. Current code's integer mismatch mask still uses direct `expected != actual`, which can raise for mixed signed/unsigned types such as int64/uint64. Four hosted workflows remain `action_required`; no human approval or hosted CI pass is claimed. Existing review automation is upstream-generated.
+- LangChain #42665 remains unassigned. The latest issue comment says Bengali `ফোন` and Tamil `மொழி` differ between NFC and NFD; the earlier Hindi/Tamil/Bengali words are combining-mark retrieval cases but are unchanged by NFC/NFD. PR #42668 is closed unmerged by the assignment gate. Do not reopen or publish until a maintainer assignment is visible.
+- LlamaIndex #24954's email response was rejected by the notification mailbox; no direct GitHub reply is confirmed. No replacement comment was published.
+- Gmail unread GitHub notification search for the last day returned 28 threads. The returned subjects include upstream LangChain, LlamaIndex delivery failure, LiteLLM, DeepEval, DeepSeek, Codex and Agent Framework discussions, plus FitBloodSphere, MerchantAce and Escrow CI failures. Not every thread body was individually fetched. No read-state changes were made.
+- GitHub unread-notifications listing remains unavailable through the connected integration. Authoritative upstream collaborator-permission checks returned HTTP 403. No upstream maintainer permission is inferred.
+- No contribution was published, no workflow was rerun, and no unresolved notification was marked read in this run.
