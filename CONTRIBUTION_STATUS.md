@@ -4,8 +4,8 @@
 
 ## Verified authored totals
 
-- **44 merged pull requests**
-- **12 open pull requests**
+- **45 merged pull requests**
+- **13 open pull requests**
 
 These totals come from live GitHub searches scoped to `author:biswal-prem-5677`. Incoming community PRs and closed-unmerged PRs are excluded.
 
@@ -148,3 +148,15 @@ The historical 3,567-line ledger is preserved in Git history at [the 28 December
 - GitGuardian emailed a Generic Password incident for MerchantAce commit a0772ca7add280d4ba078edcc4ff445bf9ed9256. The inspected diff includes development placeholder credentials in `.env.example`; the alert's exact secret value was not exposed in the email. Treat it as unverified until the GitGuardian incident is inspected and the value is confirmed non-secret or rotated if real. Do not publish or expose the detected value.
 - The already-public MerchantAce commit a0772ca7add280d4ba078edcc4ff445bf9ed9256 contains a `Co-authored-by: copilot-swe-agent[bot]` trailer and an agent task-log URL in its commit message. This is existing published metadata, not introduced by this reconciliation. Do not rewrite history to conceal it; preserve the record and ensure future authored commits contain no such attribution or tool fingerprints.
 - No comments, PRs, pushes, workflow reruns or notification read-state changes were made during this review.
+
+
+## 30 December 2026 reconciliation — 06:44 IST
+
+- Live GitHub authored-PR searches: **45 merged**, **13 open**. MerchantAce #2 is verified merged on 29 December and is included in the merged total.
+- PyTorch #211332 remains open at `7bd2a26a1efa297fc1595e1af3a85e15b8673f6c`. Four files changed. Four hosted workflows are still `action_required`; the human collaborator review on an earlier commit had an empty body and was not an approval. No human maintainer approval or hosted CI pass is claimed.
+- LangChain #42665 remains unassigned. Its reporter encouraged the approach but cannot assign contributors. Latest correction identifies NFC/NFD-distinct Bengali and Tamil examples. User PR #42668 and competing PR #42703 are closed unmerged; no open competing PR was found. Hold the existing fork draft until actual assignment is visible.
+- LlamaIndex #24954: a lineage-aware checker was supplied by an external contributor. The user's email reply was rejected because GitHub notification mailboxes were full; no discussion reply is confirmed. Discussions API access is unavailable through the connected integration.
+- Microsoft Agent Framework #10755: Q-042 paired test is agreed in principle; signed receipt and paired result remain outstanding.
+- DeepSeek Harness #16629, #16750, #16748, #16754, #16755 and #16699 received additional community evidence or technical discussion. No user-owned patch or upstream merge is claimed for these threads.
+- MerchantAce #1 remains draft and #2 is merged. Run #52600263917 failed at dependency upgrade; all later validation steps were skipped. No rerun or fix is claimed.
+- Gmail's unread GitHub-notification query returned 48 threads. Relevant actionable threads were inspected; not every body was fetched. The GitHub unread-notifications endpoint is unavailable through the connected integration. No unread state was changed.
