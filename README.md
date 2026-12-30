@@ -10,8 +10,8 @@ This repository has two jobs: provide lightweight contribution-quality tools, an
 
 | Metric | Verified total |
 |---|---:|
-| Authored pull requests merged | **44** |
-| Authored pull requests open | **12** |
+| Authored pull requests merged | **45** |
+| Authored pull requests open | **13** |
 
 Counts are based on live GitHub pull-request search for `author:biswal-prem-5677`. Incoming community PRs and closed-unmerged PRs are excluded from the authored totals.
 
@@ -165,3 +165,15 @@ Counts are based on live GitHub pull-request search for `author:biswal-prem-5677
 - GitGuardian emailed a Generic Password incident for MerchantAce commit a0772ca7add280d4ba078edcc4ff445bf9ed9256. The inspected diff includes development placeholder credentials in `.env.example`; the alert's exact secret value was not exposed in the email. Treat it as unverified until the GitGuardian incident is inspected and the value is confirmed non-secret or rotated if real. Do not publish or expose the detected value.
 - The already-public MerchantAce commit a0772ca7add280d4ba078edcc4ff445bf9ed9256 contains a `Co-authored-by: copilot-swe-agent[bot]` trailer and an agent task-log URL in its commit message. This is existing published metadata, not introduced by this reconciliation. Do not rewrite history to conceal it; preserve the record and ensure future authored commits contain no such attribution or tool fingerprints.
 - No comments, PRs, pushes, workflow reruns or notification read-state changes were made during this review.
+
+
+## 30 December 2026 reconciliation — 06:44 IST
+
+- Live authored-PR search verifies **45 merged** and **13 open** pull requests. The 45 merged results include MerchantAce #2, merged 29 December; the 13 open results include the current upstream and owned-repository work. No notification or incoming PR was counted as authored.
+- **PyTorch #211332** remains open at head `7bd2a26a1efa297fc1595e1af3a85e15b8673f6c`. The current diff changes four files: verification and InputObserver implementation plus their tests. Four required hosted workflows remain `action_required`. A human collaborator submitted an empty COMMENTED review on an earlier commit; this is not an approval. The substantive automated review is also against an earlier commit. No human maintainer approval or hosted CI pass is claimed.
+- **LangChain #42665** remains open and unassigned. The issue author encouraged proceeding but explicitly lacks repository assignment rights. The issue's latest correction specifies real NFC/NFD-distinct Bengali and Tamil cases; Hindi/Tamil/Bengali dependent-mark retrieval cases and Japanese/French canonical-equivalence coverage remain in the held draft. User PR #42668 and another contributor's #42703 are both closed unmerged; no open competing PR was found. Do not reopen or submit until assignment is visible.
+- **LlamaIndex #24954**: the external contributor supplied a lineage-aware checker and asked whether its format fits the user's reproduction. The user's 29 December email response was rejected by GitHub's notification mailboxes as full, so it is not a published discussion reply. The GitHub Discussions endpoint is not available through the connected integration; direct reply remains pending.
+- **Microsoft Agent Framework #10755**: Q-042 test setup is agreed, but the signed receipt / paired result is still pending. No experiment is claimed.
+- **DeepSeek Harness #16629** received further community evidence separating evidence retrieval, active rule state, and action traces. #16755 received an MCP-host reproduction of the installer process-blocking behavior. #16750 received another Linux/KDE corroboration. #16754 was reopened after its author identified stale custom preset entries as the cause. #16748's author reports durable pause coverage on branch `a8c2d1a8a9`; no formal PR is linked. These are community reports, not user-authored changes.
+- **MerchantAce**: PR #1 remains a draft; PR #2 is merged. Dependency remediation run #52600263917 failed during the dependency-upgrade step; subsequent lockfile, lint, type-check, test and build steps were skipped. No fix or rerun is claimed.
+- Gmail returned **48 unread GitHub-notification threads** in the two-day notification query. Relevant upstream discussion and PR threads were inspected, but not every returned thread body was individually fetched. The connected GitHub integration rejected the notifications-list endpoint, so the actual GitHub unread inbox is not certified as fully checked. No messages were marked read.
