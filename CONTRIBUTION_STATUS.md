@@ -270,3 +270,17 @@ Counted in this pass: 2 verified upstream issue comments. No PRs created in this
 - **FitBloodSphere run 52565295039:** 31 of 33 tests passed; two failed because imports request `ACCOUNT_BACKUP_FORMAT` from `cloudDataMigration.js`, which does not export it. Failures occurred in `cloudDataMigration.test.js` and `supabaseData.test.js`. This confirms the missing-export issue on commit `e1175af`.
 - **Vaidya-Sakhi AI #26:** merged on 30 December at 08:18:14 UTC, merge commit `5d19923ad6d2f9eaad2d4e723e363e737370cd41`. The PR body explicitly says there has been no real-model measurement and no clinician use; staging-only clinician testing is not clinical validation.
 - No workflow was rerun and no source changes were made during this reconciliation.
+
+
+## 30 December 2026 — 19:36 IST live reconciliation
+
+- Current author-scoped GitHub PR search returned 74 records: **46 merged, 13 open, 15 closed-unmerged**. This corrects the previous 45-merged total. Incoming PRs are excluded.
+- Agentest #1604's voluntary Community Deputy invitation was accepted in the existing public timeline. No duplicate reply was posted. The role does not grant repository permissions; maintainers retain merge authority.
+- Agentest #1594, #1595, #1596, #1598, #1599, #1600, #1601, #1603 and #1604 are merged. #1597 is closed as duplicate of #1580. #1602 is an incoming draft waiting for registry PRs #432/#433.
+- SGLang #62105 remains open after the owner independently confirmed the missing-index-0-payload reproduction. Buffered-response parity requires matching the index-0 ID and payload and preserving absence when index 0 has no payload. No patch was submitted.
+- SGLang #61321 remains open at head 61981337bc4174fe6ccf093fecd2c27064dd76dd. The title-format issue was corrected; focused test execution remains blocked by maintainer-only CI permissions.
+- PyTorch #211177 and #211249 remain open/draft. #211177 has five hosted workflows awaiting approval. #211249 has no new human review or verified hosted validation. #211332 remains open; latest review history contains advisory automated review entries and user follow-ups, not maintainer approval. Hosted workflows still require authorization; mixed signed/unsigned exact-comparison behavior remains an outstanding check.
+- SpeechBrain #3174 remains open with pre-commit, toolkit CI and docs workflows awaiting authorization. IndicVoiceBench #24 and #46 remain open; #46's domain-owner confirmation is already posted.
+- Freelancer Escrow DApp #4 remains closed/unmerged; #5 remains open/draft at 9fd5e84d12d5868559aa32325c05c8b7c566e56b. Latest comment identifies eslint-config-next 16.2.1 / Next.js 15.5.15 / ESLint 8.57.1 mismatch. Type-check and 20 tests passed in the cited run; lint failed and build was skipped. No rerun or dependency edit was made.
+- GitHub notification listing and read-state mutation are not exposed by the connected GitHub toolset. Actual inbox completeness is unverified; no notifications were marked read.
+- No new public contribution, commit, PR, workflow rerun or stretch-target activity was performed in this pass.
