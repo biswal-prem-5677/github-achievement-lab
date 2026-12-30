@@ -6,11 +6,11 @@ This repository has two jobs: provide lightweight contribution-quality tools, an
 
 ## At a glance
 
-**Last reconciliation:** 30 December 2026, 19:36 IST
+**Last reconciliation:** 31 December 2026, 04:44 IST
 
 | Metric | Verified total |
 |---|---:|
-| Authored pull requests merged | **46** |
+| Authored pull requests merged | **47** |
 | Authored pull requests open | **13** |
 
 Counts are based on live GitHub pull-request search for `author:biswal-prem-5677`. Incoming community PRs and closed-unmerged PRs are excluded from the authored totals.
@@ -376,3 +376,19 @@ Counts are based on live GitHub pull-request search for `author:biswal-prem-5677
 - GitHub inbox and permissions: the connected GitHub integration does not expose a supported unread-notifications listing endpoint, so actual GitHub inbox completeness remains unverified. Agentest and LangGraph collaborator-permission checks returned HTTP 403; no permission level is inferred.
 - Owned CI: latest fetched push runs remain MerchantAce #52601733633 success, FitBloodSphere #52568521695 success, and Freelancer Escrow DApp #52445913461 failure. No newer run was returned for the checked commits; no workflow was rerun.
 - No public contribution, source-code push, review request, workflow rerun, assignment mutation or notification-read mutation was performed. No new authored contribution was counted.
+
+## 31 December 2026 — 04:44 IST reconciliation
+
+- Live author-scoped GitHub PR search returned **47 merged** and **13 open** authored PRs. The new merge is [Vaidya-Sakhi-AI #27](https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-/pull/27), merged 30 December at 19:59:43 UTC. Merge commit: `c462ab5fbd031370e555d3ad6f15b2b6e31ce559`; head: `7132f2580b6f372a39c51918d653ac74b51c8730`. This is counted once in the live merged total. The PR adds nine evidence records from six sources, with explicit partial-verification and pending-clinical-review limits.
+- Vaidya-Sakhi-AI #27: pull-request workflow runs for the exact head both completed successfully: validate #52828598349 and e2e #52828598062. The PR is merged; the evidence content remains pending clinical review and must not be described as clinically validated.
+- LangGraph #10371: a second external contributor, anirudhtandon172005-ai, requested assignment and reported a local draft for a per-checkpointer/per-thread resume claim before checkpoint read. They ask maintainers to decide fail-fast versus queueing and sync/mixed-mode/JS scope before opening a PR. No PR is open and no maintainer assignment/design decision is verified. This is a separate proposal from jabhiramreddy-code's earlier reproduction and design question; do not create competing work while maintainers decide ownership.
+- LlamaIndex #24766: fetched the full five-comment issue thread. Contributor danielfullsite reports a public-API experiment in which a second BaseRetriever deduplication by node ID can discard a sourced copy when an unsourced copy with the same ID appears first; reversing order preserves the source relationship. The same behavior was reported for sync and async retrieval with reversed async completion. This sharpens the earlier proposal: tests must cover both PGRetriever's text deduplication and the downstream BaseRetriever node-ID deduplication. It is contributor-reported synthetic testing, not a user reproduction. No PR or maintainer decision is established.
+- SpeechBrain #3179: a new public security report alleges unsafe deserialization in the MiniBatchKMeansSklearn checkpoint loader, with a local isolated reproduction described by the reporter. The report says the issue is distinct from the earlier checkpoint metadata vulnerability and points to the repository SECURITY.md contact for confidential follow-up. No maintainer disposition or fix is verified. Do not reproduce the payload or submit a public exploit; wait for maintainer/security handling.
+- DeepEval #4041: the latest thread message is the user's existing request for a public link to the two-delete regression test. No public link or new author response is present. The earlier external synthetic results remain unverified by the user.
+- Langfuse #23079: current PR head remains `095379c65b76565b479fd41aa7fb85a0ec782d76`, open and unmerged. Its PR body still has the author's self-review, format, lint, documentation and test checklist unchecked. An automated review summary is upstream-generated and does not replace author validation or human approval.
+- OpenAI Python #4590: issue remains open. The contributor's commit `1f4d653786b8b944cc2e237c1be6ca9497a87fec` includes the `+22:60` boundary previously suggested in the user's comment; reported tests are contributor-reported, not run by the user. OpenAI Python #4587 has a separate external candidate patch on a fork; its author explicitly says the SDK suite has not been run. No duplicate PR or user patch was created.
+- LiteLLM #62363 is closed as completed through merged PR #62622 at `715a5e9075ccdb9aae8253cda2e0087eb912b10d`. LiteLLM #62547 remains open at `cc8e7dd3a63325be008db8ccc11d5bb11ce98df0`; the contributor incorporated the user's strict-mode contract feedback. No hosted validation or merge is claimed.
+- Agentest #1604 remains merged and the Community Deputy acceptance remains public. The maintainer explained the repository's collaborator model, but the authoritative permission endpoint returned HTTP 403; actual write permission is not independently verified.
+- PyTorch #211332 remains open at `7bd2a26a1efa297fc1595e1af3a85e15b8673f6c`; four hosted workflows remain `action_required`. No hosted pass or human maintainer approval is established. Mixed-dtype correctness and diagnostic semantics remain follow-ups.
+- Gmail unread search `is:unread after:2026/12/30 from:notifications@github.com` returned 24 threads, with no next page. Full bodies were retrieved for all 24 threads. No Gmail read-state change was made. The connected GitHub integration does not expose an unread-notifications listing; the actual GitHub inbox remains unverified. A direct generic fetch of the notifications API is rejected as an unsupported endpoint. Collaborator-permission checks return HTTP 403.
+- No public comment, review, source-code push, workflow rerun, assignment mutation or notification-read mutation was performed. No new contribution beyond the verified Vaidya-Sakhi-AI #27 merge was counted.
