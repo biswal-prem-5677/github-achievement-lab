@@ -230,3 +230,13 @@ The historical 3,567-line ledger is preserved in Git history at [the 28 December
 - **Gmail:** unread query `is:unread after:2026/12/29 from:notifications@github.com` returned 30 matching threads. Full bodies were fetched for all identified upstream actionable threads, including Agentest #1604, LangChain #42665, Agent Framework #10755, DeepEval #4041, DeepSeek #16629/#16699/#16748/#16755, LiteLLM #61926, Codex #71317, LlamaIndex #24954/#25152, and PyTorch #211332. Owned-repository unread alerts include MerchantAce dependency remediation and CI failures, multiple FitBloodSphere build failures, and Escrow CI failures. No Gmail read state was changed.
 - **GitHub inbox and permissions:** no unread-notifications listing action is exposed by the connected GitHub integration; actual GitHub inbox completeness remains unverified. The authoritative Agentest collaborator-permission call returned HTTP 403 (resource not accessible); no permission level or maintainer status is inferred.
 - No public comment, PR, commit, workflow rerun, or notification-read mutation was made in this run. No new authored contribution is counted.
+
+
+## 30 December 2026 — cross-repository contribution pass
+
+- **OpenAI Codex #71768:** posted issue comment `8221355866` after inspecting `codex-rs/core/src/agent/registry.rs` and `registry_tests.rs`. Flagged that generic metadata replacement is also used without new reservations, so decrementing the slot on every replacement would under-count. Recommended handling slot ownership at the resume/reservation boundary and testing repeated unload/resume/close cycles plus metadata-refresh controls. [Comment](https://github.com/openai/codex/issues/71768#issuecomment-8221355866)
+- **LlamaIndex #24766:** posted issue comment `8221363531` after inspecting `PGRetriever._deduplicate`. Clarified conservative missing-provenance semantics and preventing async completion order from discarding a citable node. [Comment](https://github.com/run-llama/llama_index/issues/24766#issuecomment-8221363531)
+- **Langfuse #23022:** reviewed the issue and existing thread; a contributor has already proposed the state-machine fix and the maintainer invited that work. No duplicate proposal posted.
+- **Agentest #1780:** completed first-pass diff inspection; review submission blocked by GitHub integration 403. Not counted as a posted review.
+
+Counted in this pass: 2 verified upstream issue comments. No PRs created in this pass.
