@@ -254,3 +254,10 @@ Counted in this pass: 2 verified upstream issue comments. No PRs created in this
 - **Gmail:** unread GitHub-notification search for the last day returned 11 threads. New unread items include the Agentest acceptance/invitation thread, LlamaIndex #24954, Agent Framework #10755, DeepSeek #16629 and LiteLLM #61926, plus MerchantAce and FitBloodSphere CI alerts. Full bodies were fetched for the actionable upstream threads; no messages were marked read.
 - **GitHub inbox:** no notifications-listing action is exposed in the connected GitHub toolset; actual inbox completeness remains unverified. Authoritative collaborator-permission calls for Agentest and PyTorch returned HTTP 403; no role permission level is inferred.
 - No new public contribution, commit, PR, workflow rerun or notification-read mutation was made in this run. Agentest acceptance was already published by the user before this reconciliation; it is not a new action by this run.
+
+
+### Additional full-thread findings — 30 December 2026, 18:44 IST
+
+- **Agent Framework #10755:** a new participant proposed a separate synthetic refund-handoff case where transcript recovery, execution status and authorization status must be scored independently. The example deliberately leaves execution unknown and permission reports conflicting. The participant disclosed assistance in drafting their reply; this is external contributor disclosure, not user attribution. No reply or experiment by the user is claimed.
+- **LlamaIndex #24954:** the newest email in the thread is a delivery-failure notice, not a maintainer response. The contributor's requested evidence remains baseline ranked chunk IDs, post-update ranked chunk IDs and per-query gold IDs; the existing Secure GraphRAG benchmark does not currently record them.
+- **Vaidya-Sakhi AI #26:** current GitHub PR fetch confirms the user's own-repository PR merged on 30 December at 08:18:14 UTC (merge commit `5d19923ad6d2f9eaad2d4e723e363e737370cd41`). The PR explicitly states that no real-model measurement or clinician use has occurred; do not describe the clinician console as clinically validated.
