@@ -532,3 +532,11 @@ LangGraph PR #10380 is also closed unmerged; its sole comment is a github-action
 - New/clarified upstream evidence: Microsoft Agent Framework #10755 proposes idempotency-key/job-status handling for in-flight async side effects; LlamaIndex #24766 proposes a same-node/different-SOURCE-ID negative control; LiteLLM #62572 reporter supplied nested LiteLLM/Bedrock A/B evidence; Ray #69546 contributor accepted the maintainer's sequencing behind #69376.
 - LiteLLM #62547 closed unmerged after cross-provider schema-enforcement regressions; #62363 was completed via merged #62622. Hugging Face Datasets #9409 already covers #9408. LangGraph #10370 still awaits maintainer assignment.
 - No new authored contribution was published or counted. No workflow permission was bypassed and no notification was marked read.
+
+
+### 1 January 2027 — 04:44 IST additional verification
+
+- LangGraph #10371 gained nested-resume compatibility evidence: a claim at every resuming loop wrongly rejects valid nested/subgraph resumes, while a top-level-only hypothetical claim passed the reported controls. The tests are synthetic and do not establish distributed exactly-once behavior.
+- Langfuse #23079 requested a review from biswal-prem-5677 at head `74bdda240304dbe3d6776d0e7b50b0ee22bea440`. Fifteen exact-head workflows are `action_required`; no CI pass is established. The remaining copied-traced-item edge case needs inspection. No review was posted.
+- SGLang #63380 is an incoming PR; the user's prior `/tag-and-rerun-ci` was denied for lack of write permission and `can_tag_run_ci_label`. SGLang #61321 is the user's open PR; its title check failed and a prior rerun command was denied by repository permissions.
+- PyTorch #211332 still has eight unresolved review threads. No new authored contribution or privileged workflow action occurred.
