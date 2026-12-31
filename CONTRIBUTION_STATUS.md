@@ -456,3 +456,23 @@ Counted in this pass: 2 verified upstream issue comments. No PRs created in this
 - MerchantAce PR #1 at head `60b97a1e3c6ac383eee88d722c03735aaf198081`: exact-head CI #52587299534 passed.
 - Freelancer Escrow DApp PR #5 at head `9fd5e84d12d5868559aa32325c05c8b7c566e56b`: exact-head CI #52445913461 remains failed. Its PR description still records missing server-side authentication, durable rate limiting, real upload and wallet-flow tests, and dependency remediation. Keep it draft; no production change is justified.
 - These are separate from upstream contribution work and were not counted as new authored contributions. No workflow was rerun and no source code was changed in this check.
+
+
+### Consolidated open-PR queue audit — 31 December 2026
+
+The live author-scoped search returned 14 open PRs. Current actionable state:
+
+- **MerchantAce #3** — fixed the exact Ruff formatter differences reported by the hosted job in `apps/api/app/catalogue.py`, committed as `a6031aab95a6780ad7be1b5056bd7c3d3c569279`. The new PR workflow is still running; do not treat it as green until all jobs finish.
+- **MerchantAce #1** — exact-head CI previously passed. No follow-up code change needed.
+- **Freelancer Escrow DApp #5** — draft retained. Its CI failure is specifically an ESLint toolchain incompatibility: `eslint-config-next@16.2.1` declares ESLint >=9, while the lockfile installs ESLint 8.57.1. Type-check and tests passed before lint; build was skipped. This is separate from the unresolved product-security validation documented in the PR: server-side authentication, durable rate limiting, real upload and wallet-flow tests, and dependency advisory remediation. No speculative dependency or security patch was pushed.
+- **PyTorch #211332** — current head workflows (Lint, BC Lint, pull, docs-build) remain `action_required`; maintainers must authorize fork-originated CI. User's last thread comments committed to addressing mixed signed/unsigned integer comparisons and clarifying dtype predicates; ensure the next code revision includes those cases and corresponding tests before requesting another review.
+- **PyTorch #211177** — five workflows remain `action_required`; maintainer authorization required. No local PyTorch runtime validation claimed.
+- **PyTorch #211249** — four workflows remain `action_required`; maintainer authorization required. Boolean/complex ordering fix and local smoke checks are documented; full module test still needs repository CI.
+- **Ray #69434** — no pull_request workflow run found for current head. User already asked maintainers to confirm the expected CI trigger; no evidence of passing hosted CI.
+- **SpeechBrain #3174** — pre-commit, toolkit CI and docs generation remain `action_required`; maintainer authorization required.
+- **SGLang #61321** — title now uses the required `[Fix] scope: title` format and a focused test was requested. Current PR test workflows remain `action_required`; maintainer must authorize/rerun. The earlier title check failure is not evidence that the current title is invalid.
+- **ForgeHand #24** — blocked before test execution by the repository's protected `code-review` environment; user already asked maintainers to allow the fork branch and approve deployment.
+- **ForgeHand #25 and #26** — no pull_request workflow runs found in the connector for their current heads. Existing PR descriptions accurately state isolated CI has not run locally; no success claimed.
+- **IndicVoiceBench #24 and #46** — GitHub connector returned 404 for both PR fetches, despite search indexing them. Their state and current review needs are unverified; no writes were attempted.
+
+No maintainer-only workflow was approved or rerun, no upstream PR was merged by automation, and no duplicate upstream patches or bot-review requests were created. Where the blocker is a maintainer permission or missing external credentials, it remains explicitly pending rather than being bypassed.
