@@ -463,3 +463,6 @@ The latest reconciliation verified new LangGraph #10371 crash-recovery evidence,
 ### Verification corrections — 31 December 2026, 16:44 IST
 
 Ray #69552's author reports the unhandled-future warning fixed at commit prefix 53de2e4f; the current patch includes exception retrieval. Langfuse #23079 is authored by arunkumar-maker and is an incoming community PR, not a user-authored PR. A live authored-PR search returned 14 open PRs; the upstream subset and pre-existing automated-review events are documented in [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md).
+
+
+The latest exact-head check for MerchantAce PR #6 supersedes the earlier a507180 failure: head `5ebd76e857f816e4c9f9a76159dcd223f40e1e62` completed CI run [#52919514262](https://github.com/biswal-prem-5677/merchantace/actions/runs/52919514262) successfully across backend, frontend, and E2E. No code change was needed.
