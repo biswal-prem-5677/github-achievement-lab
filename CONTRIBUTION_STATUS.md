@@ -574,3 +574,5 @@ No maintainer-only workflow was approved or rerun, no upstream PR was merged by 
 - **GitHub inbox:** connected GitHub tool inventory exposes no unread-notifications listing action. Actual unread inbox remains unverified.
 - **Owned CI:** MerchantAce has repeated unread CI alerts, including failing catalogue-lifecycle jobs at a507180 and earlier commits. Upstream triage took precedence; exact newest workflow job logs were not inspected in this pass.
 - No public contribution, code push, PR review, workflow rerun, account-security mutation, or notification-read mutation was performed. No new authored contribution counted.
+
+- **Earlier GitHub account-security event:** a second full GitHub security email dated 26 Dec 2026 02:30:29 UTC confirms fine-grained token dinvela was added, settings entry 25591050. Both pagely (31 Dec) and dinvela (26 Dec) remain unverified as authorized by the user; neither was revoked or modified during this run.
