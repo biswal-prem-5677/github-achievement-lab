@@ -6,18 +6,19 @@ This repository has two jobs: provide lightweight contribution-quality tools, an
 
 ## At a glance
 
-**Last reconciliation:** 31 December 2026, 04:44 IST
+**Last reconciliation:** 31 December 2026 — latest live GitHub search
 
 | Metric | Verified total |
 |---|---:|
-| Authored pull requests merged | **47** |
-| Authored pull requests open | **13** |
+| Authored pull requests merged | **48** |
+| Authored pull requests open | **14** |
 
 Counts are based on live GitHub pull-request search for `author:biswal-prem-5677`. Incoming community PRs and closed-unmerged PRs are excluded from the authored totals.
 
 ## Current highlights
 
 - **Agentest #1585, #1600, #1601, #1603 and #1604:** all five are verified merged. Their merge events occurred on 28 December; maintainer acknowledgements arrived on 29 December. They are already included in the merged total above.
+- **Agentest #1811 (incoming community PR):** first-pass review completed; the two NT-046 trace fixtures match the one-grant-per-effect contract, and CI plus verdict-diff passed. The review submission itself was blocked by the connected GitHub integration returning HTTP 403, so no approval was posted.
 - **PyTorch #211332:** current head `7bd2a26a1efa297fc1595e1af3a85e15b8673f6c`. Both `_compare_tensors` and `InputObserver.check_discrepancies` now avoid integer-subtraction overflow and preserve large int64/uint64 mismatches. Local `test_verification.py`: 16 passed; focused `InputObserver` regression: 1 passed (3 subcases). The full InputObserver module was not run because pandas is unavailable. Four hosted workflows remain `action_required`; maintainer authorization and human review are pending.
 - **LangChain #42665:** remains open and unassigned. PR #42668 was automatically closed because assignment was missing. Do not reopen or submit another PR until assignment is confirmed; the held draft needs NFC/NFD equivalence coverage for Japanese kana and accented Latin.
 - **SGLang #61321:** remains open; the focused CI rerun requires maintainer action. Do not claim tests passed.
@@ -46,7 +47,7 @@ Counts are based on live GitHub pull-request search for `author:biswal-prem-5677
 - **DeepSeek Harness #16396:** a new discussion contribution proposes a durable per-customer request ledger (`reserved → dispatched → settled` or `usage_unknown`), idempotency by customer/request ID, and mock-upstream tests for duplicate requests, quota races, ambiguous provider outcomes and subscription-boundary settlement. This is another participant's proposal; no implementation or follow-up reply by the user is claimed.
 - **DeepSeek Harness #16750:** source review found the Linux window-manager close path exits the app while the title-bar dismiss path hides/minimizes it. Another participant independently reported the same behavior; no local Wayland reproduction is claimed.
 - **DeepSeek Harness #16761:** the author reports no lag around 43% context, progressive lag around 50–80%, and no automatic compression at 80%. Process uptime and context pressure remain confounded; a controlled capture is still pending.
-- **LlamaIndex #25197 / Diting:** the maintainer reports four fixes landed on main at 0b5ab9ae with CI green and invited a small deterministic test contribution for citation survival and table-header coverage. No PR has been opened from this invitation.
+- **LlamaIndex #25197 / Diting:** the aligned-table/citation regression PR [#126](https://github.com/yinnho/diting/pull/126) was authored and merged by `manozpdel`, not by `biswal-prem-5677`; do not count it as the user's contribution. The discussion thread contains multiple contributors, so attribution must follow the PR author and exact comment author.
 - **Microsoft Agent Framework #10755:** the user verified the two fictional Q-042.pdf candidates have the same filename, size (2,336 bytes), title, creation/modification dates and PDF document IDs; only quantity 12 vs 21 differs. The signed receipt is still pending. The user will compare receipt-only and receipt-plus-original-PDF setups with identical prompts/tools, scoring prior delivery, receipt match and zero resends separately. No Q-042 experiment has run.
 
 
