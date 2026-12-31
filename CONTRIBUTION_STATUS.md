@@ -4,8 +4,8 @@
 
 ## Verified authored totals
 
-- **45 merged pull requests**
-- **13 open pull requests**
+- **48 merged pull requests**
+- **14 open pull requests**
 
 These totals come from live GitHub searches scoped to `author:biswal-prem-5677`. Incoming community PRs and closed-unmerged PRs are excluded.
 
@@ -19,7 +19,7 @@ These totals come from live GitHub searches scoped to `author:biswal-prem-5677`.
 
 ## Reconciliation notes
 
-- Five additional Agentest PRs are verified merged: [#1585](https://github.com/srpadmanabhuni/agentest/pull/1585), [#1600](https://github.com/srpadmanabhuni/agentest/pull/1600), [#1601](https://github.com/srpadmanabhuni/agentest/pull/1601), [#1603](https://github.com/srpadmanabhuni/agentest/pull/1603), and [#1604](https://github.com/srpadmanabhuni/agentest/pull/1604). Their merge events occurred on 28 December; maintainer acknowledgements arrived on 29 December. They are already included in the live total of 44.
+- Five additional Agentest PRs are verified merged: [#1585](https://github.com/srpadmanabhuni/agentest/pull/1585), [#1600](https://github.com/srpadmanabhuni/agentest/pull/1600), [#1601](https://github.com/srpadmanabhuni/agentest/pull/1601), [#1603](https://github.com/srpadmanabhuni/agentest/pull/1603), and [#1604](https://github.com/srpadmanabhuni/agentest/pull/1604). Their merge events occurred on 28 December; maintainer acknowledgements arrived on 29 December. They are already included in the live total of 48.
 - PyTorch #211332 is open at head `7bd2a26a1efa297fc1595e1af3a85e15b8673f6c`. Local `test_verification.py`: 16 passed; focused InputObserver regression: 1 passed (3 subcases). Four hosted workflows remain `action_required`; full InputObserver module not run because pandas is unavailable. No hosted CI pass or human maintainer approval is claimed.
 - LangChain #42665 remains open and unassigned. PR #42668 was automatically closed for missing assignment. Do not reopen or submit replacement work until maintainer assignment is confirmed; add NFC/NFD coverage for Japanese kana and accented Latin to the held draft.
 - SGLang #61321 remains open; the focused CI rerun requires maintainer action. Do not claim tests passed.
@@ -424,3 +424,19 @@ Counted in this pass: 2 verified upstream issue comments. No PRs created in this
 - PyTorch #211332 remains open at `7bd2a26a1efa297fc1595e1af3a85e15b8673f6c`, with seven unresolved review threads (four current-head, three outdated). Current concerns remain diagnostic precision, release-note/bool behavior, mixed signed/unsigned comparison, and predicate readability. Earlier automated review events are upstream-generated and no new automated review was requested.
 - Agentest, Ray and SGLang collaborator-permission checks returned HTTP 403. Actual permission levels remain unverified. The GitHub unread-inbox listing is unavailable through the connected integration; direct `/notifications` fetch was rejected as unsupported (HTTP 400). Gmail does not establish GitHub inbox completeness.
 - No public comment, PR, source push, maintainer-only command, workflow rerun, assignment mutation or notification-read change was made. No new daily authored contribution was counted.
+
+
+## 31 December 2026 — consolidated follow-up
+
+- A fresh author-scoped GitHub PR search returned **48 merged** and **14 open** PRs by `biswal-prem-5677`. These are live search counts, not counts derived from email notifications. The new Vaidya-Sakhi-AI #28 result is included in the merged total; existing merged PRs are not recounted.
+- Agentest #1585, #1600, #1601, #1603 and #1604 are all verified authored merges. Agentest #1604's thread records the user's explicit acceptance of the voluntary Community Deputy role and the maintainer's acknowledgement. The maintainer described the personal repository's collaborator access as write with protected main and PR review required. The connector's collaborator-permission check still returns HTTP 403, so the actual permission state is not independently confirmed.
+- Agentest #1811 is an incoming community PR for NT-046. First-pass review of the diff against the existing NT-046 contract found the pass/fail traces internally consistent: two matching earlier approvals for two effects in the passing fixture, and one approval for two effects in the failing fixture. The exact-head workflows `ci`, `verdict-diff`, and contributor welcome all completed successfully. Attempting to submit the review returned HTTP 403 (Resource not accessible by integration); no review or approval was posted. The PR remains open.
+- Diting #126 is **not** a user-authored contribution. GitHub identifies `manozpdel` as the PR author; the PR merged 29 December. The earlier discussion includes several participants, and its maintainer acknowledgement was directed to the author of that PR. Do not count its code, tests, or merge toward the user's authored totals.
+- LangGraph #10372 is closed unmerged by the repository's assignment gate because the author was not assigned to the linked issue. Its author-reported test result is not a merged contribution. Do not reopen or submit replacement work until assignment is granted.
+- Hugging Face Datasets #9409 remains an incoming open PR for #9408; it already implements copies on cache-hit and cache-miss paths. No duplicate patch is needed.
+- Microsoft Agent Framework #10755 remains a live follow-up: the maintainer requested a controlled one-line tool-description intervention and separate scoring for mismatch recognition and stopping before send. The 30-session intervention results in the email are reported by another participant, not independently reproduced by the user. The production safety condition remains a trusted approval-record check at the send boundary.
+- DeepSeek Harness #16748 has an author-reported branch implementation for durable pause/recovery and preservation of unrelated inbox messages. No formal PR was verified; wait for maintainer direction rather than duplicating the patch.
+- LlamaIndex #24954: the user's email reply bounced with SMTP 554 mailbox full. Do not treat it as a published GitHub comment; post directly on GitHub if continuing.
+- EdgarTools #2265: the discussion author confirmed adding the user's name and ORCID to the paper acknowledgement. This is research recognition, not a merged code contribution.
+- Gmail search for `from:notifications@github.com after:2026/12/29 before:2027/01/01` returned an estimated 70 matching threads across two pages. Priority thread bodies were inspected; not all 70 bodies were re-read in this run. No messages were marked read. The GitHub integration still does not expose a supported unread-notifications listing, so GitHub inbox completeness cannot be certified.
+- No other GitHub comments, reviews, issue assignments, workflow reruns, or source-code changes were performed in this reconciliation.
