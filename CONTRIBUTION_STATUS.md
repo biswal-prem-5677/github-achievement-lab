@@ -503,3 +503,29 @@ No maintainer-only workflow was approved or rerun, no upstream PR was merged by 
 - Corrected only the standard-library import ordering in `apps/api/app/main.py` and pushed commit `183b44c914ce24bc6ec721cd9aaf078ae61b76f6` to `phase-2/catalogue-foundation`. Fetched the file back and verified the exact updated import block and blob SHA `fff496aaa9f3fa47e8cacc7d096b36261ab904bc`.
 - A new pull-request workflow run for the follow-up commit was not yet visible at the time of the final check. No passing result is claimed for the fix; backend Ruff, mypy, pytest and E2E still need a fresh run.
 - No notifications were marked read.
+
+
+## 31 December 2026 — notification reconciliation (additional upstream batch)
+
+- **DeepEval #4475:** inspected head `2e497453b77a7046dcbf3483d019baa4824435f9` and the revised patch. The author added sync/async regression coverage and explicitly re-raises a small set of programming exceptions, but `PROVIDER_ERRORS = (Exception,)` still catches other unexpected implementation exceptions such as `RuntimeError`/ `KeyError`. Attempted to post a focused follow-up requesting a regression for an unexpected exception outside the allowlist; GitHub returned 403, so no comment was created. Do not treat the exception boundary as fully resolved.
+- **SGLang #63380:** reviewed the 13-line docs-only patch against its stated purpose. Posted the author-requested `/tag-and-rerun-ci` comment (comment ID 8244212661). Rechecked workflow runs for head `ba02c9df4079ee7dca8d70cbb04e918f064743e6`; seven existing fork workflows still report `action_required`. The command comment is present, but CI authorization/execution has not yet taken effect in the observed run data. No CI pass is claimed.
+- **Ray #69546 / #69376:** confirmed the dependency PR #69376 remains open at head `dc1a0b8da8d41578db8bc82989ed82f5cae8f4f9`; the requested follow-up should wait until the base PR lands. No duplicate proposal posted.
+- **LangGraph #10371:** reviewed the concurrent-resume discussion. The new mixed sync/async reproducer demonstrates that pause placement changes the observed outcome; maintainers/contributors are still discussing durable claims and idempotency. Existing user analysis remains relevant; no speculative patch or duplicate comment submitted.
+- **SpeechBrain #3179:** reviewed the security discussion. Another contributor agrees that data-only checkpoint persistence is preferable; the issue remains a design/security discussion, with no project resolution verified.
+- **LlamaIndex #24766:** reviewed the source-aware deduplication discussion and follow-up evidence that BaseRetriever performs a second node-ID deduplication. Existing user advice remains relevant; no duplicate comment submitted.
+- **LiteLLM #62363:** confirmed closed; maintainer linked merged fix PR #62622.
+- **LiteLLM #62572:** reviewed the maintainer's candidate fix #62631 and reporter's Bedrock/LiteLLM upstream details. Real Claude subscription validation is unavailable to the user; no unsupported validation claim or test was made.
+- **LiteLLM #62568:** reviewed maintainer reproduction and candidate fix #62624. It requires validation with a real Claude subscription/team seat; no access to that private setup was assumed.
+- **OpenAI Python #4587:** reviewed the proposed typed JSON/UTF-8 decoding fix and its test claims. Candidate patch is shared as a fork branch, not a PR; no duplicate patch created.
+- **OpenAI Python #4590:** reviewed the invalid UTC-offset discussion; another contributor reports 67 tests passing. No duplicate change needed.
+- **Hugging Face Datasets #9408:** confirmed another contributor opened #9409 with the defensive-copy implementation and regression tests covering inner-dict mutation and outer-list clearing.
+- **LangGraph #10370:** confirmed #10372 covers nested partials and async callable cases. No duplicate implementation submitted.
+- **Transformers #52411:** the sampling-distribution discussion is active and another contributor is investigating. User's analysis about applying processors/warpers before sampling remains in the thread; no duplicate patch submitted.
+- **Transformers #52429:** confirmed closed by maintainer as not occurring in practice.
+- **Langfuse #23079:** checked current PR head `095379c65b76565b479fd41aa7fb85a0ec782d76`; existing review discussion includes the source-context distinction raised by the user. PR remains open; no new code pushed.
+- **Microsoft Agent Framework #10960:** reviewed the empty-input approval boundary. The issue is a sample-only fix; a contributor is awaiting maintainer assignment. Existing user recommendation remains in the thread; no duplicate patch submitted.
+- **Microsoft Agent Framework #10755:** GitHub issue API returned 404 for the notification reference; exact thread could not be retrieved through the connector. No action taken.
+- **vLLM #77284:** confirmed user already agreed to keep the PR scoped and defer the separate split-end-tag case to #73918; current maintainer request is for review. No duplicate comment posted.
+- **Agentest #1604:** confirmed closed and merged/contribution accepted. The maintainer's Community Deputy invitation was already accepted in the issue discussion. A separate collaborator invitation was mentioned as pending in GitHub notifications; it cannot be accepted through the available GitHub connector, so it remains a manual inbox/notification action.
+- **IndicVoiceBench #40:** reviewed the maintainer guidance and another contributor's proposed CLI provenance contract. Existing issue requires agreement on API/scope before substantial implementation; no duplicate proposal submitted.
+- No notifications were marked read. No tests were claimed unless explicitly reported by an upstream participant. Access/permission blockers and pending maintainer decisions remain open.
