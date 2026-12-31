@@ -13,7 +13,6 @@ These totals come from live GitHub searches scoped to `author:biswal-prem-5677`.
 
 - **[Current status](docs/current-status.md)** — verified snapshot and key blockers.
 - **[Active work](docs/active-work.md)** — open PRs/issues, dependencies and next actions.
-- **[Daily metrics](docs/daily-metrics.md)** — targets and counting rules.
 - **[Notification policy](docs/notification-policy.md)** — inbox reconciliation and read/unread rules.
 - **[Documentation guide](docs/README.md)** — source-of-truth and update workflow.
 
@@ -46,7 +45,7 @@ These totals come from live GitHub searches scoped to `author:biswal-prem-5677`.
 
 ## Contribution accounting
 
-Daily targets are aspirations, not permission to pad activity. Count only distinct, evidence-backed authored contributions. Separate merged PRs, open PRs, substantive discussion replies, and meaningful activities. Never count incoming community PRs as authored work, and never treat notifications or tracker edits as upstream contributions.
+Track contribution work by concrete PRs, issues, reviews, and verified outcomes. Avoid daily activity targets or volatile daily totals. Never count incoming community PRs as authored work, and never treat notifications or tracker edits as upstream contributions.
 
 The historical 3,567-line ledger is preserved in Git history at [the 28 December pre-restructure snapshot](https://github.com/biswal-prem-5677/github-achievement-lab/blob/42a04b22da905fc03526a562f4ef23f01f55726b/CONTRIBUTION_STATUS.md).
 
