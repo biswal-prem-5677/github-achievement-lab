@@ -469,3 +469,6 @@ The latest exact-head check for MerchantAce PR #6 supersedes the earlier a507180
 
 
 Final review-thread pass: PyTorch #211332 still has eight unresolved inline threads in GitHub; the current patch addresses most comments, but the promised release-note update and bool/integer regression test are absent. DeepEval Discussion #4360 received a new Arabic-judge calibration recommendation. Gmail's unread search estimated 201 threads, but pagination returned only 90 summaries before its cursor disappeared, so the remaining inbox backlog is not certified reconciled.
+
+
+Final exact-head checks: DeepEval #4475 has two failing upstream test jobs (the PR description says both failures also occur on main; that baseline was not independently verified), while its lint/title/integration jobs pass. Incoming vLLM #79342 and #79344 have only action-required PR-title/pre-commit workflows. User-authored upstream PRs remain blocked by fork CI permissions or missing workflow runs; MerchantAce #6's current head CI is fully successful across backend, frontend, and E2E. See [CONTRIBUTION_STATUS.md](CONTRIBUTION_STATUS.md) for exact heads and run IDs.
