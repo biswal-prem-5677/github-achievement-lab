@@ -6,12 +6,12 @@ This repository has two jobs: provide lightweight contribution-quality tools, an
 
 ## At a glance
 
-**Last reconciliation:** 1 January 2027 — 10:44 IST live GitHub search
+**Last reconciliation:** 1 January 2027 — 18:44 IST live GitHub/Gmail reconciliation
 
 | Metric | Verified total |
 |---|---:|
 | Authored pull requests merged | **52** |
-| Authored pull requests open | **14** |
+| Authored pull requests open | **15** |
 
 Counts are based on live GitHub pull-request search for `author:biswal-prem-5677`. Incoming community PRs and closed-unmerged PRs are excluded from the authored totals.
 
@@ -608,3 +608,21 @@ LangGraph PR #10380 is also closed unmerged; its sole comment is a github-action
 - Investigated the related upstream issue #78323 and open PR #78346 after current search surfaced it. #78346 is **adjacent but not a duplicate** of #79344: #78346 addresses block-less failed-load reservations that can deadlock the waiting scan under recompute policy, while #79344 addresses throttled async-load requeue classification, repeated backlog lookup and starvation of local requests behind throttled requests. #78346's own discussion identifies #77000 as a complementary fetch-stage fix for a separate in-flight-cap case. No competing PR was opened and no branch was modified.
 - #78346 remains open and its author reports extensive CPU, randomized-schedule and NIXL P/D validation in the PR body. These are author/reviewer-reported results; this run did not reproduce them. The PR body and timeline contain external assistance disclosures; these are not user-authored contributions.
 - Current public vLLM scheduler documentation describes separate async-KV waiting behavior and the `max_async_kv_loads_per_step` / `max_num_inflight_kv_loads` limits. This contextualizes the subsystem but does not establish that #79344 is merged. The GitHub connector still reports #79344 open.
+
+
+## Reconciliation checkpoint (1 January 2027, 18:44 IST)
+
+- Live author-scoped GitHub searches verify **52 merged**, **15 open**, and **15 closed-unmerged** authored PRs. Vaidya-Sakhi-AI #30 is newly open.
+- **LangGraph #10375:** external contributors report named parent nodes preserving branch-to-answer mapping for three fixed branches across six resume orders (10/10 each), but child calls were sequential. A separate three-overlapping-Send experiment used payload line IDs to distinguish duplicate task names and passed 18 ordering combinations. The original identical-input case remains unresolved; dynamic fan-out and the proposed patch were not tested. These are contributor reports, not maintainer decisions or independently rerun results.
+- **LlamaIndex #25161:** latest reply proposes keeping traversal identical while changing dependency coverage from unknown to verified, with verification bound to an inventory revision so stale verification reverts to unknown.
+- **Qdrant #12407:** latest reply distinguishes stale from no matching observation: report stale only when an earlier observation for the same tunnel and endpoint is found under the same filters; preserve endpoint identity with each batch result.
+- **DeepEval #4041:** latest reply asks DevAtzma for the substring/adapter-echo test or pinned commit to try on Basira. Earlier synthetic Memtru 0.1.11 results are not live-index latency evidence.
+- **vLLM #79344:** open at `5cfaff64d71f85b50e0de2e6d1f0fc5255ab5666`; exact-head PR-title and pre-commit workflows both `action_required`. The author reports 32 focused tests and Ruff checks; not independently rerun.
+- **Ray #69552:** open at `53de2e4fc1bdf2726ecad78cdac273c8516e83c1`; exact-head workflow lookup returned no runs.
+- **PyTorch #211332:** open at `22a59c9f54c12a488e1c213ab02bf5d336dd78df`; four exact-head workflows are `action_required`.
+- **Langfuse #23079:** open at `74bdda240304dbe3d6776d0e7b50b0ee22bea440`; 15 exact-head workflow records are `action_required`, not successful CI.
+- **Vaidya-Sakhi-AI #30:** open at `a81e4c2cdd5e3e352daf3b8df4b62f859860449f`; exact-head validate #103 and e2e #81 succeeded. A Copilot reviewer bot posted a quota-failure review; this is upstream-generated, and its initiating requester is not identified in the review record. No further automated review was requested.
+- **Provenance disclosure:** GitHub's issue-search representation for MerchantAce #6 included a `performed_via_github_app` field naming the ChatGPT Codex Connector; a separate PR fetch did not return that field. Treat the search-record attribution as already-public evidence; do not rewrite history or conceal it. Future outgoing content and metadata must be checked before publication.
+- **Gmail:** the 24-hour unread GitHub-notification mirror returned 22 threads on one page. Priority full threads inspected include LangGraph #10375, LlamaIndex #25161, Qdrant #12407, DeepEval #4041, Vaidya-Sakhi-AI #30 and Agentest #1880. The full 22-thread backlog was not exhaustively opened. No messages were marked read.
+- **GitHub unread inbox:** `/notifications` was rejected as an unsupported endpoint by the connected integration; actual unread inbox remains unverified.
+- No public contribution, comment, review, assignment, workflow rerun, credential mutation or notification-read mutation was performed in this run.
