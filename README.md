@@ -52,6 +52,8 @@ Counts are based on live GitHub pull-request search for `author:biswal-prem-5677
 - **Agentest #1604:** merged on 28 December; the maintainer acknowledged the corrected photo-booking trace and the community-deputy arrangement. The authoritative collaborator-permission lookup returned HTTP 403, so the actual permission level remains unverified.
 - **Gmail coverage:** the unread GitHub mirror returned 100 threads across two pages; the next page request was rate-limited (HTTP 429). Priority upstream threads were opened and reconciled, but the full unread backlog is not certified complete. The connected GitHub integration still has no unread-inbox listing. No notifications or emails were marked read.
 
+- **MerchantAce #6:** still open at head `5ebd76e857f816e4c9f9a76159dcd223f40e1e62`, mergeable, with no reviewer feedback yet. The exact-head CI run #61 completed successfully; the many unread failure emails refer to earlier commits and are stale relative to this head.
+
 ## Recent discussion follow-ups — 29 December 2026
 
 - **Langfuse #22178:** the discussion author responded to the task-state proposal. The latest design separates progressing / stalled / unknown state, treats missing telemetry as unknown, uses entity/commitment novelty only as a confidence-limited fallback, and reserves stopping for structured no-progress evidence or hard budgets. A v0.2 implementation and evaluation results remain a follow-up, not completed work.
