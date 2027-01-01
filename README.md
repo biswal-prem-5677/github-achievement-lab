@@ -6,17 +6,18 @@ This repository has two jobs: provide lightweight contribution-quality tools, an
 
 ## At a glance
 
-**Last reconciliation:** 31 December 2026 — latest live GitHub search
+**Last reconciliation:** 1 January 2027 — 08:44 IST live GitHub search
 
 | Metric | Verified total |
 |---|---:|
-| Authored pull requests merged | **48** |
+| Authored pull requests merged | **52** |
 | Authored pull requests open | **14** |
 
 Counts are based on live GitHub pull-request search for `author:biswal-prem-5677`. Incoming community PRs and closed-unmerged PRs are excluded from the authored totals.
 
 ## Current highlights
 
+- **Vaidya-Sakhi-AI #29:** merged on 1 January at 02:46:36 UTC (merge commit bf17a188172d3bbc3e790e7d25820a5625db5ea8). The PR-head commit a9206f76d132194eabc6facc6e38a04214827f21 has successful exact-head validate run #100 and e2e run #78. A review-quota bot failure was recorded immediately before merge; it was not a completed review, and its initiating actor is not established by the fetched event.
 - **Agentest #1585, #1600, #1601, #1603 and #1604:** all five are verified merged. Their merge events occurred on 28 December; maintainer acknowledgements arrived on 29 December. They are already included in the merged total above.
 - **Agentest #1811 (incoming community PR):** first-pass review completed; the two NT-046 trace fixtures match the one-grant-per-effect contract, and CI plus verdict-diff passed. The review submission itself was blocked by the connected GitHub integration returning HTTP 403, so no approval was posted.
 - **PyTorch #211332:** current head `7bd2a26a1efa297fc1595e1af3a85e15b8673f6c`. Both `_compare_tensors` and `InputObserver.check_discrepancies` now avoid integer-subtraction overflow and preserve large int64/uint64 mismatches. Local `test_verification.py`: 16 passed; focused `InputObserver` regression: 1 passed (3 subcases). The full InputObserver module was not run because pandas is unavailable. Four hosted workflows remain `action_required`; maintainer authorization and human review are pending.
