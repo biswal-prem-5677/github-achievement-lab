@@ -6,7 +6,7 @@ This repository has two jobs: provide lightweight contribution-quality tools, an
 
 ## At a glance
 
-**Last reconciliation:** 1 January 2027 — 21:37 IST live GitHub/Gmail reconciliation
+**Last reconciliation:** 1 January 2027 — 21:43 IST live GitHub/Gmail reconciliation
 
 | Metric | Verified total |
 |---|---:|
@@ -26,6 +26,9 @@ Counts are based on live GitHub pull-request search for `author:biswal-prem-5677
 - **SpeechBrain #3185:** the open security PR replaces pickle/joblib loading with a data-only NPZ format, but current code materializes archive members before any uncompressed-size/member-count preflight. A resource-exhaustion hardening comment was attempted and rejected with HTTP 403; no public comment was posted.
 - **GitHub security mail:** a fine-grained token named `pagely` was reported added on 31 December; tokens named `voice agent vali` and `all` were reported due to expire in seven days on 1 January. Their legitimacy is unverified; no token was revoked or regenerated.
 - **Gmail coverage:** the two-day unread GitHub/GitHub-security search returned 36 threads on one page. All were fetched and triaged; no messages were marked read. The connected GitHub integration still exposes no unread-notifications listing, so the actual GitHub inbox is not certified fully checked.
+- **Ray #69663:** an existing contributor PR addresses #69662, so no competing PR was opened. A pandas arithmetic check found that the proposed `float(s_min)` conversion collapses `[2**60, 2**60 + 1, 2**60 + 2]` to `[0.0, 0.0, 0.0]`; a review comment requests a regression and precision-preserving subtraction. This was not a full Ray pipeline run.
+- **vLLM #79566:** the existing PR addresses #79515. A review comment identifies the removed-override case: checking only currently supplied keys can still reuse cached results after an explicit override is removed. No competing PR was opened.
+- **GitGuardian / Pagely AI:** an email reports five secret incidents across older commits. Visible diff matches include example placeholders, test credentials and the public RFC 6238 test vector; the dashboard's incident-level context was not available, so the findings were not dismissed as false positives.
 - **LangChain #42665:** remains open and unassigned. PR #42668 was automatically closed because assignment was missing. Do not reopen or submit another PR until assignment is confirmed; the held draft needs NFC/NFD equivalence coverage for Japanese kana and accented Latin.
 - **SGLang #61321:** remains open; the focused CI rerun requires maintainer action. Do not claim tests passed.
 - **SpeechBrain #3174, PyTorch #211249 and #211177:** remain open with hosted validation/authorization dependencies. Ray #69434 remains open awaiting maintainer review/CI-trigger clarification.
