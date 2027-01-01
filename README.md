@@ -579,3 +579,11 @@ LangGraph PR #10380 is also closed unmerged; its sole comment is a github-action
 - LangGraph #10371/#10375 were re-fetched: no newer maintainer decision than the previously recorded receipt-semantics question and branch-to-answer mapping experiment.
 - A 30-day unread security search returned 43+ matching threads. GitGuardian alerts include two Secure GraphRAG incidents, five Pagely AI incidents and one MerchantAce incident. A GitHub classic-token creation alert describes broad administrative and repository-deletion scopes; token status and ownership need account-owner verification. No credentials were changed.
 - No email was marked read. The actual GitHub unread inbox remains unavailable through the connected integration.
+
+
+## Latest verification — 1 January 2027, 14:44 IST
+
+- vLLM #79344 remains open at `5cfaff64d71f85b50e0de2e6d1f0fc5255ab5666`. Its current diff adds scheduler regression coverage for preempted async-load requeue routing and throttled async-load starvation, alongside the backlog lookup test. Author reports 32 focused tests and Ruff checks passing; exact-head hosted Actions only show PR-title and pre-commit as `action_required`.
+- DeepEval Discussion #4041 has a new contributor-reported Memtru 0.1.11 synthetic result: clean worker passed both orders; an injected stale-search fault was detected before the second release. No live index timing was measured.
+- No new authored merge or public contribution was made. The live author search still returns 14 open PRs; Vaidya-Sakhi-AI #29 remains the latest verified authored merge.
+- Gmail's latest two-hour unread search returned two threads (vLLM promotional reply and DeepEval synthetic test update); both were inspected in full, and no mail was marked read.
