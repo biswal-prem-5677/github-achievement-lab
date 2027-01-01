@@ -6,7 +6,7 @@ This repository has two jobs: provide lightweight contribution-quality tools, an
 
 ## At a glance
 
-**Last reconciliation:** 2 January 2027 — 00:44 IST live GitHub/Gmail reconciliation
+**Last reconciliation:** 2 January 2027 — 04:44 IST live GitHub/Gmail reconciliation
 
 | Metric | Verified total |
 |---|---:|
@@ -721,3 +721,21 @@ LangGraph PR #10380 is also closed unmerged; its sole comment is a github-action
 - **Gmail:** paginated the unread GitHub mirror through all 8 pages: 391 unread threads total, including 183 upstream-repository threads and 208 personal-repository threads (many repeated historical CI alerts). The 8 threads returned by the one-day unread query were opened in full; no messages were marked read. Older unread threads remain in the mailbox.
 - **Limitations:** the connected GitHub integration exposes no unread-notifications listing, so the actual GitHub inbox cannot be certified fully checked. The authoritative Agentest collaborator-permission endpoint returned HTTP 403; permission remains unverified.
 - No PR, issue, discussion, branch, or workflow was changed or published in this run.
+
+
+## Latest reconciliation — 2 January 2027, 04:44 IST
+
+- **Live authored-PR totals:** GitHub author-scoped search returned 82 PRs: **54 merged, 12 open, 16 closed-unmerged**. Incoming community PRs are excluded. MerchantAce #6 is merged and #1 is closed unmerged; the earlier 00:44 snapshot's MerchantAce #6 open status is stale.
+- **PyTorch #211332:** remains open at `82725a1fc2b257af114c742064bd8afb51147096`. The PR body now reports 16 full verification tests and one focused InputObserver test, with Ruff/format/diff checks; the full InputObserver module remains unrun. Four required hosted workflows remain approval-gated (`action_required`). The fetched current diff still uses float64 promotion plus a mismatch mask; the embedded automated review is explicitly outdated and reviewed commit `587f2e1`, not current head. Treat its observations as historical, not current human approval.
+- **vLLM #79566:** the author replied on 1 January at 19:28 UTC that the removed-override case is reproduced. Existing cache rows do not record which keys were originally overrides; the author offered to add metadata if maintainers request it. No maintainer decision or additional user action is recorded.
+- **LangGraph #10371:** the full issue is still open and updated 1 January at 18:58 UTC. Multiple contributors supplied new forced-schedule cases covering mixed sync/async calls, nested execution, cancellation and different thread IDs. Some explicitly disclose AI assistance in their own tests/comments; this is incoming contributor provenance, not the user's. No maintainer assignment or scope decision was verified; do not open a competing PR.
+- **Ray #69631:** author pushed follow-ups at commits `8a6424b` and `063f6b3`, including reset after a failed environment step and docstring correction. The author explains the gap and fix; PR remains open. These are incoming author changes, not user-authored work.
+- **PyTorch #212248:** another contributor offered to work on the issue, while the issue author replied that they already have a tested fix and intend to submit it after actionable status. No competing PR was found; no duplicate work was started.
+- **PyTorch #212238:** the issue author's earlier CPU/QEMU and test results remain author-reported; no matching PR was found. Await maintainer approval.
+- **OpenAI Evals discussion #1873:** one new unread comment from Interview Clozo recommends pinning sampling settings, prompt/cache state and judge model/temperature for reproducibility. It is a general discussion contribution, not a maintainer request or user-owned PR review; no response was posted.
+- **Microsoft Agent Framework #10755:** the full thread includes the request for a short fictional Q-042 report and earlier experiment material. The target repository's authoritative permission check for `biswal-prem-5677` returned HTTP 403, so write access is not established. No report PR or external commitment was made. Existing thread content includes tool-assistance disclosures; do not omit material provenance.
+- **Microsoft Agent Framework #1923:** a new discussion reply recommends separating conversation persistence, workflow checkpoints, agent state and business data. The earlier user-authored reply already contains an explicit AI-assistance disclosure; it was not edited or concealed.
+- **Gmail:** the unread GitHub query after 1 January returned 9 threads. All 9 threads were fetched in full: OpenAI Evals #1873, Microsoft #1923, Ray #69631, vLLM #79566, LangGraph #10371, PyTorch #212238, PyTorch #211332, PyTorch #212248, and Microsoft #10755. No email was marked read. This is not an exhaustive all-time unread mailbox reconciliation.
+- **GitHub inbox:** direct unread-notifications API lookup was rejected by the connected GitHub fetch allowlist (HTTP 400); no notifications-list action is exposed. Actual GitHub inbox completeness cannot be certified.
+- **Agentest permission:** authoritative collaborator-permission lookup again returned HTTP 403. Actual permission remains unverified.
+- No public PR, issue comment, discussion reply, review, branch push, CI rerun, or notification-read mutation was performed in this run.
