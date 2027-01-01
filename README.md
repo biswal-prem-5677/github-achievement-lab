@@ -6,7 +6,7 @@ This repository has two jobs: provide lightweight contribution-quality tools, an
 
 ## At a glance
 
-**Last reconciliation:** 1 January 2027 — 18:44 IST live GitHub/Gmail reconciliation
+**Last reconciliation:** 1 January 2027 — 21:37 IST live GitHub/Gmail reconciliation
 
 | Metric | Verified total |
 |---|---:|
@@ -21,7 +21,11 @@ Counts are based on live GitHub pull-request search for `author:biswal-prem-5677
 - **Vaidya-Sakhi-AI #29:** merged on 1 January at 02:46:36 UTC (merge commit bf17a188172d3bbc3e790e7d25820a5625db5ea8). The PR-head commit a9206f76d132194eabc6facc6e38a04214827f21 has successful exact-head validate run #100 and e2e run #78. A review-quota bot failure was recorded immediately before merge; it was not a completed review, and its initiating actor is not established by the fetched event.
 - **Agentest #1585, #1600, #1601, #1603 and #1604:** all five are verified merged. Their merge events occurred on 28 December; maintainer acknowledgements arrived on 29 December. They are already included in the merged total above.
 - **Agentest #1811 (incoming community PR):** first-pass review completed; the two NT-046 trace fixtures match the one-grant-per-effect contract, and CI plus verdict-diff passed. The review submission itself was blocked by the connected GitHub integration returning HTTP 403, so no approval was posted.
-- **PyTorch #211332:** current head `7bd2a26a1efa297fc1595e1af3a85e15b8673f6c`. Both `_compare_tensors` and `InputObserver.check_discrepancies` now avoid integer-subtraction overflow and preserve large int64/uint64 mismatches. Local `test_verification.py`: 16 passed; focused `InputObserver` regression: 1 passed (3 subcases). The full InputObserver module was not run because pandas is unavailable. Four hosted workflows remain `action_required`; maintainer authorization and human review are pending.
+- **PyTorch #211332:** current head `22a59c9f54c12a488e1c213ab02bf5d336dd78df`. Existing diff adds mixed-dtype tests and documents approximate `max_abs_diff` behavior, but source review found a remaining mixed `int64`/`uint64` precision hole above 2**53: float64 promotion can collapse unequal values to zero when the exact mismatch mask is skipped for differing dtypes. A focused PR comment was posted; no local runtime test was run for this new case. Four exact-head workflows remain `action_required`; maintainer authorization is pending.
+- **LangGraph #10371:** a new comment was posted on 1 January at 16:07:44 UTC. It distinguishes cancellation of the outer waiter from termination of a sync/offloaded child and requires the resume claim to remain held until the underlying nested execution exits. No production fix or exactly-once external effect is claimed.
+- **SpeechBrain #3185:** the open security PR replaces pickle/joblib loading with a data-only NPZ format, but current code materializes archive members before any uncompressed-size/member-count preflight. A resource-exhaustion hardening comment was attempted and rejected with HTTP 403; no public comment was posted.
+- **GitHub security mail:** a fine-grained token named `pagely` was reported added on 31 December; tokens named `voice agent vali` and `all` were reported due to expire in seven days on 1 January. Their legitimacy is unverified; no token was revoked or regenerated.
+- **Gmail coverage:** the two-day unread GitHub/GitHub-security search returned 36 threads on one page. All were fetched and triaged; no messages were marked read. The connected GitHub integration still exposes no unread-notifications listing, so the actual GitHub inbox is not certified fully checked.
 - **LangChain #42665:** remains open and unassigned. PR #42668 was automatically closed because assignment was missing. Do not reopen or submit another PR until assignment is confirmed; the held draft needs NFC/NFD equivalence coverage for Japanese kana and accented Latin.
 - **SGLang #61321:** remains open; the focused CI rerun requires maintainer action. Do not claim tests passed.
 - **SpeechBrain #3174, PyTorch #211249 and #211177:** remain open with hosted validation/authorization dependencies. Ray #69434 remains open awaiting maintainer review/CI-trigger clarification.
