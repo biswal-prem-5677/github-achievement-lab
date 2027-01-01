@@ -6,12 +6,12 @@ This repository has two jobs: provide lightweight contribution-quality tools, an
 
 ## At a glance
 
-**Last reconciliation:** 1 January 2027 — 22:44 IST live GitHub/Gmail reconciliation
+**Last reconciliation:** 2 January 2027 — 00:44 IST live GitHub/Gmail reconciliation
 
 | Metric | Verified total |
 |---|---:|
-| Authored pull requests merged | **53** |
-| Authored pull requests open | **14** |
+| Authored pull requests merged | **54** |
+| Authored pull requests open | **12** |
 
 Counts are based on live GitHub pull-request search for `author:biswal-prem-5677`. Incoming community PRs and closed-unmerged PRs are excluded from the authored totals.
 
@@ -690,3 +690,18 @@ LangGraph PR #10380 is also closed unmerged; its sole comment is a github-action
 - Gmail's one-day unread GitHub-notification search returned four threads: LiteLLM #60917, LangGraph #10375, LangGraph #10371 and DeepEval #4041. Their full message threads/latest messages were inspected. A broader two-day query estimates 201+ unread threads and has further pages; the entire older backlog is not exhausted. No messages were marked read.
 - The GitHub connector still does not expose an unread-notifications listing. Agentest collaborator permission lookup returned HTTP 403; permission level remains unverified.
 - No public contribution, comment, review, branch push, workflow rerun, credential mutation or notification-read mutation was performed in this run.
+
+
+## Latest reconciliation — 2 January 2027, 00:44 IST
+
+- **Live authored-PR totals:** GitHub returned 82 authored PRs: **54 merged, 12 open, 16 closed-unmerged**. Incoming community PRs are excluded.
+- **MerchantAce #6:** merged on 1 January at 18:26:35 UTC, merge commit `fb14111e701ee1fa619cffe04d09c2a7e20d429f`. Exact PR-head CI run [#52919514262](https://github.com/biswal-prem-5677/merchantace/actions/runs/52919514262) succeeded on `5ebd76e857f816e4c9f9a76159dcd223f40e1e62`. **MerchantAce #1** was closed unmerged at 18:26:55 UTC as superseded by the current `main` workflow; its earlier successful run is historical only.
+- **PyTorch #211332:** current head is `82725a1fc2b257af114c742064bd8afb51147096`. The latest user-authored update reports 17 focused verification tests, 11 targeted integer cases, Ruff, format and diff checks passing; hosted validation is not claimed. All four required exact-head workflows remain `action_required`. An upstream `copilot-pull-request-reviewer[bot]` quota-failure event appeared on 1 January; it is platform-generated, not human feedback or approval. No further automated review was requested.
+- **PyTorch #211177:** remains open and draft at `774ec446ae2d04dfbb06f01f7e04ce7bda0bbf15`. The latest user comment reports a focused CPU comparison matching `aten.native_dropout` for the tested dtypes and values; full Inductor/decomposition tests and accelerator coverage remain unrun. Five exact-head workflows remain `action_required`.
+- **LangGraph #10371:** a new participant, Gitcoder12, asked maintainers for approval/assignment before contributing. Closed PR #10382 is an unmerged proposal, not a landed fix. The issue remains open; no maintainer decision or assignment was found. No competing PR or new user comment was posted.
+- **PyTorch #212238:** the issue author thanked the user for the source-level CPU indexing analysis and said they would incorporate the suggested regression coverage if maintainers approve the PR. No matching PR was found in the repository PR search; the item remains dependent on maintainer approval.
+- **PyTorch #212248:** the issue author said they already have a tested fix and plan to open a PR once the issue is marked actionable. No competing PR was found; another contributor's offer does not create a user task. No duplicate work was started.
+- **Microsoft Agent Framework #10755:** a new discussion request asks for a short PR documenting the fictional original/regenerated PDF comparison in `SAWM-io/liquid-memory/community/reports`. The repository currently reports `pull: true`, `push: false` for the connected account; no matching Q-042 PR/issue was found. The report template asks contributors to disclose tools or AI assistance that affected findings. No fork or PR was created; a truthful report must not omit material provenance.
+- **Permission checks:** the authoritative collaborator-permission endpoint for `srpadmanabhuni/agentest` returned HTTP 403 (`Resource not accessible by integration`). Actual collaborator permission remains unverified; the maintainer's explanation is not a substitute for the endpoint.
+- **Gmail / inbox coverage:** the one-day unread GitHub-mail search returned five threads (LangGraph #10371, PyTorch #212238, #212248, #211332, and Microsoft Agent Framework #10755); targeted threads were opened. A broader last-three-hours search returned HTTP 429. No Gmail threads were marked read. The GitHub integration exposes no unread-notifications listing, so the actual GitHub inbox is not certified fully checked.
+- No contribution was published, no workflow was rerun, and no unresolved notification was marked read in this pass.
