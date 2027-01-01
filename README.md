@@ -38,6 +38,9 @@ Counts are based on live GitHub pull-request search for `author:biswal-prem-5677
 - **Agentest #1659:** detailed packaging/catalog-discovery issue with a reproducible target-directory install failure. The maintainer invited regression coverage and promised personal review; no patch was created in this run.
 - **Agentest #1602 (incoming community PR):** remains a draft. The maintainer asked the contributor to wait for registry PRs #432 and #433, then merge `main` and run the two named registry/failure-lab tests before requesting review. The contributor acknowledged; this is not authored work and requires no user-side branch action.
 
+- **Evening upstream refresh — 1 January 2027:** LangChain #42757 has an existing contributor PR #42771, now closed unmerged, and the reporter had already prepared a fix; no duplicate work was started. vLLM #79563 is covered by open PR #79565; #79574 has a contributor preparing a fix; and #79575 is covered by open PR #79585. PyTorch #212229 remains distinct from the suggested higher-order-op duplicate according to the reporter. Agentest #1618 has maintainer acceptance of the opt-in proposal, but a new interface comment was blocked by HTTP 403 and was not posted.
+- **Gmail refresh:** one-day unread GitHub search returned 20 threads; 11 full reads succeeded, three returned HTTP 429, and the remaining results were not expanded. No email was marked read. The GitHub unread-notifications inbox remains unavailable through the connected integration.
+
 ## Recent discussion follow-ups — 29 December 2026
 
 - **Langfuse #22178:** the discussion author responded to the task-state proposal. The latest design separates progressing / stalled / unknown state, treats missing telemetry as unknown, uses entity/commitment novelty only as a confidence-limited fallback, and reserves stopping for structured no-progress evidence or hard budgets. A v0.2 implementation and evaluation results remain a follow-up, not completed work.
