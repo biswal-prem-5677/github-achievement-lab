@@ -6,7 +6,7 @@ This repository has two jobs: provide lightweight contribution-quality tools, an
 
 ## At a glance
 
-**Last reconciliation:** 1 January 2027 — 22:xx IST live GitHub reconciliation
+**Last reconciliation:** 1 January 2027 — evening live GitHub reconciliation
 
 | Metric | Verified total |
 |---|---:|
