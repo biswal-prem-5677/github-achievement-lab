@@ -6,7 +6,7 @@ This repository has two jobs: provide lightweight contribution-quality tools, an
 
 ## At a glance
 
-**Last reconciliation:** 1 January 2027 — evening live GitHub reconciliation
+**Last reconciliation:** 1 January 2027 — 22:44 IST live GitHub/Gmail reconciliation
 
 | Metric | Verified total |
 |---|---:|
@@ -42,6 +42,15 @@ Counts are based on live GitHub pull-request search for `author:biswal-prem-5677
 
 - **Evening upstream refresh — 1 January 2027:** LangChain #42757 has an existing contributor PR #42771, now closed unmerged, and the reporter had already prepared a fix; no duplicate work was started. vLLM #79563 is covered by open PR #79565; #79574 has a contributor preparing a fix; and #79575 is covered by open PR #79585. PyTorch #212229 remains distinct from the suggested higher-order-op duplicate according to the reporter. Agentest #1618 has maintainer acceptance of the opt-in proposal, but a new interface comment was blocked by HTTP 403 and was not posted.
 - **Gmail refresh:** one-day unread GitHub search returned 20 threads; 11 full reads succeeded, three returned HTTP 429, and the remaining results were not expanded. No email was marked read. The GitHub unread-notifications inbox remains unavailable through the connected integration.
+
+- **Live authored-PR totals (1 January, 22:44 IST):** GitHub author-scoped search returned 82 PRs: **53 merged, 14 open, 15 closed-unmerged**. Incoming community PRs are excluded.
+- **PyTorch #211332:** remains open at `22a59c9f54c12a488e1c213ab02bf5d336dd78df`; all four visible exact-head workflows remain `action_required`. No current-head human review or hosted CI pass was found. The mixed signed/unsigned integer precision edge remains a concern in the current diff.
+- **LiteLLM #62547:** closed unmerged on 30 December after the author incorporated the strict-mode contract clarification and then withdrew the fallback approach following cross-provider findings. The author thanked the user for the review; no follow-up is required on this PR.
+- **LangChain #42665:** still open and unassigned. The reporter confirmed they cannot assign it; no maintainer assignment appeared. Keep the local draft held and do not reopen a competing PR.
+- **vLLM #77284 / #73918:** both remain open. The split-end-tag buffering fix in #73918 has not landed, so the user's agreed follow-up on #77284 remains waiting on that PR; no duplicate implementation was started.
+- **IndicVoiceBench #40:** the latest contributor suggestion to record resolved metric defaults was answered by the user on 1 January; the agreed contract is explicit resolved metric configuration plus package and tokenizer/normalizer identity, without machine-specific paths or identifiers.
+- **Agentest #1604:** merged on 28 December; the maintainer acknowledged the corrected photo-booking trace and the community-deputy arrangement. The authoritative collaborator-permission lookup returned HTTP 403, so the actual permission level remains unverified.
+- **Gmail coverage:** the unread GitHub mirror returned 100 threads across two pages; the next page request was rate-limited (HTTP 429). Priority upstream threads were opened and reconciled, but the full unread backlog is not certified complete. The connected GitHub integration still has no unread-inbox listing. No notifications or emails were marked read.
 
 ## Recent discussion follow-ups — 29 December 2026
 
