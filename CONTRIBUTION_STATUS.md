@@ -1,6 +1,6 @@
 # Contribution Status
 
-**Last reconciled:** 1 January 2027 — 22:xx IST (Asia/Kolkata)
+**Last reconciled:** 1 January 2027 — evening (Asia/Kolkata)
 
 ## Verified authored totals
 
