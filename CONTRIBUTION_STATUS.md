@@ -867,3 +867,14 @@ No maintainer-only workflow was approved or rerun, no upstream PR was merged by 
 - **Gmail:** the 24-hour unread GitHub-notification mirror returned 22 threads on one page. Priority full threads inspected include LangGraph #10375, LlamaIndex #25161, Qdrant #12407, DeepEval #4041, Vaidya-Sakhi-AI #30 and Agentest #1880. The full 22-thread backlog was not exhaustively opened. No messages were marked read.
 - **GitHub unread inbox:** `/notifications` was rejected as an unsupported endpoint by the connected integration; actual unread inbox remains unverified.
 - No public contribution, comment, review, assignment, workflow rerun, credential mutation or notification-read mutation was performed in this run.
+
+
+## Additional unread-thread verification — 1 January 2027, 18:44 IST
+
+- **Ray #69631:** a 31 Dec contributor comment says a failed environment step could leave the next `sample(num_timesteps=...)` call without an environment reset. The author says the fix now resets after that recovery path and tests exactly one start and one end per returned episode. Current PR remains open at head `8a6424bfa6ceb302fb2b8b94c6a568a624dfb729`; exact-head workflow lookup returned no runs. The behavior is author-reported, not independently reproduced.
+- **Microsoft Agent Framework #10755:** a new synthetic handoff case covers an external deploy/publish job started by worker A whose receipt is absent when worker B resumes. The suggested contract carries an idempotency key and returned target job ID, and requires worker B to query live status before any redispatch. This is a discussion proposal, not a verified implementation.
+- **LlamaIndex #25161:** the latest reply adds inventory-revision binding to dependency coverage verification; a verified state tied to revision 41 must revert to unknown when the graph advances to revision 42.
+- **Qdrant #12407:** a matching historical observation for the same endpoint and tunnel is needed to call a result stale; otherwise use no matching observation. Keep endpoint identity attached to each batch request.
+- **Ray #69546, SGLang #61796/#61015, LlamaIndex #25107/#25112, and vLLM #13713/#13834/#14895:** full latest unread messages were inspected and classified as unrelated technical discussion or promotional material; no action on the user's authored work was requested.
+- **Gmail coverage correction:** all 22 threads returned by the 24-hour unread GitHub-notification mirror were opened and their latest messages inspected. Actionable discussion threads remain unread; promotional and historical threads were not marked read.
+- **Security delta:** the two-hour unread search for GitGuardian, token, and authorization alerts returned no new matching threads.
