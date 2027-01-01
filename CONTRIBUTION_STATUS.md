@@ -1027,3 +1027,13 @@ No maintainer-only workflow was approved or rerun, no upstream PR was merged by 
 - **PR #6** remains open, mergeable and without reviewer feedback at head `5ebd76e857f816e4c9f9a76159dcd223f40e1e62`. Exact-head pull-request workflow run #61 (run ID `52919514262`) completed successfully. The many unread CI emails in the Gmail mirror refer to earlier catalogue-lifecycle commits and are stale against the current head; do not treat them as a current failure. No code change or rerun was made.
 - **PR #1** remains an open draft at head `60b97a1e3c6ac383eee88d722c03735aaf198081`; the earlier successful run recorded in its PR body does not change the draft state. No merge or readiness claim is made.
 - **Exclusion honored:** MerchantAce PR #5 / catalogue-categories-pagination was not inspected or acted on as requested.
+
+
+## Upstream continuation — 1 January 2027 (late pass)
+
+- **Agentest PR #1929:** exact-head CI is now fully green: main CI, failure-registry, verdict-diff, and first-contributor workflow all completed successfully. Maintainer stated the source-level PV-003 change will receive personal review in the next triage sweep within 24 hours. No review/approval submitted while maintainer review is pending.
+- **PyTorch #212239:** reviewed the new pipelining/autograd correctness report and current `torch/distributed/pipelining/_backward.py`. The reported stale-alias mechanism is directly visible: when a later parameter bridges two groups, the loop can rebind only the local `param_group` while earlier `param_groups[input_node]` entries still point at the old dict. The reporter already supplied a proposed reindexing fix and detailed reproductions; no duplicate patch/comment was added. No open PR found for the issue at scan time.
+- **PyTorch #212227:** screened the ONNX mixed-dtype `torch.concat` issue. The report includes a broad alias/dtype/optimization matrix and a proposed exporter type-promotion rule. No comments or linked open PR at scan time; source-file inspection was blocked by a 404 for one queried path, so no independent implementation conclusion or public comment was made.
+- **vLLM #79586:** screened abort-during-language-detection bug. Another contributor has explicitly claimed the fix and described a deterministic CPU regression test; no duplicate work.
+- **Other screened items:** PyTorch #212238, vLLM #79572/#79569, LangGraph #10406, Ray #69667, and LangChain #42755/#42754/#42773 remain previously reviewed/claimed or have existing contributor activity; no duplicate action.
+- **Actions and exclusions:** no MerchantAce PR #5 work, no premature reviews, no CI reruns, and no permission workarounds.
