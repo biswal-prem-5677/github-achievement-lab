@@ -6,7 +6,7 @@ This repository has two jobs: provide lightweight contribution-quality tools, an
 
 ## At a glance
 
-**Last reconciliation:** 2 January 2027 — 04:44 IST live GitHub/Gmail reconciliation
+**Last reconciliation:** 2 January 2027 — 06:44 IST live GitHub/Gmail reconciliation
 
 | Metric | Verified total |
 |---|---:|
@@ -17,7 +17,7 @@ Counts are based on live GitHub pull-request search for `author:biswal-prem-5677
 
 ## Current highlights
 
-- **Vaidya-Sakhi-AI #30:** merged on 1 January at 16:32:12 UTC. The exact-head `validate` and `e2e` workflows both succeeded; this raises the verified authored total to 53 merged and 14 open PRs.
+- **Live authored-PR totals (2 January, 06:44 IST):** 82 total — 54 merged, 12 open, and 16 closed-unmerged. The counts were rechecked with separate live author-scoped open and closed PR searches.
 
 - **Agentest #1880 (incoming community PR):** merged on 1 January at 04:39:01 UTC at merge commit `7e84e6f2aa37c719c97af05616ad138508e54571`. Exact-head workflows `Welcome first-time contributors`, `verdict-diff`, and `ci` all succeeded on `efdd127d09f1020d6de783b4bca7efb8ad247281`. Authored by Ritesh080; exclude from biswal-prem-5677's contribution totals. The PR body discloses outside assistance; this is incoming contributor provenance, not the user's authorship.
 - **Vaidya-Sakhi-AI #29:** merged on 1 January at 02:46:36 UTC (merge commit bf17a188172d3bbc3e790e7d25820a5625db5ea8). The PR-head commit a9206f76d132194eabc6facc6e38a04214827f21 has successful exact-head validate run #100 and e2e run #78. A review-quota bot failure was recorded immediately before merge; it was not a completed review, and its initiating actor is not established by the fetched event.
@@ -52,7 +52,7 @@ Counts are based on live GitHub pull-request search for `author:biswal-prem-5677
 - **Agentest #1604:** merged on 28 December; the maintainer acknowledged the corrected photo-booking trace and the community-deputy arrangement. The authoritative collaborator-permission lookup returned HTTP 403, so the actual permission level remains unverified.
 - **Gmail coverage:** the unread GitHub mirror returned 100 threads across two pages; the next page request was rate-limited (HTTP 429). Priority upstream threads were opened and reconciled, but the full unread backlog is not certified complete. The connected GitHub integration still has no unread-inbox listing. No notifications or emails were marked read.
 
-- **MerchantAce #6:** still open at head `5ebd76e857f816e4c9f9a76159dcd223f40e1e62`, mergeable, with no reviewer feedback yet. The exact-head CI run #61 completed successfully; the many unread failure emails refer to earlier commits and are stale relative to this head.
+- **MerchantAce #6:** merged on 1 January at 18:26:35 UTC at merge commit `fb14111e701ee1fa619cffe04d09c2a7e20d429f`; exact-head CI run #61 succeeded on `5ebd76e857f816e4c9f9a76159dcd223f40e1e62`. MerchantAce #1 was closed unmerged at 18:26:55 UTC as superseded by current `main` workflow.
 
 ## Recent discussion follow-ups — 29 December 2026
 
