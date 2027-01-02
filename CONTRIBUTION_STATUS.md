@@ -1167,3 +1167,12 @@ A fresh author-scoped search of all 82 authored PRs returned 12 open PRs: **9 up
 - **BehaviorForge #24** — open at `4f1c4bdf0f6d4d8f3222ada05882f719ea51baf6`. The user's earlier comment identifies the `code-review` environment branch-protection rule as blocking the test job before the runner starts. This requires repository-owner action; no bypass was attempted.
 
 No competing PR, new human review request, or new actionable maintainer decision was found in these nine upstream PR conversations. Platform-generated review quota failures are not treated as review feedback. The three open owned-repository PRs are IndicVoiceBench #46, IndicVoiceBench #24, and Freelancer Escrow #5; MerchantAce #5 remains excluded from autonomous work.
+
+
+#### Owned-repository PR and unread-mail check — 2 January 2027, 12:58 IST
+
+- **IndicVoiceBench #46** remains open at `610ab4504a70598bb95d77f19d198395d7c3b488`. The latest user comment is the 27 December domain-owner confirmation; no newer human feedback was found. Exact-head CI succeeded.
+- **IndicVoiceBench #24** remains open at `896e49c1d8cbea9038b360eb5c9eee739c3bcd05`. No newer human review feedback was found. Exact-head CodeQL and CI both succeeded.
+- **Freelancer Escrow #5** remains open at `ea3b218b2d29e93592c7d691caa2ba1fa7a5a605`; exact-head CI succeeded. The 2 January failed run was on different commit `d1a36a4`, where type-check and tests succeeded but Lint failed and Build was skipped. No rerun was triggered.
+- **Unread Gmail GitHub mirror:** `is:unread from:notifications@github.com` paginated to 183 threads over 4 pages, with no further page. The last-day unread subset contains one thread, vLLM #77284; its complete five-message thread was inspected and remains unread because the PR is still open and awaiting human review. Older unread threads remain in the inbox; they were not bulk-marked read. No Gmail state was changed.
+- **README:** no README change was warranted by this reconciliation. The status tracker is the only file updated in this run.
