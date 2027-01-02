@@ -1251,3 +1251,10 @@ No competing PR, new human review request, or new actionable maintainer decision
 | Notifications | Gmail estimate 37 for 1–2 Jan; none marked read; GitHub unread feed unavailable | Preserve actionable threads; no clearance claim |
 
 No new PR or public review/comment was submitted in this run. Daily targets were not padded.
+
+
+## Follow-up evidence — 2 January 2027, 19:55 IST
+
+- **IndicVoiceBench #51 (incoming community PR):** contributor pushed `47cc93b7214435f58e21a1b9ee551f64bfd3acee`. The follow-up addresses both points in the user's 06:56 UTC review: `metrics.py` now imports the shared `Tokenizer` Protocol from `tokenizers.py`, and the empty-reference positive-infinity result is documented in the API and methodology with a test. The report remains a Python dict and the docs tell strict-JSON callers to encode infinity explicitly; no JSON-safe API is claimed. CI approval is still required. No approval or merge was posted.
+- **DeepEval #4041:** the maintainer's 2 January 14:20 UTC reply accepts the distinction between unrelated retrievals and exact stale matches, and asks whether to run the positive control after each delayed worker or only at the end. Existing history already establishes why intermediate checks matter. Recommended next response, if posted: run the positive control after each worker receipt and again after all workers settle; after each receipt, read by ID and exact value, search for exact retired IDs/values, and separately record unrelated hits. Keep the injected stale-search control separate from live timing measurements. No reply was posted in this run because the connected GitHub tools do not expose a discussion-comment mutation endpoint.
+- **DeepSeek Harness:** the 2 January public discussion index shows new topics on one-time task redelivery after downgrade, long-session 503 failures, empty tool-call IDs/names breaking recovery, lone-surrogate output corrupting sessions, and cold reads misreporting active turns as interrupted. These are distinct new reports; no direct new mention to the user was established. Repository remains developer preview and warns of breaking changes.
