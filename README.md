@@ -6,11 +6,11 @@ This repository has two jobs: provide lightweight contribution-quality tools, an
 
 ## At a glance
 
-**Last reconciliation:** 2 January 2027 — 06:44 IST live GitHub/Gmail reconciliation
+**Last reconciliation:** 2 January 2027 — 19:55 IST live GitHub/Gmail reconciliation
 
 | Metric | Verified total |
 |---|---:|
-| Authored pull requests merged | **54** |
+| Authored pull requests merged | **56** |
 | Authored pull requests open | **12** |
 
 Counts are based on live GitHub pull-request search for `author:biswal-prem-5677`. Incoming community PRs and closed-unmerged PRs are excluded from the authored totals.
@@ -739,3 +739,15 @@ LangGraph PR #10380 is also closed unmerged; its sole comment is a github-action
 - **GitHub inbox:** direct unread-notifications API lookup was rejected by the connected GitHub fetch allowlist (HTTP 400); no notifications-list action is exposed. Actual GitHub inbox completeness cannot be certified.
 - **Agentest permission:** authoritative collaborator-permission lookup again returned HTTP 403. Actual permission remains unverified.
 - No public PR, issue comment, discussion reply, review, branch push, CI rerun, or notification-read mutation was performed in this run.
+
+
+## Automation reconciliation — 2 January 2027, 19:55 IST
+
+- Live author-scoped GitHub search: **84 authored PRs** — **56 merged, 12 open, 16 closed-unmerged**. The two newly counted merges since the 06:44 IST reconciliation are Pagely AI #11 (2 January 14:19:29 UTC) and Vaidya-Sakhi-AI #31 (2 January 12:38:00 UTC). Incoming community PRs are excluded.
+- **Pagely AI #11:** merged despite a known older failing test documented in the PR body. Main-branch workflow notifications at 14:21 UTC report failed tests. Merge status is not equivalent to a green post-merge CI state; inspect the exact main head before release confidence.
+- **Agentest #1919:** incoming community PR merged 1 January 16:42:54 UTC; not authored work. New incoming PRs #2012 and #2013 are open; maintainer acknowledged each and said CI/review will follow in the next triage sweep. #2013 adds a T7-008 parking repeated-decision trace pair; #2012 adds a T7-005 calendar negated-instruction trace pair. No user review posted.
+- **Agentest #1926:** closed completed 2 January 05:39:29 UTC after the issue author reproduced six PV-003 consent-withdrawal cases and said they would implement a focused fix.
+- **PyTorch #211332:** exact current head `82725a1fc2b257af114c742064bd8afb51147096`. Author reports a mixed signed/unsigned precision correction above 2**53 and targeted local validation (17 module tests, 11 integer cases, Ruff and diff checks). Hosted CI and maintainer review remain pending; this run's exact-head workflow lookup returned no workflow runs, so no hosted pass is claimed.
+- **SGLang #62105:** issue remains open. Existing issue comments record the streaming/buffered index-0 contract and missing-payload compatibility case. No duplicate comment or competing PR was created.
+- **SGLang #61321, SpeechBrain #3174, IndicVoiceBench #24/#46 and Escrow #5:** remain open. Escrow #5 head advanced to `ea3b218b2d29e93592c7d691caa2ba1fa7a5a605`; the latest diff aligns `eslint-config-next` with Next.js 15.5.15. The PR remains draft and needs clean install, lint, tests, build, upload and wallet-flow validation.
+- **Gmail unread GitHub mirror:** search estimate 37 threads for 1–2 January; returned results include IndicVoiceBench #51, Pagely AI workflow/PR notifications, DeepEval #4041 and Ray #69663. No messages were marked read. GitHub's actual unread-notifications endpoint is not exposed by the connected integration.
